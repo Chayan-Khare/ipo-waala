@@ -1,5 +1,5 @@
 // IPO WAALA service worker — app shell cache, data hamesha fresh.
-const CACHE = 'ipo-waala-v1';
+const CACHE = 'ipo-waala-v2';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icons/icon.svg'];
 
 self.addEventListener('install', e => {
@@ -26,6 +26,19 @@ self.addEventListener('fetch', e => {
           return res;
         })
         .catch(() => caches.match(e.request))
+    );
+    return;
+  }
+  // Page (HTML): network first taaki naya version turant dikhe, offline mein cache.
+  if (e.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+    e.respondWith(
+      fetch(e.request)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put('/', copy));
+          return res;
+        })
+        .catch(() => caches.match('/'))
     );
     return;
   }
