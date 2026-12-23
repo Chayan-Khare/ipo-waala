@@ -132,15 +132,8 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
     <h2>📅 IPO Calendar</h2>
     <div class="tablewrap"><table id="calTable"><thead><tr><th>IPO</th><th>Open</th><th>Close</th><th>Listing</th><th>Status</th></tr></thead><tbody></tbody></table></div>
   </section>
-
-  <section id="accuracy">
-    <h2>🎯 Prediction Accuracy Tracker</h2>
-    <div class="accuracy" id="accStats"></div>
-    <div class="tablewrap"><table id="accTable"><thead><tr><th>IPO</th><th>Predicted Gain</th><th>Actual Listing Gain</th><th>Difference</th><th>Direction Sahi?</th></tr></thead><tbody></tbody></table></div>
-    <p style="font-size:12px;color:var(--muted);margin-top:8px">Past accuracy future ki guarantee nahi hai.</p>
-  </section>
 </main>
-<nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a><a href="#accuracy"><span>🎯</span>Accuracy</a></nav>
+<nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a></nav>
 <footer><div class="wrap">
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
@@ -221,11 +214,6 @@ function render(){
   const tb=document.querySelector('#subTable tbody');
   tb.innerHTML=IPOS.filter(i=>i.status==='live'||i.status==='closed').map(i=>{const g=gmpPct(i);return `<tr><td><b>${i.name}</b></td><td>${i.type}</td><td>${i.price_low?'₹'+i.price_low+'–'+i.price_high:'—'}</td><td>${i.gmp!=null?'₹'+i.gmp:'—'}</td><td class="${g==null?'':g>0?'pos':'neg'}">${g!=null?(g>0?'+':'')+g.toFixed(1)+'%':'—'}</td><td>${i.sub_total!=null?i.sub_total+'x':'—'}</td><td>${i.sub_qib!=null?i.sub_qib+'x':'—'}</td><td>${i.sub_nii!=null?i.sub_nii+'x':'—'}</td><td>${i.sub_retail!=null?i.sub_retail+'x':'—'}</td><td><b>${decision(i)}</b></td></tr>`}).join('');
   document.querySelector('#calTable tbody').innerHTML=[...IPOS].sort((a,b)=>(a.open||'').localeCompare(b.open||'')).map(i=>`<tr><td><b>${i.name}</b></td><td>${dateFmt(i.open)}</td><td>${dateFmt(i.close)}</td><td>${dateFmt(i.listing)}</td><td>${i.status.toUpperCase()}</td></tr>`).join('');
-  const done=IPOS.filter(i=>i.status==='listed'&&i.actual_gain_pct!=null&&predict(i)!=null);
-  let dirOk=0,err=0;
-  document.querySelector('#accTable tbody').innerHTML=done.map(i=>{const p=predict(i),a=i.actual_gain_pct,ok=(p>2&&a>0)||(p<=2&&a<=5);if(ok)dirOk++;err+=Math.abs(p-a);return `<tr><td><b>${i.name}</b></td><td>${p>0?'+':''}${p}%</td><td class="${a>=0?'pos':'neg'}">${a>0?'+':''}${a}%</td><td>${Math.abs(p-a).toFixed(1)}%</td><td>${ok?'✅':'❌'}</td></tr>`}).join('');
-  const acc=done.length?Math.round(dirOk/done.length*100):0,mae=done.length?(err/done.length).toFixed(1):'—';
-  document.getElementById('accStats').innerHTML=`<div class="stat"><div class="num">${acc}%</div>Direction Accuracy</div><div class="stat"><div class="num">${done.length}</div>Predictions Tracked</div><div class="stat"><div class="num">±${mae}%</div>Average Error</div>`;
 }
 document.getElementById('statusTabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#statusTabs button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');statusFilter=e.target.dataset.status;render()});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');typeFilter=c.dataset.type;render()}));
