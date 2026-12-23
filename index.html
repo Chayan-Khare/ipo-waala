@@ -218,11 +218,15 @@ function card(i){
   return `<article class="card" data-ipo="${i.name}" style="cursor:pointer">
     <span class="tag ${i.status}">${i.status.toUpperCase()}</span><span class="tag">${i.type}</span>
     <h3>${i.name}</h3><div class="meta">${i.sector||''} • ${dateFmt(i.open)} – ${dateFmt(i.close)} • Listing: ${dateFmt(i.listing)}</div>
-    <div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}">
+    ${i.status==='listed'&&i.listing_price!=null?`<div class="gmp-hero ${i.actual_gain_pct>0?'pos':'neg'}">
+      <div class="gmp-label">Listed At</div>
+      <div class="gmp-big">₹${i.listing_price}</div>
+      <div class="gmp-amt">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}% listing gain</div>
+    </div>`:`<div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}">
       <div class="gmp-label">GMP (Unofficial)</div>
       <div class="gmp-big">${g!=null?(g>0?'+':'')+g.toFixed(1)+'%':'—'}</div>
       ${i.gmp!=null?`<div class="gmp-amt">₹${i.gmp} premium</div>`:''}
-    </div>
+    </div>`}
     ${p!=null&&i.status!=='listed'?`<div class="pred">🎯 IPO WAALA Predicted Listing<div class="bignum ${p>0?'pos':'neg'}">${p>0?'+':''}${p}%</div>~₹${Math.round(i.price_high*(1+p/100))} par list ho sakta hai (estimate)</div>`:''}
     <div class="rows">
       <div><span>Price Band</span><b>${i.price_low?'₹'+i.price_low+' – ₹'+i.price_high:'Awaited'}</b></div>
@@ -288,9 +292,11 @@ function openDetail(name){
     <span class="tag ${i.status}">${i.status.toUpperCase()}</span><span class="tag">${i.type}</span>
     <h3>${i.name}</h3>
     <div class="meta">${dateFmt(i.open)} – ${dateFmt(i.close)} • Listing: ${dateFmt(i.listing)}</div>
-    <div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}"><div class="gmp-label">GMP (Unofficial)</div>
+    ${i.status==='listed'&&i.listing_price!=null?`<div class="gmp-hero ${i.actual_gain_pct>0?'pos':'neg'}"><div class="gmp-label">Listed At</div>
+      <div class="gmp-big">₹${i.listing_price}</div>
+      <div class="gmp-amt">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}% listing gain</div></div>`:`<div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}"><div class="gmp-label">GMP (Unofficial)</div>
       <div class="gmp-big">${g!=null?(g>0?'+':'')+g.toFixed(1)+'%':'—'}</div>
-      ${i.gmp!=null?`<div class="gmp-amt">₹${i.gmp} premium</div>`:''}</div>
+      ${i.gmp!=null?`<div class="gmp-amt">₹${i.gmp} premium</div>`:''}</div>`}
     ${p!=null&&i.status!=='listed'?`<div class="pred">🎯 IPO WAALA Predicted Listing<div class="bignum ${p>0?'pos':'neg'}">${p>0?'+':''}${p}%</div></div>`:''}
     ${i.status!=='listed'?`<div class="decision ${d}">Expert Decision: ${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>`:''}
     <h4>🧾 Issue Details</h4>
