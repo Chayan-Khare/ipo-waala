@@ -194,14 +194,14 @@ function predict(i){
 }
 function decision(i){
   // Expert decision sirf last day 3:00 PM IST ke baad, QIB + GMP dekhkar.
-  // Usse pehle PENDING. Rule: GMP > 5% -> APPLY; warna QIB achha (>=2x) -> APPLY; warna AVOID.
+  // Usse pehle PENDING. Rule: GMP > 5% -> APPLY; warna QIB achha (>=8x) -> APPLY; warna AVOID.
   if(i.status==='listed') return 'NEUTRAL';
   const nowIST=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
   const close3pm=i.close?new Date(i.close+'T15:00:00'):null;
   if(!close3pm||nowIST<close3pm) return 'PENDING';
   const g=gmpPct(i);
   if(g!=null&&g>5) return 'APPLY';
-  if(i.sub_qib!=null&&i.sub_qib>=2) return 'APPLY';
+  if(i.sub_qib!=null&&i.sub_qib>=8) return 'APPLY';
   return 'AVOID';
 }
 function decisionNote(i,d){
