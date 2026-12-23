@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
 """
-IPO WAALA data scraper (free, defensive).
+IPO WAALA fully-automatic data scraper (free, defensive, stdlib only).
 
-Fetches public IPO pages and merges fresh GMP / subscription figures into
-data/ipos.json. Design rules:
-- Never crash: every source is wrapped, failures are logged and skipped.
-- Never destroy good data: if nothing fresh is found, the existing file is
-  left untouched (only the timestamp of a successful merge changes).
-- Stdlib only (urllib + re + json), so GitHub Actions needs no pip installs.
+Primary source: iposaathi.com/gmp/ — one table covering Mainboard + SME,
+Open / Upcoming / Closed / Recently listed, with price band, total
+subscription, GMP and open/close dates. Each IPO's detail page adds lot
+size, issue size, listing date, QIB/NII/Retail subscription break-up and,
+after listing, the actual listing price/gain.
 
-Sources tried (public pages; layout changes may break a source, others keep
-working):
-  1. chittorgarh.com IPO dashboard pages
-  2. ipowatch.in / investorgain-style GMP pages
-  3. Generic search of known IPO names on public tracker pages
+What is automated:
+- New IPOs appearing in the table are added automatically.
+- Existing IPOs get fresh GMP, subscription (total + QIB/NII/Retail),
+  price band, dates, lot size, issue size and status on every run.
+- Status moves upcoming -> live -> closed -> listed from the source
+  sections; listed IPOs get actual listing price/gain filled in.
 
-Matching is by company name (fuzzy: first two significant words). Only
-numeric fields (gmp, sub_total, sub_qib, sub_nii, sub_retail) are updated;
-curated fields (dates, price band, notes) stay as seeded/edited manually.
-New IPOs discovered with a price band are appended as status "live" so the
-site keeps growing; review them manually when convenient.
+Design rules:
+- Never crash: every fetch/parse is wrapped, failures are logged/skipped.
+- Never destroy good data: fields are only overwritten with parsed values;
+  if the primary source is unreachable, existing data is kept (fallback
+  sources still refresh GMP/subscription for known IPOs).
+- Curated fields (sector, note) are preserved for existing IPOs.
+- Listed IPOs keep their pre-listing GMP frozen (prediction tracker
+  integrity); only listing price/gain are filled once available.
 """
 import json
 import re
@@ -32,30 +35,33 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ipos.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; IPOWAALA-bot/1.0; +https://ipo-waala.vercel.app)"}
-
-SOURCES = [
-    # iposaathi GMP table is the freshest consensus source we found
-    # (ipowatch was removed: its Sagar GMP stayed stuck at the 17 Dec
-    # value of ₹27 while every other tracker showed ~₹0.4-1).
-    "https://iposaathi.com/gmp/",
+PRIMARY = "https://iposaathi.com/gmp/"
+FALLBACKS = [
     "https://www.investorgain.com/report/live-ipo-gmp/331/",
     "https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
 ]
+MONTHS = {m: i + 1 for i, m in enumerate(
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 
 
-def fetch(url, timeout=20):
+def fetch(url, timeout=25):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", errors="ignore")
 
 
 def strip_html(html):
-    # Keep <script> contents: ipowatch embeds its IPO table as JSON inside a
-    # script blob ("name":..., "gmp":27, "subscription":0.25), which the
-    # regex matcher below reads. Only styles are dropped.
     html = re.sub(r"(?is)<style.*?</style>", " ", html)
     text = re.sub(r"(?s)<[^>]+>", " ", html)
+    text = text.replace("&amp;", "&").replace("&#8377;", "₹")
     return re.sub(r"\s+", " ", text)
+
+
+def parse_date(s):
+    m = re.match(r"(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", s.strip())
+    if not m:
+        return None
+    return f"{m.group(3)}-{MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}"
 
 
 def name_key(name):
@@ -64,46 +70,110 @@ def name_key(name):
     return " ".join(words[:2])
 
 
+ROW_RE = re.compile(
+    r"(?P<name>[A-Z][A-Za-z0-9&().\- ]+?) IPO "
+    r"₹(?P<low>[\d,]+)(?:\s*–\s*₹(?P<high>[\d,]+))? "
+    r"(?:(?P<sub>\d+(?:\.\d+)?)x|N/A) "
+    r"(?:₹(?P<gmp>-?\d+(?:\.\d+)?) \((?P<pct>-?\d+(?:\.\d+)?)%\)|N/A)"
+    r"(?: N/A)? "
+    r"(?P<open>\d{1,2} [A-Z][a-z]{2} \d{4}) (?P<close>\d{1,2} [A-Z][a-z]{2} \d{4})")
+
+SECTIONS = [
+    ("Mainboard IPO GMP Open now", "Mainboard", "live"),
+    ("Upcoming IPO Price band Subscribed GMP Since yesterday Opens Closes Oswal", "Mainboard", "upcoming"),
+    ("Closed, waiting to list", None, "closed"),
+    ("Recently listed", None, "listed"),
+]
+
+
+def parse_primary(raw):
+    """Return list of row dicts from the iposaathi GMP table."""
+    text = strip_html(raw)
+    slugs = {}
+    for slug, label in re.findall(r'href="(/ipo/[^"]+/)"[^>]*>([^<]+) IPO<', raw):
+        slugs[name_key(label)] = slug
+    # Split into Mainboard / SME halves, then by status headings.
+    sme_at = text.find("SME IPO GMP Open now")
+    halves = [(text[:sme_at] if sme_at > 0 else text, "Mainboard"),
+              (text[sme_at:] if sme_at > 0 else "", "SME")]
+    rows = []
+    headings = [("Open now", "live"), ("Upcoming", "upcoming"),
+                ("Closed, waiting to list", "closed"), ("Recently listed", "listed")]
+    for half, typ in halves:
+        if not half:
+            continue
+        marks = []
+        for head, status in headings:
+            for m in re.finditer(re.escape(head), half):
+                marks.append((m.start(), status))
+        marks.sort()
+        for i, (pos, status) in enumerate(marks):
+            seg = half[pos: marks[i + 1][0] if i + 1 < len(marks) else len(half)]
+            for m in ROW_RE.finditer(seg):
+                name = m.group("name").strip()
+                # Drop any leading section words accidentally captured.
+                name = re.sub(r"^.*?(?:Opens Closes|Closes) ", "", name)
+                low = int(m.group("low").replace(",", ""))
+                high = int(m.group("high").replace(",", "")) if m.group("high") else low
+                rows.append({
+                    "name": name, "type": typ, "status": status,
+                    "price_low": low, "price_high": high,
+                    "sub_total": float(m.group("sub")) if m.group("sub") else None,
+                    "gmp": float(m.group("gmp")) if m.group("gmp") else None,
+                    "open": parse_date(m.group("open")),
+                    "close": parse_date(m.group("close")),
+                    "slug": slugs.get(name_key(name)),
+                })
+    # De-duplicate by name key, keeping the first (freshest section order).
+    seen, out = set(), []
+    for r in rows:
+        k = name_key(r["name"])
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(r)
+    return out
+
+
+def parse_detail(slug):
+    """Lot, issue size, listing date, category subscription, listing gain."""
+    out = {}
+    try:
+        text = strip_html(fetch("https://iposaathi.com" + slug))
+    except Exception as e:
+        print(f"SKIP detail {slug}: {e}")
+        return out
+    m = re.search(r"Lot Size ([\d,]+) shares", text)
+    if m:
+        out["lot"] = int(m.group(1).replace(",", ""))
+    m = re.search(r"Issue Size ₹([\d,]+(?:\.\d+)?) Cr", text)
+    if m:
+        out["issue_cr"] = round(float(m.group(1).replace(",", "")))
+    m = re.search(r"Listing (\d{1,2} [A-Z][a-z]{2} \d{4})", text)
+    if m:
+        out["listing"] = parse_date(m.group(1))
+    for label, field in [("QIB", "sub_qib"), ("NII", "sub_nii"), ("Retail", "sub_retail")]:
+        m = re.search(rf"\b{label} [\d,]+(?:\.\d+)? [\d,]+(?:\.\d+)? (\d+(?:\.\d+)?)x", text)
+        if m:
+            out[field] = float(m.group(1))
+    m = re.search(r"listed on \d{1,2} [A-Z][a-z]{2} \d{4} at ₹([\d,]+(?:\.\d+)?) "
+                  r"\(([+-]?\d+(?:\.\d+)?)%", text)
+    if m:
+        out["listing_price"] = float(m.group(1).replace(",", ""))
+        out["actual_gain_pct"] = float(m.group(2))
+    return out
+
+
 def find_numbers_near(text, key):
-    """Return dict of candidate numbers found near a company name mention."""
+    """Fallback matcher for investorgain/chittorgarh style pages."""
     out = {}
     idx = text.lower().find(key)
     if idx < 0:
         return out
     window = text[idx: idx + 900]
-    # iposaathi table row: "Sagar Defence Engineering IPO ₹93 – ₹98 0.25x ₹0.4 (0.4%)"
-    # SME rows have a single price: "Maharaja Polyfab IPO ₹84 0.99x ₹0 (0.0%)"
-    m = re.search(r"₹[\d,]+(?:\s*–\s*₹[\d,]+)?\s+(?:(\d+(?:\.\d+)?)x|N/A)\s+₹(-?\d+(?:\.\d+)?)\s*\(", window)
-    if m:
-        if m.group(1):
-            out["sub_total"] = float(m.group(1))
-        out["gmp"] = float(m.group(2))
-        return out
-    # investorgain subscription row: "Sagar Defence Engineering IPO O 🔥 0.27x 98 ₹3409.29 Cr"
-    m = re.search(r"(\d+(?:\.\d+)?)x\s+\d+\s+&#8377;", window)
+    m = re.search(r"(\d+(?:\.\d+)?)x\s+\d+\s+₹", window)
     if m:
         out["sub_total"] = float(m.group(1))
-    # Embedded JSON style: "gmp":27, "subscription":2.45
-    m = re.search(r'"gmp"\s*:\s*(-?\d+(?:\.\d+)?)', window)
-    if m:
-        out["gmp"] = float(m.group(1))
-    m = re.search(r'"subscription"\s*:\s*(\d+(?:\.\d+)?)', window)
-    if m:
-        out["sub_total"] = float(m.group(1))
-    # GMP like "GMP ₹27" / "₹27 (27.5%)" / "premium of 27"
-    if "gmp" not in out:
-        m = re.search(r"gmp[^0-9₹]{0,20}₹?\s*(-?\d+(?:\.\d+)?)", window, re.I)
-        if m:
-            out["gmp"] = float(m.group(1))
-    # Subscription like "subscribed 2.59 times" / "2.59x"
-    if "sub_total" not in out:
-        m = re.search(r"subscri\w*[^0-9]{0,30}(\d+(?:\.\d+)?)\s*(?:x|times)", window, re.I)
-        if m:
-            out["sub_total"] = float(m.group(1))
-    for label, field in [("qib", "sub_qib"), ("nii|hni", "sub_nii"), ("retail", "sub_retail")]:
-        m = re.search(rf"(?:{label})[^0-9]{{0,25}}(\d+(?:\.\d+)?)\s*(?:x|times)", window, re.I)
-        if m:
-            out[field] = float(m.group(1))
     return out
 
 
@@ -114,45 +184,93 @@ def main():
         print(f"Cannot read {DATA}: {e}", file=sys.stderr)
         return 1
     ipos = data.get("ipos", [])
-    texts = []
-    for url in SOURCES:
-        try:
-            raw = fetch(url)
-            # Some trackers embed JSON blobs with "name"/"gmp"/"subscription"
-            # fields; unescape so the regex matcher can read them directly.
-            texts.append(strip_html(raw.replace('\\"', '"')))
-            print(f"OK   {url}")
-        except Exception as e:
-            print(f"SKIP {url}: {e}")
-    if not texts:
-        print("All sources unreachable; keeping existing data unchanged.")
-        return 0
+    by_key = {name_key(i["name"]): i for i in ipos}
     changed = 0
-    for ipo in ipos:
-        if ipo.get("status") not in ("live", "closed", "upcoming"):
-            continue
-        key = name_key(ipo["name"])
-        for text in texts:
-            found = find_numbers_near(text, key)
-            for field, value in found.items():
-                # Sanity ranges; ignore obvious parse garbage.
-                if field == "gmp" and not (-500 <= value <= 5000):
-                    continue
-                if field.startswith("sub") and not (0 <= value <= 1000):
-                    continue
-                if ipo.get(field) != value:
-                    print(f"UPDATE {ipo['name']}: {field} {ipo.get(field)} -> {value}")
-                    ipo[field] = value
-                    changed += 1
-            if found:
-                break
+
+    def set_field(ipo, field, value):
+        nonlocal changed
+        if value is None:
+            return
+        if ipo.get(field) != value:
+            print(f"UPDATE {ipo['name']}: {field} {ipo.get(field)} -> {value}")
+            ipo[field] = value
+            changed += 1
+
+    rows = []
+    try:
+        rows = parse_primary(fetch(PRIMARY))
+        print(f"OK   {PRIMARY} ({len(rows)} IPOs parsed)")
+    except Exception as e:
+        print(f"SKIP {PRIMARY}: {e}")
+
+    if rows:
+        for row in rows:
+            key = name_key(row["name"])
+            ipo = by_key.get(key)
+            is_new = ipo is None
+            if is_new:
+                ipo = {"name": row["name"], "type": row["type"], "status": row["status"],
+                       "sector": "", "note": "", "lot": None, "issue_cr": None,
+                       "listing": None, "sub_qib": None, "sub_nii": None,
+                       "sub_retail": None, "sub_total": None, "gmp": None}
+                ipos.append(ipo)
+                by_key[key] = ipo
+                changed += 1
+                print(f"ADD    {row['name']} ({row['type']}, {row['status']})")
+            was_listed = (not is_new) and ipo.get("status") == "listed"
+            set_field(ipo, "type", row["type"])
+            set_field(ipo, "status", row["status"])
+            set_field(ipo, "price_low", row["price_low"])
+            set_field(ipo, "price_high", row["price_high"])
+            set_field(ipo, "open", row["open"])
+            set_field(ipo, "close", row["close"])
+            if not was_listed:
+                # Freeze pre-listing GMP/subscription once listed.
+                set_field(ipo, "gmp", row["gmp"])
+                set_field(ipo, "sub_total", row["sub_total"])
+            # Detail enrichment: new IPOs, live/upcoming/closed, and listed
+            # ones still missing their actual listing gain.
+            need_detail = (is_new or row["status"] in ("live", "upcoming", "closed")
+                           or ipo.get("actual_gain_pct") is None)
+            if need_detail and row.get("slug"):
+                detail = parse_detail(row["slug"])
+                for field in ("lot", "issue_cr", "listing",
+                              "sub_qib", "sub_nii", "sub_retail",
+                              "listing_price", "actual_gain_pct"):
+                    if field.startswith("sub_") and row["status"] == "upcoming":
+                        continue  # no bids yet; zeros would fake an AVOID
+                    if field in detail:
+                        set_field(ipo, field, detail[field])
+    else:
+        # Primary down: at least refresh subscription for known IPOs.
+        texts = []
+        for url in FALLBACKS:
+            try:
+                texts.append(strip_html(fetch(url)))
+                print(f"OK   {url}")
+            except Exception as e:
+                print(f"SKIP {url}: {e}")
+        for ipo in ipos:
+            if ipo.get("status") not in ("live", "closed", "upcoming"):
+                continue
+            for text in texts:
+                found = find_numbers_near(text, name_key(ipo["name"]))
+                for field, value in found.items():
+                    if 0 <= value <= 1000:
+                        set_field(ipo, field, value)
+                if found:
+                    break
+
     if changed:
+        order = {"live": 0, "upcoming": 1, "closed": 2, "listed": 3}
+        ipos.sort(key=lambda i: (order.get(i.get("status"), 9), i.get("close") or ""))
+        data["ipos"] = ipos
         data["updated_at"] = datetime.now(IST).isoformat(timespec="seconds")
         data["source_note"] = "Auto-updated by scraper from public IPO trackers. GMP is unofficial."
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Wrote {DATA} ({changed} field updates).")
+        print(f"Wrote {DATA} ({changed} changes, {len(ipos)} IPOs total).")
     else:
-        print("No fresh numbers found; data file unchanged.")
+        print("No changes; data file unchanged.")
     return 0
 
 
