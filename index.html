@@ -175,8 +175,8 @@ function decisionNote(i,d){
   if(d!=='PENDING'||!i.close) return '';
   const todayIST=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
   return i.close===todayIST
-    ? '<small>Final decision: Last day today at 3 PM</small>'
-    : `<small>Final decision: Last day ${dateFmt(i.close)} at 3 PM</small>`;
+    ? '<small>Final decision: Today at 3 PM</small>'
+    : `<small>Final decision: ${dateFmt(i.close)} at 3 PM</small>`;
 }
 function card(i){
   const g=gmpPct(i),p=predict(i),d=decision(i);
