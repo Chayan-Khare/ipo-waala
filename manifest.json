@@ -1,0 +1,26 @@
+{
+  "background_color": "#0b3d2e",
+  "description": "Mainboard + SME IPO GMP, live subscription, predicted listing aur expert decision — sab ek jagah.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "name": "IPO WAALA — IPO GMP, Subscription & Expert Decision",
+  "orientation": "portrait",
+  "scope": "/",
+  "short_name": "IPO WAALA",
+  "start_url": "/",
+  "theme_color": "#0b3d2e"
+}

@@ -8,6 +8,13 @@
 <meta property="og:title" content="IPO WAALA — Aapka IPO Dost">
 <meta property="og:description" content="Live IPO subscription, GMP, calendar, predicted listing aur expert decision — sab ek jagah.">
 <meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IPO WAALA">
+<link rel="apple-touch-icon" href="/icons/icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b3d2e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a227' font-family='Georgia' font-weight='bold'%3EI%3C/text%3E%3C/svg%3E">
 <style>
 :root{--green:#0b3d2e;--green2:#116149;--gold:#c9a227;--cream:#faf6ec;--card:#fff;--ink:#1c2420;--muted:#6b756f;--red:#b3261e;--amber:#9a6a00;--line:#e7e0cd}
@@ -136,6 +143,16 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 
 .pred{background:linear-gradient(180deg,#fffdf6,#fdf3d7);border:2px solid var(--gold);border-radius:14px;padding:12px;margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:var(--green);box-shadow:0 4px 14px rgba(201,162,39,.25)}
 .pred .bignum{font-family:Georgia,serif;font-size:34px;line-height:1.15}
+
+.installpop{display:none;position:fixed;inset:0;background:rgba(6,26,19,.72);backdrop-filter:blur(4px);z-index:60;align-items:center;justify-content:center;padding:18px}
+.installpop.open{display:flex}
+.installbox{background:linear-gradient(180deg,#fffdf6,var(--cream));border:2px solid var(--gold);border-radius:22px;max-width:380px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:rise .35s ease both}
+.installbox img{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 22px rgba(11,61,46,.35)}
+.installbox h3{font-family:Georgia,serif;color:var(--green);font-size:24px;margin:14px 0 6px}
+.installbox p{font-size:14px;color:var(--muted);line-height:1.55}
+.installbtn{display:block;width:100%;margin-top:18px;background:linear-gradient(90deg,var(--green),var(--green2));color:#fff;border:none;padding:15px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(11,61,46,.35)}
+.installbtn:active{transform:scale(.98)}
+.laterbtn{display:block;width:100%;margin-top:10px;background:none;border:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;padding:8px}
 </style>
 </head>
 <body>
@@ -177,6 +194,13 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
 
+<div class="installpop" id="installPop"><div class="installbox">
+  <img src="/icons/icon.svg" alt="IPO WAALA">
+  <h3>IPO WAALA App</h3>
+  <p>App download karo — GMP, subscription aur expert decision ek tap mein, bina browser khole. Free hai, 1 MB se bhi kam.</p>
+  <button class="installbtn" id="installBtn">📲 App Download Karo</button>
+  <button class="laterbtn" id="installLater">Abhi nahi, website dekho</button>
+</div></div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modalBody"></div></div>
 <script>
 let IPOS=[],statusFilter='live',typeFilter='all',query='';
@@ -338,6 +362,35 @@ function render(){
 document.getElementById('statusTabs').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#statusTabs button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active');statusFilter=e.target.dataset.status;render()});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');typeFilter=c.dataset.type;render()}));
 document.getElementById('search').addEventListener('input',e=>{query=e.target.value.toLowerCase();render()});
+
+// ---- PWA: service worker + har baar install popup (jab tak app install na ho) ----
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}
+let deferredPrompt=null;
+const installPop=document.getElementById('installPop');
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredPrompt=e;
+  if(!isStandalone) setTimeout(()=>installPop.classList.add('open'),800);
+});
+window.addEventListener('appinstalled',()=>{installPop.classList.remove('open');deferredPrompt=null});
+// iPhone/iPad par install prompt nahi aata — wahan bhi har baar popup, instructions ke saath.
+if(!isStandalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)){
+  setTimeout(()=>{
+    document.querySelector('#installPop p').innerHTML='App download karo — Safari mein neeche <b>Share</b> button dabao, phir <b>"Add to Home Screen"</b> chuno. GMP aur expert decision ek tap mein milega.';
+    document.getElementById('installBtn').textContent='Samajh gaya 👍';
+    installPop.classList.add('open');
+  },800);
+}
+document.getElementById('installBtn').addEventListener('click',async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt=null;
+  }
+  installPop.classList.remove('open');
+});
+document.getElementById('installLater').addEventListener('click',()=>installPop.classList.remove('open'));
+installPop.addEventListener('click',e=>{if(e.target.id==='installPop')installPop.classList.remove('open')});
 fetch('data/ipos.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
