@@ -17,7 +17,67 @@
       "sub_qib": 0,
       "sub_retail": 0.94,
       "sub_total": 0.25,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          40.09,
+          119.01,
+          264.95,
+          231.26
+        ],
+        "pat": [
+          -6.26,
+          30.86,
+          87.9,
+          101.61
+        ],
+        "ebitda": [
+          5.29,
+          49.55,
+          120.93,
+          133.99
+        ],
+        "borrowing": [
+          72.21,
+          28.43,
+          54.62,
+          170.46
+        ],
+        "net_worth": [
+          -1.44,
+          267.98,
+          451.44,
+          651.8
+        ]
+      },
+      "quota_qib_pct": 75.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 10.0,
+      "strengths": [
+        "Pioneer in India's Autonomous Marine Systems Segment",
+        "Strategic Collaborations with International Technology Companies",
+        "Successful Qualification, Deployment and Validation of Mission-Critical Platforms"
+      ],
+      "fresh_cr": 1200,
+      "ofs_cr": 2210,
+      "market_cap_cr": 21630,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +123%",
+        "Profit margin majboot hai — PAT margin 33%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Issue ka bada hissa OFS hai (₹2210 Cr) — paisa company ko nahi jayega",
+        "QIB response abhi tak zero hai"
+      ]
     },
     {
       "close": "2026-12-24",
@@ -36,7 +96,61 @@
       "sub_qib": 1.92,
       "sub_retail": 1.91,
       "sub_total": 2.44,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "about": "a specialty chemical intermediates manufacturer with expertise in handling complex chemistries and multi-step unit operations and processes. Its products cater to end-use industries including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals and others. What the money is for Financing the capital expenditure requirements towards Manufacturing Facility 4 Repayment or prepayment of certain outstanding borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          243.27,
+          369.15,
+          416.3,
+          106.76
+        ],
+        "pat": [
+          25.59,
+          51.92,
+          58.22,
+          25.25
+        ],
+        "ebitda": [
+          40.33,
+          78.42,
+          92.08,
+          25.97
+        ],
+        "borrowing": [
+          80.89,
+          200.7,
+          193.35,
+          144.84
+        ],
+        "net_worth": [
+          186.48,
+          237.21,
+          294.19,
+          319.35
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Expertise in Complex Chemistries and Multi-Step Processes",
+        "Diversified Portfolio of Specialised Products",
+        "Presence Across Multiple End-Use Industries"
+      ],
+      "market_cap_cr": 1401,
+      "positives": [
+        "Expertise in Complex Chemistries and Multi-Step Processes",
+        "Diversified Portfolio of Specialised Products",
+        "Presence Across Multiple End-Use Industries"
+      ]
     },
     {
       "close": "2026-12-24",
@@ -55,7 +169,61 @@
       "sub_qib": 1.0,
       "sub_retail": 1.18,
       "sub_total": 1.01,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          172.76,
+          184.53,
+          256.9,
+          159.07
+        ],
+        "pat": [
+          11.3,
+          15.1,
+          25.08,
+          14.0
+        ],
+        "ebitda": [
+          22.52,
+          28.41,
+          42.51,
+          25.27
+        ],
+        "borrowing": [
+          52.17,
+          59.46,
+          77.4,
+          89.33
+        ],
+        "net_worth": [
+          29.8,
+          46.07,
+          81.62,
+          95.4
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Established Track Record in EPC and Infrastructure Projects",
+        "Strong In-House Execution Capabilities",
+        "End-to-End Project Delivery Model"
+      ],
+      "market_cap_cr": 537,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +39%",
+        "Profit (PAT) mein tez growth hai",
+        "Established Track Record in EPC and Infrastructure Projects"
+      ]
     },
     {
       "close": "2026-12-24",
@@ -74,7 +242,63 @@
       "sub_qib": null,
       "sub_retail": null,
       "sub_total": 0.99,
-      "type": "SME"
+      "type": "SME",
+      "about": "polypropylene (PP) woven packaging products, including PP woven bags, laminated bags, and BOPP laminated bags, used for packaging, storage, and transportation. Operating under a business-to-business (B2B) model, it primarily caters to industrial customers in sectors such as animal feeds and nutrition, FMCG, mining and minerals, seed and crops, and PP Scraps. What the money is for Funding capital expenditure requirements to purchase Plant and Machinery Full or part repayment and/or prepayment of certain borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          18.6,
+          23.56,
+          56.36,
+          33.02
+        ],
+        "pat": [
+          0.82,
+          2.87,
+          10.66,
+          6.64
+        ],
+        "ebitda": [
+          4.71,
+          9.07,
+          20.09,
+          11.85
+        ],
+        "borrowing": [
+          15.27,
+          27.29,
+          33.22,
+          37.28
+        ],
+        "net_worth": [
+          3.53,
+          8.9,
+          21.06,
+          27.7
+        ]
+      },
+      "quota_nii_pct": 49.87,
+      "quota_retail_pct": 50.13,
+      "strengths": [
+        "Diversified Portfolio of PP Woven Packaging Products",
+        "Integrated Manufacturing Infrastructure",
+        "End-to-End Manufacturing Capabilities"
+      ],
+      "market_cap_cr": 158,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +139%",
+        "Profit margin majboot hai — PAT margin 19%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.3x"
+      ]
     },
     {
       "close": "2026-12-30",
@@ -93,7 +317,52 @@
       "sub_qib": null,
       "sub_retail": null,
       "sub_total": null,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "about": "a specialized technology-solutions provider focused on integrated security systems, biometric platforms, and AI-driven software. The company serves government agencies, public sector undertakings, smart city authorities, educational institutions, and private enterprises. What the money is for To carry out the Offer for Sale Achieve benefits of listing Equity Shares on Stock Exchanges",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/transline-technologies-ipo/2575/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26"
+        ],
+        "revenue": [
+          226.34,
+          371.91,
+          489.8
+        ],
+        "pat": [
+          35.47,
+          48.33,
+          70.28
+        ],
+        "ebitda": [
+          52.27,
+          79.37,
+          109.23
+        ],
+        "borrowing": [
+          41.43,
+          86.08,
+          110.71
+        ],
+        "net_worth": [
+          83.7,
+          178.56,
+          249.09
+        ]
+      },
+      "strengths": [
+        "Established Presence in Video Surveillance and Biometric Solutions",
+        "Diversified Portfolio of Technology Solutions",
+        "Proprietary Software and In-House R&D Capabilities"
+      ],
+      "market_cap_cr": 2376,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +32%",
+        "Profit (PAT) mein tez growth hai",
+        "Established Presence in Video Surveillance and Biometric Solutions"
+      ]
     },
     {
       "name": "Oswal Cables",
@@ -112,7 +381,65 @@
       "price_low": 100,
       "price_high": 106,
       "open": "2026-12-28",
-      "close": "2026-12-30"
+      "close": "2026-12-30",
+      "about": "an integrated manufacturer of high voltage conductivity products deployed across critical energy infrastructure uses, including transmission and distribution, renewable energy integration, railways, and industrial applications. The company serves the energy transmission and distribution industry both domestically in India and internationally across 24 countries. What the money is for Funding capital expenditure requirements for setting up a new project Repayment/pre-payment, in part or full, of certain borrowings General Corporate Purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/oswal-cables-ipo/2677/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          504.46,
+          638.9,
+          626.47,
+          657.11
+        ],
+        "pat": [
+          26.74,
+          29.77,
+          28.93,
+          44.23
+        ],
+        "ebitda": [
+          34.28,
+          53.63,
+          56.97,
+          67.42
+        ],
+        "borrowing": [
+          104.34,
+          118.43,
+          233.32,
+          314.13
+        ],
+        "net_worth": [
+          78.95,
+          108.58,
+          137.45,
+          181.77
+        ]
+      },
+      "strengths": [
+        "Comprehensive Product Portfolio",
+        "Strong Manufacturing Capabilities",
+        "High Entry Barriers and Customer Approvals"
+      ],
+      "fresh_cr": 300,
+      "ofs_cr": 135,
+      "market_cap_cr": 2303,
+      "positives": [
+        "Comprehensive Product Portfolio",
+        "Strong Manufacturing Capabilities",
+        "High Entry Barriers and Customer Approvals"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -2%",
+        "Profit margin patla hai — PAT margin sirf 4.6%",
+        "Karza zyada hai — borrowing net worth ka 1.7x"
+      ]
     },
     {
       "name": "Shriram Food Industry",
@@ -131,7 +458,63 @@
       "price_low": 52,
       "price_high": 57,
       "open": "2026-12-28",
-      "close": "2026-12-30"
+      "close": "2026-12-30",
+      "about": "engaged in the business of rice processing, trading, rice milling & grinding. The company operates on a Business-to-Business (B2B) model, serving both trading and manufacturing segments of the rice industry, and is an exporter of non-basmati rice. What the money is for Repayment and/or pre-payment, in full or part, of certain borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/shriram-food-industry-ipo/2613/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          674.07,
+          1370.71,
+          1375.62,
+          508.22
+        ],
+        "pat": [
+          14.48,
+          42.76,
+          32.35,
+          13.76
+        ],
+        "ebitda": [
+          27.82,
+          73.55,
+          57.18,
+          22.68
+        ],
+        "borrowing": [
+          24.03,
+          222.36,
+          162.83,
+          254.51
+        ],
+        "net_worth": [
+          102.96,
+          145.69,
+          177.45,
+          191.36
+        ]
+      },
+      "strengths": [
+        "Strategically Located Integrated Manufacturing Facilities",
+        "Integrated Business Model Combining Trading and Manufacturing",
+        "Third-Party Labelling Services for International Markets"
+      ],
+      "fresh_cr": 121,
+      "market_cap_cr": 600,
+      "positives": [
+        "Issue ka zyada hissa fresh hai — paisa company ki growth mein lagega",
+        "Strategically Located Integrated Manufacturing Facilities",
+        "Integrated Business Model Combining Trading and Manufacturing"
+      ],
+      "negatives": [
+        "Profit margin patla hai — PAT margin sirf 2.4%",
+        "Karza zyada hai — borrowing net worth ka 1.3x"
+      ]
     },
     {
       "name": "Conceptia Technologies",
@@ -150,7 +533,61 @@
       "price_low": 77,
       "price_high": 81,
       "open": "2026-12-28",
-      "close": "2026-12-30"
+      "close": "2026-12-30",
+      "about": "an engineering technology company with a foundation in naval architecture and marine engineering services. It serves the Marine, Shipbuilding, Aerospace & Defence, Engineering, Energy and Manufacturing sectors. What the money is for Funding working capital requirements of our company Repayment/prepayment of all or certain of our borrowings availed by our Company General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/conceptia-technologies-ipo/3330/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          68.8,
+          63.44,
+          92.34,
+          16.31
+        ],
+        "pat": [
+          3.13,
+          1.79,
+          6.03,
+          1.09
+        ],
+        "ebitda": [
+          5.95,
+          4.24,
+          10.18,
+          2.09
+        ],
+        "borrowing": [
+          2.45,
+          5.28,
+          4.3,
+          6.95
+        ],
+        "net_worth": [
+          13.6,
+          15.41,
+          21.24,
+          22.39
+        ]
+      },
+      "quota_qib_pct": 49.74,
+      "quota_nii_pct": 15.16,
+      "quota_retail_pct": 35.1,
+      "strengths": [
+        "Established Expertise in Marine and Naval Engineering",
+        "Diversified Business Divisions",
+        "Strong Engineering Software Portfolio"
+      ],
+      "market_cap_cr": 78,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +46%",
+        "Profit (PAT) mein tez growth hai",
+        "Established Expertise in Marine and Naval Engineering"
+      ]
     },
     {
       "close": "2026-12-21",
@@ -169,7 +606,63 @@
       "sub_qib": 178,
       "sub_retail": 7.84,
       "sub_total": 64.76,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "about": "an alcoholic beverage company that offers a portfolio of internationally recognized beer brands in India. The company operates through a network of seven owned breweries and eight co-manufacturers, serving consumers across key states and union territories in India. What the money is for Achieve the benefits of listing Equity Shares on Stock Exchanges Carry out the Offer for Sale",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          8022.54,
+          9018.15,
+          8814.96,
+          5543.38
+        ],
+        "pat": [
+          321.03,
+          437.94,
+          534.51,
+          306.39
+        ],
+        "ebitda": [
+          501.89,
+          682.55,
+          813.25,
+          457.66
+        ],
+        "borrowing": [
+          24.51,
+          33.37,
+          0.96
+        ],
+        "net_worth": [
+          1823.45,
+          2261.4,
+          2149.31,
+          2458.7
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Strategic cluster-based market targeting across India",
+        "Strategically located breweries supported by an efficient supply chain",
+        "Strong execution capabilities, driving revenue growth and profitability"
+      ],
+      "market_cap_cr": 24485,
+      "positives": [
+        "Strategic cluster-based market targeting across India",
+        "Strategically located breweries supported by an efficient supply chain",
+        "Strong execution capabilities, driving revenue growth and profitability"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -2%"
+      ]
     },
     {
       "name": "APPL Containers",
@@ -188,7 +681,61 @@
       "price_low": 774,
       "price_high": 819,
       "open": "2026-12-17",
-      "close": "2026-12-21"
+      "close": "2026-12-21",
+      "about": "a container manufacturing company operating through a facility located at Bhavnagar, Gujarat. It also offers flexible container leasing services and, through its Wholly Owned Subsidiary, Aawadkrupa Plastomech Private Limited, designs and manufactures plastic extrusion plants and rope making machinery, serving clients with diverse requirements. What the money is for Funding of incremental working capital requirements of the Company Pre-payment or re-payment of certain outstanding borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          244.77,
+          328.94,
+          121.23,
+          28.94
+        ],
+        "pat": [
+          26.19,
+          51.92,
+          15.74,
+          3.33
+        ],
+        "ebitda": [
+          39.88,
+          71.54,
+          22.77,
+          4.26
+        ],
+        "borrowing": [
+          23.16,
+          23.11,
+          28.54,
+          22.07
+        ],
+        "net_worth": [
+          -27.38,
+          24.53,
+          93.48,
+          96.7
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Experienced promoters and professional management with domain knowledge Positioned to capitalize on high global and domestic demand Strategically located manufacturing facility and manufacturing efficiency Focus on product advancement and technology integration"
+      ],
+      "market_cap_cr": 1225,
+      "positives": [
+        "Experienced promoters and professional management with domain knowledge Positioned to capitalize on high global and domestic demand Strategically located manufacturing facility and manufacturing efficiency Focus on product advancement and technology integration",
+        "QIB demand majboot hai — 12.43x subscribed"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -63%"
+      ]
     },
     {
       "name": "Hotel Polo Towers",
@@ -207,7 +754,53 @@
       "price_low": 255,
       "price_high": 268,
       "open": "2026-12-17",
-      "close": "2026-12-21"
+      "close": "2026-12-21",
+      "about": "develops, owns, operates and manages a chain of upscale and midscale hotels and resorts in Northeast, East and North India under the 'Polo' and 'Max' brands. What the money is for Part-financing for the cost of establishment, expansion and upgradation of existing properties Financing the capital expenditure requirements of the Company",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          96.77,
+          123.62,
+          137.14,
+          40.39
+        ],
+        "pat": [
+          12.0,
+          22.09,
+          21.67,
+          9.58
+        ],
+        "ebitda": [
+          35.8,
+          55.14,
+          57.75,
+          21.22
+        ],
+        "borrowing": [
+          56.77,
+          48.33,
+          71.15,
+          72.57
+        ],
+        "net_worth": [
+          101.77,
+          112.14,
+          130.51
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "market_cap_cr": 1801,
+      "positives": [
+        "Profit margin majboot hai — PAT margin 16%"
+      ]
     },
     {
       "name": "Ujin Pharma",
@@ -226,7 +819,61 @@
       "price_low": 145,
       "price_high": 153,
       "open": "2026-12-17",
-      "close": "2026-12-21"
+      "close": "2026-12-21",
+      "about": "engaged in the distribution and supply of a diversified portfolio of solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals. It supplies products to customers operating in pharmaceutical, agrochemical, specialty chemical, petrochemical, industrial, automotive, paints and coatings, printing inks and packaging sectors.",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          1497.33,
+          1636.06,
+          2211.26,
+          1188.11
+        ],
+        "pat": [
+          16.01,
+          14.29,
+          45.16,
+          27.11
+        ],
+        "ebitda": [
+          29.62,
+          35.45,
+          72.92,
+          39.18
+        ],
+        "borrowing": [
+          147.22,
+          207.68,
+          288.78,
+          299.36
+        ],
+        "net_worth": [
+          108.58,
+          132.29,
+          177.46,
+          204.55
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 182,
+      "market_cap_cr": 1172,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +35%",
+        "Profit (PAT) mein tez growth hai",
+        "QIB demand majboot hai — 14.38x subscribed"
+      ],
+      "negatives": [
+        "Profit margin patla hai — PAT margin sirf 2.0%",
+        "Karza zyada hai — borrowing net worth ka 1.5x"
+      ]
     },
     {
       "name": "Harit Industries",
@@ -245,7 +892,64 @@
       "price_low": 114,
       "price_high": 120,
       "open": "2026-12-17",
-      "close": "2026-12-21"
+      "close": "2026-12-21",
+      "about": "a fully integrated textile manufacturing entity operating in the Home Textile Sector. Its customer base includes wholesalers, retailers, and corporate customers for its readymade curtain and fabric for curtains and upholstery divisions, and textile manufacturers for its fabric processing division. What the money is for Repayment / pre-payment, in full or in part, of certain borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          119.09,
+          130.08,
+          140.8,
+          65.79
+        ],
+        "pat": [
+          7.35,
+          12.17,
+          14.1,
+          6.71
+        ],
+        "ebitda": [
+          15.48,
+          22.05,
+          24.57,
+          11.41
+        ],
+        "borrowing": [
+          65.66,
+          57.48,
+          79.71,
+          82.78
+        ],
+        "net_worth": [
+          27.0,
+          39.18,
+          63.68,
+          70.38
+        ]
+      },
+      "quota_qib_pct": 0.95,
+      "quota_nii_pct": 25.02,
+      "quota_retail_pct": 74.03,
+      "strengths": [
+        "Integrated Textile Manufacturing Capabilities",
+        "Diversified Home Textile Product Portfolio",
+        "Single-Stop Solution for Customers"
+      ],
+      "market_cap_cr": 248,
+      "positives": [
+        "Integrated Textile Manufacturing Capabilities",
+        "Diversified Home Textile Product Portfolio",
+        "Single-Stop Solution for Customers"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.2x"
+      ]
     },
     {
       "close": "2026-12-22",
@@ -264,7 +968,57 @@
       "sub_qib": 226.58,
       "sub_retail": 25.2,
       "sub_total": 103.27,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "about": "manufactures and supplies MPCVD machines, grows rough lab-grown diamonds (LGDs), processes polished LGDs, and manufactures LGD studded jewellery. The company serves third parties and business-to-business (B2B) customers. What the money is for Funding capital expenditure for manufacturing and captive installation of MPCVD Machines Funding capital expenditure for construction and development of Anjali Corporate House Prepayment or re-payment of a portion of certain outstanding borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/anjali-labtech-ipo/2786/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          227.86,
+          478.48,
+          624.39,
+          245.62
+        ],
+        "pat": [
+          90.06,
+          146.79,
+          200.92,
+          77.58
+        ],
+        "ebitda": [
+          109.87,
+          184.64,
+          264.22,
+          101.79
+        ],
+        "borrowing": [
+          18.95,
+          111.94,
+          137.83,
+          146.15
+        ],
+        "net_worth": [
+          172.33,
+          318.56,
+          518.96,
+          596.5
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 925,
+      "market_cap_cr": 9010,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +30%",
+        "Profit margin majboot hai — PAT margin 32%",
+        "Profit (PAT) mein tez growth hai"
+      ]
     },
     {
       "name": "NDR InvIT Trust",
@@ -283,7 +1037,34 @@
       "price_low": 144,
       "price_high": 145,
       "open": "2026-12-18",
-      "close": "2026-12-22"
+      "close": "2026-12-22",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/ndr-invit-trust-invit/3236/",
+      "financials": {
+        "periods": [
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          338.35,
+          436.09,
+          132.1
+        ],
+        "pat": [
+          136.73,
+          113.44,
+          36.01
+        ]
+      },
+      "quota_qib_pct": 74.92,
+      "quota_nii_pct": 25.08,
+      "fresh_cr": 450,
+      "ofs_cr": 300,
+      "market_cap_cr": 7092,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +29%",
+        "Profit margin majboot hai — PAT margin 26%"
+      ]
     },
     {
       "name": "Apar Advertisers",
@@ -302,7 +1083,61 @@
       "price_low": 71,
       "price_high": 75,
       "open": "2026-12-18",
-      "close": "2026-12-22"
+      "close": "2026-12-22",
+      "about": "advertising services, primarily focusing on Out-of-Home (OOH) advertising media across rural and urban locations in India. It serves clients across multiple sectors, including financial services, education, FMCG, real estate, and automotive industries. What the money is for To Meet the Capital expenditure towards conversion of billboards Funding inorganic growth through unidentified acquisitions General Corporate Purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/apar-advertisers-ipo/3196/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          42.66,
+          52.66,
+          61.56,
+          17.29
+        ],
+        "pat": [
+          2.77,
+          3.67,
+          7.04,
+          2.32
+        ],
+        "ebitda": [
+          4.31,
+          5.58,
+          9.98,
+          3.2
+        ],
+        "borrowing": [
+          2.22,
+          1.4,
+          0.31,
+          1.06
+        ],
+        "net_worth": [
+          5.65,
+          9.32,
+          16.42,
+          18.69
+        ]
+      },
+      "quota_qib_pct": 49.8,
+      "quota_nii_pct": 15.12,
+      "quota_retail_pct": 35.08,
+      "strengths": [
+        "Established Presence in the OOH Advertising Industry",
+        "Extensive Advertising Media Inventory",
+        "Diversified Advertising Media Formats"
+      ],
+      "market_cap_cr": 71,
+      "positives": [
+        "Profit (PAT) mein tez growth hai",
+        "Established Presence in the OOH Advertising Industry",
+        "Extensive Advertising Media Inventory"
+      ]
     },
     {
       "name": "Eco Fuel Systems (India)",
@@ -321,7 +1156,8 @@
       "price_low": 102,
       "price_high": 108,
       "open": "2026-12-21",
-      "close": "2026-12-23"
+      "close": "2026-12-23",
+      "about": "an alternative fuel systems company based in India offering trading, distribution, retrofitment, kit integration, and testing solutions for LPG, CNG, and LNG conversion kits. The company caters to three-wheelers, four-wheelers, and heavy-duty vehicles. What the money is for Funding capital expenditure for vehicles, modification, development and approval cost Funding the working capital requirements of our Company General corporate purposes"
     },
     {
       "name": "Neptune Holidays",
@@ -340,7 +1176,56 @@
       "price_low": 68,
       "price_high": 72,
       "open": "2026-12-21",
-      "close": "2026-12-23"
+      "close": "2026-12-23",
+      "about": "provides travel and related services, including domestic and international holiday packages, MICE, wedding arrangements, cab facilities, air ticketing, hotel bookings, and ancillary services. The company majorly caters to travel agents, tour operators, and corporate clients, as well as individual travellers through its wholly-owned subsidiary. What the money is for Repayment/prepayment of all or certain borrowings availed by the Company Investment in subsidiary for repayment/prepayment of certain outstanding borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/neptune-holidays-ipo/2044/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          110.36,
+          129.7,
+          121.21,
+          57.88
+        ],
+        "pat": [
+          8.88,
+          6.87,
+          1.01,
+          4.87
+        ],
+        "ebitda": [
+          12.74,
+          11.39,
+          4.75,
+          7.06
+        ],
+        "borrowing": [
+          18.84,
+          19.48,
+          20.52,
+          37.32
+        ],
+        "net_worth": [
+          20.84,
+          26.98,
+          28.96,
+          33.83
+        ]
+      },
+      "quota_qib_pct": 1.06,
+      "quota_nii_pct": 24.98,
+      "quota_retail_pct": 73.96,
+      "market_cap_cr": 120,
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -7%",
+        "Profit margin patla hai — PAT margin sirf 0.8%",
+        "Karza zyada hai — borrowing net worth ka 1.1x"
+      ]
     },
     {
       "name": "Mother Agri Food",
@@ -361,7 +1246,63 @@
       "open": "2026-12-08",
       "close": "2026-12-10",
       "listing_price": 45.0,
-      "actual_gain_pct": 7.1
+      "actual_gain_pct": 7.1,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/mother-agri-food-ipo/2814/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          87.81,
+          127.68,
+          154.23,
+          47.61
+        ],
+        "pat": [
+          4.51,
+          5.87,
+          7.11,
+          2.23
+        ],
+        "ebitda": [
+          7.22,
+          9.23,
+          11.12,
+          3.36
+        ],
+        "borrowing": [
+          10.01,
+          11.89,
+          16.01,
+          16.69
+        ],
+        "net_worth": [
+          10.42,
+          16.43,
+          23.55,
+          25.78
+        ]
+      },
+      "quota_qib_pct": 49.58,
+      "quota_nii_pct": 15.28,
+      "quota_retail_pct": 35.15,
+      "strengths": [
+        "Strategically Located Processing Facility in Gujarat",
+        "Diversified Portfolio of Agricultural Commodities",
+        "Integrated Agricultural Commodity Processing Infrastructure"
+      ],
+      "market_cap_cr": 99,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +21%",
+        "Strategically Located Processing Facility in Gujarat",
+        "Diversified Portfolio of Agricultural Commodities"
+      ],
+      "negatives": [
+        "Profit margin patla hai — PAT margin sirf 4.6%"
+      ]
     },
     {
       "name": "InCred Holdings",
@@ -382,7 +1323,59 @@
       "open": "2026-12-09",
       "close": "2026-12-11",
       "listing_price": 129.8,
-      "actual_gain_pct": -0.1
+      "actual_gain_pct": -0.1,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/incred-holdings-ipo/2797/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          1296.13,
+          1893.77,
+          2572.72,
+          1612.99
+        ],
+        "pat": [
+          309.04,
+          373.15,
+          415.73,
+          320.5
+        ],
+        "ebitda": [
+          871.5,
+          1152.89,
+          1536.91,
+          1024.69
+        ],
+        "borrowing": [
+          5017.15,
+          8358.51,
+          10768.13,
+          14114.93
+        ],
+        "net_worth": [
+          3386.77,
+          3803.27,
+          4348.98,
+          4705.97
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 750,
+      "ofs_cr": 744,
+      "market_cap_cr": 10181,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +36%",
+        "Profit margin majboot hai — PAT margin 16%"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 3.0x"
+      ]
     },
     {
       "name": "Veritas Finance",
@@ -403,7 +1396,58 @@
       "open": "2026-12-09",
       "close": "2026-12-11",
       "listing_price": 325.0,
-      "actual_gain_pct": -7.4
+      "actual_gain_pct": -7.4,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/veritas-finance-ipo/2006/",
+      "financials": {
+        "periods": [
+          "H1 FY25",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          1117.49,
+          1557.4,
+          1848.6,
+          1094.86
+        ],
+        "pat": [
+          245.05,
+          295.11,
+          330.4,
+          209.18
+        ],
+        "ebitda": [
+          660.94,
+          900.31,
+          1046.45,
+          647.45
+        ],
+        "borrowing": [
+          3995.81,
+          5629.24,
+          7374.1,
+          8908.97
+        ],
+        "net_worth": [
+          2329.55,
+          2783.18,
+          3127.66,
+          3336.71
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 900,
+      "market_cap_cr": 4916,
+      "positives": [
+        "Profit margin majboot hai — PAT margin 18%",
+        "Issue ka zyada hissa fresh hai — paisa company ki growth mein lagega"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 2.7x"
+      ]
     },
     {
       "name": "Aditya Creative Ornaments",
@@ -424,7 +1468,60 @@
       "open": "2026-12-09",
       "close": "2026-12-11",
       "listing_price": 105.9,
-      "actual_gain_pct": -0.1
+      "actual_gain_pct": -0.1,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/aditya-creative-ornaments-ipo/3237/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          58.0,
+          70.57,
+          156.61,
+          101.8
+        ],
+        "pat": [
+          2.53,
+          8.0,
+          12.66,
+          8.61
+        ],
+        "ebitda": [
+          4.68,
+          11.47,
+          18.26,
+          13.2
+        ],
+        "borrowing": [
+          3.27,
+          13.07,
+          32.3,
+          37.37
+        ],
+        "net_worth": [
+          5.41,
+          17.57,
+          30.23,
+          38.84
+        ]
+      },
+      "quota_qib_pct": 20.0,
+      "quota_nii_pct": 24.04,
+      "quota_retail_pct": 55.96,
+      "strengths": [
+        "Integrated Design and Manufacturing Capabilities",
+        "Established B2B Customer Relationships and Repeat Business",
+        "Extensive Design Catalogue Comprising Over 31,000 Designs"
+      ],
+      "market_cap_cr": 190,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +122%",
+        "Profit (PAT) mein tez growth hai",
+        "Integrated Design and Manufacturing Capabilities"
+      ]
     },
     {
       "name": "Sobo Films Holding",
@@ -445,7 +1542,52 @@
       "open": "2026-12-09",
       "close": "2026-12-11",
       "listing_price": 79.0,
-      "actual_gain_pct": -2.5
+      "actual_gain_pct": -2.5,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/sobo-films-holdings-ipo/2717/",
+      "financials": {
+        "periods": [
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          68.83,
+          22.35,
+          21.5
+        ],
+        "pat": [
+          4.27,
+          2.0,
+          1.9
+        ],
+        "ebitda": [
+          6.81,
+          3.89,
+          3.09
+        ],
+        "borrowing": [
+          6.41,
+          10.18,
+          11.56
+        ],
+        "net_worth": [
+          13.76,
+          15.77,
+          17.55
+        ]
+      },
+      "quota_nii_pct": 49.9,
+      "quota_retail_pct": 50.1,
+      "strengths": [
+        "Strategic Location with operations from Mumbai Experienced Promoters and management Strategic Business Leadership Strong Industry Relationships and Market Reputation"
+      ],
+      "market_cap_cr": 93,
+      "positives": [
+        "Strategic Location with operations from Mumbai Experienced Promoters and management Strategic Business Leadership Strong Industry Relationships and Market Reputation"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -68%"
+      ]
     },
     {
       "actual_gain_pct": 25.6,
@@ -465,7 +1607,59 @@
       "sub_qib": 149,
       "sub_retail": null,
       "sub_total": 62.71,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/lalbaba-engineering-ipo/2660/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          600.44,
+          773.45,
+          1097.95,
+          221.51
+        ],
+        "pat": [
+          26.61,
+          42.44,
+          71.36,
+          14.69
+        ],
+        "ebitda": [
+          71.84,
+          97.48,
+          150.34,
+          36.49
+        ],
+        "borrowing": [
+          197.02,
+          264.72,
+          369.22,
+          342.03
+        ],
+        "net_worth": [
+          140.85,
+          181.63,
+          241.15,
+          253.08
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 680,
+      "market_cap_cr": 6409,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +42%",
+        "Profit (PAT) mein tez growth hai",
+        "Issue ka zyada hissa fresh hai — paisa company ki growth mein lagega"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.4x"
+      ]
     },
     {
       "actual_gain_pct": -0.59,
@@ -485,7 +1679,61 @@
       "sub_qib": null,
       "sub_retail": null,
       "sub_total": 2.76,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/social-worth-technologies-ipo/3164/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          780.09,
+          1224.86,
+          1601.47,
+          1116.34
+        ],
+        "pat": [
+          101.25,
+          113.73,
+          257.47,
+          224.59
+        ],
+        "ebitda": [
+          265.89,
+          357.09,
+          647.78,
+          521.35
+        ],
+        "borrowing": [
+          1434.45,
+          1872.75,
+          3553.37,
+          4258.12
+        ],
+        "net_worth": [
+          1038.36,
+          1705.96,
+          2185.81,
+          2523.99
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 750,
+      "ofs_cr": 668,
+      "market_cap_cr": 7333,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +31%",
+        "Profit margin majboot hai — PAT margin 16%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.7x",
+        "Issue ka bada hissa OFS hai (₹668 Cr) — paisa company ko nahi jayega"
+      ]
     },
     {
       "actual_gain_pct": 30.7,
@@ -505,7 +1753,61 @@
       "sub_qib": 143,
       "sub_retail": null,
       "sub_total": 132.55,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/atomberg-technologies-ipo/3227/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26"
+        ],
+        "revenue": [
+          825.93,
+          1000.65,
+          1324.03
+        ],
+        "pat": [
+          -199.08,
+          -117.41,
+          -148.88
+        ],
+        "ebitda": [
+          -132.33,
+          -20.79,
+          -33.0
+        ],
+        "borrowing": [
+          159.6,
+          176.31,
+          257.53
+        ],
+        "net_worth": [
+          201.44,
+          107.91,
+          222.04
+        ]
+      },
+      "quota_qib_pct": 75.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 10.0,
+      "strengths": [
+        "Strong in-house R&D capabilities and a proprietary technology platform that support product innovation and expansion into new appliance categories",
+        "Integrated business model combining consumer appliances and proprietary component manufacturing",
+        "Established premium consumer brand with a leading position in India's premium fan segment"
+      ],
+      "fresh_cr": 425,
+      "ofs_cr": 904,
+      "market_cap_cr": 9765,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +32%",
+        "Strong in-house R&D capabilities and a proprietary technology platform that support product innovation and expansion into new appliance categories",
+        "Integrated business model combining consumer appliances and proprietary component manufacturing"
+      ],
+      "negatives": [
+        "Company abhi loss mein hai (PAT negative)",
+        "Karza zyada hai — borrowing net worth ka 1.2x",
+        "Issue ka bada hissa OFS hai (₹904 Cr) — paisa company ko nahi jayega"
+      ]
     },
     {
       "actual_gain_pct": 3.85,
@@ -525,7 +1827,57 @@
       "sub_qib": 1.71,
       "sub_retail": 2.88,
       "sub_total": 1.74,
-      "type": "Mainboard"
+      "type": "Mainboard",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/oyo-ipo/2843/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          5541.59,
+          6325.89,
+          9697.93,
+          2884.34
+        ],
+        "pat": [
+          229.58,
+          244.82,
+          994.18,
+          353.02
+        ],
+        "ebitda": [
+          1279.98,
+          953.43,
+          2885.07,
+          760.45
+        ],
+        "borrowing": [
+          3602.97,
+          7144.05,
+          7809.56,
+          7800.73
+        ],
+        "net_worth": [
+          1856.55,
+          4763.9,
+          6547.13,
+          6913.85
+        ]
+      },
+      "quota_qib_pct": 75.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 10.0,
+      "market_cap_cr": 25994,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +53%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.1x"
+      ]
     },
     {
       "name": "Govindah Nutrition",
@@ -546,7 +1898,63 @@
       "open": "2026-12-11",
       "close": "2026-12-15",
       "listing_price": 142.4,
-      "actual_gain_pct": -20.0
+      "actual_gain_pct": -20.0,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/govindah-nutrition-ipo/2744/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          139.57,
+          177.2,
+          225.37,
+          64.54
+        ],
+        "pat": [
+          3.27,
+          8.01,
+          12.21,
+          4.26
+        ],
+        "ebitda": [
+          9.64,
+          16.07,
+          20.87,
+          6.96
+        ],
+        "borrowing": [
+          43.7,
+          47.01,
+          52.68,
+          49.96
+        ],
+        "net_worth": [
+          8.91,
+          26.61,
+          38.44,
+          42.65
+        ]
+      },
+      "quota_qib_pct": 1.06,
+      "quota_nii_pct": 25.09,
+      "quota_retail_pct": 73.85,
+      "strengths": [
+        "Integrated Farm-to-Plant Milk Procurement and Supply Chain",
+        "Automated Milk Collection, Testing and Chilling Infrastructure",
+        "Strategically Located, SCADA-Controlled Dairy Processing Facility"
+      ],
+      "market_cap_cr": 207,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +27%",
+        "Profit (PAT) mein tez growth hai",
+        "Integrated Farm-to-Plant Milk Procurement and Supply Chain"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.2x"
+      ]
     },
     {
       "name": "Alps Digital Devices",
@@ -567,7 +1975,63 @@
       "open": "2026-12-15",
       "close": "2026-12-17",
       "listing_price": 118.0,
-      "actual_gain_pct": 0.0
+      "actual_gain_pct": 0.0,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/alps-digital-devices-ipo/3362/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          587.05,
+          684.93,
+          1160.76,
+          1010.69
+        ],
+        "pat": [
+          6.59,
+          7.77,
+          16.53,
+          18.62
+        ],
+        "ebitda": [
+          10.25,
+          12.95,
+          23.15,
+          24.62
+        ],
+        "borrowing": [
+          15.87,
+          27.84,
+          42.13,
+          27.96
+        ],
+        "net_worth": [
+          10.87,
+          19.63,
+          36.16,
+          54.77
+        ]
+      },
+      "quota_qib_pct": 49.92,
+      "quota_nii_pct": 15.06,
+      "quota_retail_pct": 35.02,
+      "strengths": [
+        "Wide Retail Reach Across Tier I to Tier V Cities",
+        "Strong Retailer Relationships and Growing Active Customer Base",
+        "Asset-Light Business Model Focused on General Trade Distribution"
+      ],
+      "market_cap_cr": 221,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +69%",
+        "Profit (PAT) mein tez growth hai",
+        "Wide Retail Reach Across Tier I to Tier V Cities"
+      ],
+      "negatives": [
+        "Profit margin patla hai — PAT margin sirf 1.4%"
+      ]
     },
     {
       "name": "Dasra Healthcare",
@@ -588,7 +2052,62 @@
       "open": "2026-12-15",
       "close": "2026-12-17",
       "listing_price": 180.0,
-      "actual_gain_pct": -7.2
+      "actual_gain_pct": -7.2,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/dasra-healthcare-ipo/2185/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          51.13,
+          62.39,
+          36.03
+        ],
+        "pat": [
+          11.29,
+          15.22,
+          8.51
+        ],
+        "ebitda": [
+          18.59,
+          18.92,
+          26.8,
+          15.91
+        ],
+        "borrowing": [
+          0.0,
+          24.39,
+          40.99,
+          46.4
+        ],
+        "net_worth": [
+          2.94,
+          20.37,
+          35.59,
+          44.11
+        ]
+      },
+      "quota_qib_pct": 1.06,
+      "quota_nii_pct": 26.49,
+      "quota_retail_pct": 72.45,
+      "strengths": [
+        "Multi-Speciality Healthcare Services",
+        "Advanced Medical Infrastructure and Equipment",
+        "Expanding Hospital Network"
+      ],
+      "market_cap_cr": 195,
+      "positives": [
+        "Profit margin majboot hai — PAT margin 24%",
+        "Multi-Speciality Healthcare Services",
+        "Advanced Medical Infrastructure and Equipment"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -42%",
+        "Karza zyada hai — borrowing net worth ka 1.1x"
+      ]
     },
     {
       "name": "Meta Tech Ventures",
@@ -609,7 +2128,48 @@
       "open": "2026-12-15",
       "close": "2026-12-17",
       "listing_price": 61.6,
-      "actual_gain_pct": -20.0
+      "actual_gain_pct": -20.0,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/meta-tech-ventures-ipo/3209/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          5.65,
+          10.35,
+          15.1,
+          3.35
+        ],
+        "pat": [
+          0.1,
+          1.24,
+          4.18,
+          1.36
+        ],
+        "ebitda": [
+          0.63,
+          2.48,
+          6.89,
+          2.23
+        ],
+        "net_worth": [
+          5.56,
+          6.78,
+          10.86,
+          12.21
+        ]
+      },
+      "quota_nii_pct": 49.96,
+      "quota_retail_pct": 50.04,
+      "market_cap_cr": 51,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +46%",
+        "Profit margin majboot hai — PAT margin 28%",
+        "Profit (PAT) mein tez growth hai"
+      ]
     },
     {
       "name": "Paptech Corp",
@@ -630,7 +2190,64 @@
       "open": "2026-12-15",
       "close": "2026-12-17",
       "listing_price": 100.08,
-      "actual_gain_pct": 0.1
+      "actual_gain_pct": 0.1,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/paptech-corp-ipo/3250/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          72.33,
+          147.62,
+          209.53,
+          70.25
+        ],
+        "pat": [
+          0.82,
+          3.49,
+          7.12,
+          1.81
+        ],
+        "ebitda": [
+          1.61,
+          5.57,
+          12.01,
+          3.35
+        ],
+        "borrowing": [
+          8.6,
+          31.33,
+          40.75,
+          50.9
+        ],
+        "net_worth": [
+          -0.06,
+          8.42,
+          15.54,
+          17.35
+        ]
+      },
+      "quota_qib_pct": 10.0,
+      "quota_nii_pct": 45.0,
+      "quota_retail_pct": 45.0,
+      "strengths": [
+        "In-House Paper Reel Processing Capabilities",
+        "Diversified Business Model",
+        "Technology-Enabled Ordering and Fulfilment"
+      ],
+      "market_cap_cr": 142,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +42%",
+        "Profit (PAT) mein tez growth hai",
+        "In-House Paper Reel Processing Capabilities"
+      ],
+      "negatives": [
+        "Profit margin patla hai — PAT margin sirf 3.4%",
+        "Karza zyada hai — borrowing net worth ka 2.9x"
+      ]
     },
     {
       "close": "2026-12-18",
@@ -651,7 +2268,62 @@
       "sub_total": 7.48,
       "type": "Mainboard",
       "listing_price": 71.0,
-      "actual_gain_pct": -1.4
+      "actual_gain_pct": -1.4,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/sillverton-industries-ipo/2499/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          890.09,
+          1008.27,
+          1048.4,
+          646.36
+        ],
+        "pat": [
+          88.62,
+          103.81,
+          101.57,
+          75.54
+        ],
+        "ebitda": [
+          120.05,
+          158.23,
+          167.15,
+          130.58
+        ],
+        "borrowing": [
+          186.21,
+          204.82,
+          500.7,
+          437.55
+        ],
+        "net_worth": [
+          331.37,
+          435.05,
+          536.91,
+          612.6
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Diversified Specialty Paper Portfolio",
+        "Continuous Product Development and Customisation",
+        "Integrated Manufacturing Infrastructure"
+      ],
+      "fresh_cr": 256,
+      "ofs_cr": 169,
+      "market_cap_cr": 2060,
+      "positives": [
+        "Diversified Specialty Paper Portfolio",
+        "Continuous Product Development and Customisation",
+        "Integrated Manufacturing Infrastructure"
+      ]
     },
     {
       "close": "2026-12-18",
@@ -672,9 +2344,61 @@
       "sub_total": 2.31,
       "type": "Mainboard",
       "listing_price": 112.0,
-      "actual_gain_pct": 1.8
+      "actual_gain_pct": 1.8,
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/svatantra-microfin-ipo/3220/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          2465.2,
+          3494.01,
+          4188.84,
+          2808.25
+        ],
+        "pat": [
+          345.14,
+          445.38,
+          649.4,
+          695.31
+        ],
+        "ebitda": [
+          1436.31,
+          1852.65,
+          2132.63,
+          1698.29
+        ],
+        "borrowing": [
+          12917.28,
+          11988.37,
+          18613.26,
+          19122.32
+        ],
+        "net_worth": [
+          2369.81,
+          3569.72,
+          4738.01,
+          3021.72
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 1365,
+      "ofs_cr": 750,
+      "market_cap_cr": 10432,
+      "positives": [
+        "Profit margin majboot hai — PAT margin 16%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 6.3x"
+      ]
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T02:36:23+05:30"
+  "updated_at": "2026-12-24T02:54:14+05:30"
 }

@@ -143,6 +143,11 @@ def parse_detail(slug):
     except Exception as e:
         print(f"SKIP detail {slug}: {e}")
         return out
+    m = re.search(r"About [A-Z].*? Limited is (.+?) Summarised from", text)
+    if not m:
+        m = re.search(r"About [^ ]+(?: [^ ]+){0,4} (.+?) Summarised from", text)
+    if m:
+        out["about"] = m.group(1).strip()[:600]
     m = re.search(r"Lot Size ([\d,]+) shares", text)
     if m:
         out["lot"] = int(m.group(1).replace(",", ""))
@@ -162,6 +167,118 @@ def parse_detail(slug):
         out["listing_price"] = float(m.group(1).replace(",", ""))
         out["actual_gain_pct"] = float(m.group(2))
     return out
+
+
+def chittorgarh_links():
+    """Map name_key -> chittorgarh IPO detail URL from both dashboards."""
+    links = {}
+    for url in ("https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
+                "https://www.chittorgarh.com/ipo/ipo_dashboard.asp?a=sme"):
+        try:
+            raw = fetch(url)
+        except Exception as e:
+            print(f"SKIP {url}: {e}")
+            continue
+        for path, label in re.findall(r'href="(/ipo/[a-z0-9\-]+(?:-ipo|-invit)/\d+/)"[^>]*>([^<]+)', raw):
+            links.setdefault(name_key(label), "https://www.chittorgarh.com" + path)
+    return links
+
+
+def _nums(s):
+    return [float(x.replace(",", "")) for x in re.findall(r"-?[\d,]+(?:\.\d+)?", s)]
+
+
+def parse_chittorgarh(url):
+    """Financials, quota %, strengths, fresh/OFS split. Static per IPO."""
+    out = {}
+    try:
+        text = strip_html(fetch(url))
+    except Exception as e:
+        print(f"SKIP chittorgarh {url}: {e}")
+        return out
+    text = text.replace("&rsquo;", "'").replace("&nbsp;", " ").replace("&minus;", "-")
+    m = re.search(r"Period Ended ((?:\d{1,2} [A-Z][a-z]{2} \d{4} ?)+)Assets", text)
+    if m:
+        raw_periods = re.findall(r"\d{1,2} ([A-Z][a-z]{2}) (\d{4})", m.group(1))
+        periods = [f"FY{y[2:]}" if mon == "Mar" else f"H1 FY{str(int(y)+1)[2:]}"
+                   for mon, y in raw_periods]
+        seg = text[m.end(): m.end() + 1200]
+        fin = {"periods": periods}
+        for label, field in [("Total Income", "revenue"), ("Profit After Tax", "pat"),
+                             ("EBITDA", "ebitda"), ("Total Borrowing", "borrowing"),
+                             ("NET Worth", "net_worth")]:
+            mm = re.search(rf"{label} (-?[\d,]+(?:\.\d+)?(?: -?[\d,]+(?:\.\d+)?){{2,3}})", seg)
+            if mm:
+                fin[field] = _nums(mm.group(1))[:len(periods)]
+        if fin.get("revenue"):
+            # Source lists newest first; store oldest -> newest for charts.
+            for k in list(fin):
+                fin[k] = list(reversed(fin[k]))
+            out["financials"] = fin
+    for label, field in [("QIB", "quota_qib_pct"), ("NII", "quota_nii_pct"),
+                         ("RII", "quota_retail_pct")]:
+        m = re.search(rf"\((\d+(?:\.\d+)?)%\) (?:are )?allocated to {label}\b", text)
+        if m:
+            out[field] = float(m.group(1))
+    m = re.search(r"Competitive Strengths (.+?)(?:\+ Read More|Issue Reservation)", text)
+    if m:
+        parts = [p.strip() for p in m.group(1).split(". ") if len(p.strip()) > 12]
+        if parts:
+            out["strengths"] = [p.rstrip(".") for p in parts[:3]]
+    m = re.search(r"fresh issue of [\d.]+ crore shares aggregating to ₹ ?([\d,]+(?:\.\d+)?) crores", text, re.I)
+    if m:
+        out["fresh_cr"] = round(float(m.group(1).replace(",", "")))
+    m = re.search(r"offer for sale of [\d.]+ crore shares aggregating to ₹ ?([\d,]+(?:\.\d+)?) crores", text, re.I)
+    if m:
+        out["ofs_cr"] = round(float(m.group(1).replace(",", "")))
+    m = re.search(r"Market Cap ₹ ?([\d,]+(?:\.\d+)?) Cr", text)
+    if m:
+        out["market_cap_cr"] = round(float(m.group(1).replace(",", "")))
+    return out
+
+
+def positives_negatives(ipo):
+    """2-3 positives / negatives derived transparently from the numbers."""
+    pos, neg = [], []
+    fin = ipo.get("financials") or {}
+    rev, pat = fin.get("revenue") or [], fin.get("pat") or []
+    periods = fin.get("periods") or []
+    full = [idx for idx, p in enumerate(periods) if p.startswith("FY")]
+    li = full[-1] if full else (len(rev) - 1 if rev else None)  # latest full FY
+    if li is not None and li >= 1 and len(rev) > li and rev[li - 1] > 0:
+        growth = (rev[li] - rev[li - 1]) / rev[li - 1] * 100
+        if growth >= 20:
+            pos.append(f"Revenue tezi se badha hai — pichhle saal se +{growth:.0f}%")
+        elif growth < 0:
+            neg.append(f"Revenue gira hai — pichhle saal se {growth:.0f}%")
+    if li is not None and len(pat) > li:
+        if pat[li] > 0 and rev and rev[li] > 0:
+            margin = pat[li] / rev[li] * 100
+            if margin >= 15:
+                pos.append(f"Profit margin majboot hai — PAT margin {margin:.0f}%")
+            elif margin < 5:
+                neg.append(f"Profit margin patla hai — PAT margin sirf {margin:.1f}%")
+        elif pat[li] <= 0:
+            neg.append("Company abhi loss mein hai (PAT negative)")
+    if li is not None and li >= 1 and len(pat) > li and pat[li - 1] > 0 and pat[li] > pat[li - 1] * 1.3:
+        pos.append("Profit (PAT) mein tez growth hai")
+    bor, nw = fin.get("borrowing") or [], fin.get("net_worth") or []
+    if bor and nw and nw[-1] > 0 and bor[-1] / nw[-1] > 1:
+        neg.append(f"Karza zyada hai — borrowing net worth ka {bor[-1]/nw[-1]:.1f}x")
+    if ipo.get("ofs_cr") and ipo.get("issue_cr") and ipo["ofs_cr"] / ipo["issue_cr"] > 0.5:
+        neg.append(f"Issue ka bada hissa OFS hai (₹{ipo['ofs_cr']} Cr) — paisa company ko nahi jayega")
+    if ipo.get("fresh_cr") and ipo.get("issue_cr") and ipo["fresh_cr"] / ipo["issue_cr"] >= 0.7:
+        pos.append("Issue ka zyada hissa fresh hai — paisa company ki growth mein lagega")
+    for s in ipo.get("strengths") or []:
+        if len(pos) >= 3:
+            break
+        pos.append(s)
+    if ipo.get("status") in ("live", "closed"):
+        if ipo.get("sub_qib") is not None and ipo["sub_qib"] >= 5:
+            pos.append(f"QIB demand majboot hai — {ipo['sub_qib']}x subscribed")
+        elif ipo.get("sub_qib") == 0:
+            neg.append("QIB response abhi tak zero hai")
+    return pos[:3], neg[:3]
 
 
 def find_numbers_near(text, key):
@@ -234,13 +351,30 @@ def main():
                            or ipo.get("actual_gain_pct") is None)
             if need_detail and row.get("slug"):
                 detail = parse_detail(row["slug"])
-                for field in ("lot", "issue_cr", "listing",
+                for field in ("lot", "issue_cr", "listing", "about",
                               "sub_qib", "sub_nii", "sub_retail",
                               "listing_price", "actual_gain_pct"):
                     if field.startswith("sub_") and row["status"] == "upcoming":
                         continue  # no bids yet; zeros would fake an AVOID
                     if field in detail:
                         set_field(ipo, field, detail[field])
+        # Static detail (financials/quota/strengths) from Chittorgarh,
+        # fetched once per IPO and then kept.
+        links = None
+        for ipo in ipos:
+            if not ipo.get("financials"):
+                if links is None:
+                    links = chittorgarh_links()
+                url = ipo.get("chittorgarh_url") or links.get(name_key(ipo["name"]))
+                if url:
+                    set_field(ipo, "chittorgarh_url", url)
+                    for field, value in parse_chittorgarh(url).items():
+                        set_field(ipo, field, value)
+            pos, neg = positives_negatives(ipo)
+            if pos:
+                set_field(ipo, "positives", pos)
+            if neg:
+                set_field(ipo, "negatives", neg)
     else:
         # Primary down: at least refresh subscription for known IPOs.
         texts = []

@@ -97,6 +97,31 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
   .bottomnav a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:11px;padding:10px 2px}
   .bottomnav a span{display:block;font-size:18px}
 }
+
+.more{text-align:center;color:var(--gold);font-weight:700;font-size:13px;margin-top:10px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(10,30,20,.55);z-index:50;overflow-y:auto;padding:14px}
+.modal-bg.open{display:block}
+.modal{background:var(--bg);max-width:640px;margin:10px auto;border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:rise .35s ease both}
+.modal h3{font-family:Georgia,serif;font-size:26px;color:var(--green);margin:6px 0 2px}
+.modal h4{font-family:Georgia,serif;color:var(--green);margin:20px 0 8px;font-size:18px}
+.closebtn{float:right;background:var(--green);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.qbar{margin:8px 0}.qbar .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.qbar .track{height:14px;background:#eee5cf;border-radius:8px;overflow:hidden;margin-top:3px}
+.qbar .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green2),var(--gold));transition:width .6s ease}
+.qbar .fill.sub{background:linear-gradient(90deg,#b8860b,#e3b341)}
+.finchart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:18px;border-bottom:2px solid var(--border)}
+.fingroup{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:5px;height:100%;position:relative}
+.finbar{width:26px;border-radius:6px 6px 0 0;position:relative}
+.finbar.rev{background:var(--green2)}.finbar.pat{background:var(--gold)}.finbar.pat.negbar{background:var(--red)}
+.finbar span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap}
+.finlabels{display:flex;gap:14px}.finlabels div{flex:1;text-align:center;font-size:12px;font-weight:700;padding-top:5px}
+.legend{font-size:12px;color:var(--muted);margin-top:6px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.pn{grid-template-columns:1fr}}
+.pn ul{margin:0;padding-left:18px;font-size:14px;line-height:1.55}
+.pn .box{border-radius:14px;padding:12px 14px}
+.pn .posbox{background:#e7f5ec}.pn .negbox{background:#fdecea}
+.about{font-size:14px;line-height:1.6;color:#3c4a3f}
 </style>
 </head>
 <body>
@@ -138,6 +163,7 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
 
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBody"></div></div>
 <script>
 let IPOS=[],statusFilter='live',typeFilter='all',query='';
 const fmt=(v,s='')=>v==null?'—':v+s;
@@ -175,7 +201,7 @@ function card(i){
   const g=gmpPct(i),p=predict(i),d=decision(i);
   const lotAmt=(i.lot&&i.price_high)?'₹'+(i.lot*i.price_high).toLocaleString('en-IN'):'—';
   const subBar=i.sub_total!=null?Math.min(100,i.sub_total*10):0;
-  return `<article class="card">
+  return `<article class="card" data-ipo="${i.name}" style="cursor:pointer">
     <span class="tag ${i.status}">${i.status.toUpperCase()}</span><span class="tag">${i.type}</span>
     <h3>${i.name}</h3><div class="meta">${i.sector||''} • ${dateFmt(i.open)} – ${dateFmt(i.close)} • Listing: ${dateFmt(i.listing)}</div>
     <div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}">
@@ -199,8 +225,82 @@ function card(i){
     ${i.status==='listed'&&i.actual_gain_pct!=null?`<div class="rows"><div><span>Listing Price</span><b>₹${i.listing_price}</b></div><div><span>Actual Listing Gain</span><b class="${i.actual_gain_pct>=0?'pos':'neg'}">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}%</b></div></div>`:''}
     ${i.status!=='listed'?`<div class="decision ${d}">Expert Decision: ${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>`:''}
     ${i.note?`<div class="note">💡 ${i.note}</div>`:''}
+    <div class="more">Pura data dekho →</div>
   </article>`;
 }
+
+function barRow(label,pct,val,cls){
+  return `<div class="qbar"><div class="lab"><span>${label}</span><span>${val}</span></div><div class="track"><div class="fill ${cls||''}" style="width:${Math.max(2,Math.min(100,pct))}%"></div></div></div>`;
+}
+function openDetail(name){
+  const i=IPOS.find(x=>x.name===name); if(!i) return;
+  const g=gmpPct(i),p=predict(i),d=decision(i);
+  const lotAmt=(i.lot&&i.price_high)?'₹'+(i.lot*i.price_high).toLocaleString('en-IN'):'—';
+  let quota='';
+  if(i.quota_qib_pct!=null){
+    quota=`<h4>📊 Issue mein hissa (Quota %)</h4>`+
+      barRow('QIB',i.quota_qib_pct,i.quota_qib_pct+'%')+
+      barRow('NII / HNI',i.quota_nii_pct||0,(i.quota_nii_pct??'—')+'%')+
+      barRow('Retail',i.quota_retail_pct||0,(i.quota_retail_pct??'—')+'%');
+  }
+  let subs='';
+  if(i.sub_total!=null){
+    const mx=Math.max(i.sub_total,i.sub_qib||0,i.sub_nii||0,i.sub_retail||0,1);
+    subs=`<h4>🔥 Subscription kitna hua</h4>`+
+      barRow('Total',i.sub_total/mx*100,i.sub_total+'x','sub')+
+      (i.sub_qib!=null?barRow('QIB',i.sub_qib/mx*100,i.sub_qib+'x','sub'):'')+
+      (i.sub_nii!=null?barRow('NII / HNI',i.sub_nii/mx*100,i.sub_nii+'x','sub'):'')+
+      (i.sub_retail!=null?barRow('Retail',i.sub_retail/mx*100,i.sub_retail+'x','sub'):'');
+  }
+  let fin='';
+  if(i.financials&&i.financials.revenue){
+    const f=i.financials,mx=Math.max(...f.revenue.map(Math.abs),...(f.pat||[]).map(Math.abs),1);
+    fin=`<h4>💰 Financials (₹ Crore)</h4><div class="finchart">`+
+      f.periods.map((per,idx)=>{
+        const r=f.revenue[idx],pa=(f.pat||[])[idx];
+        return `<div class="fingroup"><div class="finbar rev" style="height:${Math.max(3,Math.abs(r)/mx*82)}%"><span>${Math.round(r)}</span></div>`+
+        (pa!=null?`<div class="finbar pat ${pa<0?'negbar':''}" style="height:${Math.max(3,Math.abs(pa)/mx*82)}%"><span>${Math.round(pa)}</span></div>`:'')+`</div>`;
+      }).join('')+`</div><div class="finlabels">${f.periods.map(per=>`<div>${per}</div>`).join('')}</div>`+
+      `<div class="legend">🟩 Revenue (Total Income) &nbsp; 🟨 Profit (PAT) &nbsp; 🟥 Loss</div>`;
+  }
+  let pn='';
+  if((i.positives&&i.positives.length)||(i.negatives&&i.negatives.length)){
+    pn=`<h4>⚖️ Positive / Negative</h4><div class="pn">`+
+      `<div class="box posbox"><b>✅ Positives</b><ul>${(i.positives||[]).map(x=>`<li>${x}</li>`).join('')||'<li>—</li>'}</ul></div>`+
+      `<div class="box negbox"><b>⚠️ Negatives</b><ul>${(i.negatives||[]).map(x=>`<li>${x}</li>`).join('')||'<li>—</li>'}</ul></div></div>`;
+  }
+  document.getElementById('modalBody').innerHTML=`
+    <button class="closebtn" onclick="closeDetail()">✕</button>
+    <span class="tag ${i.status}">${i.status.toUpperCase()}</span><span class="tag">${i.type}</span>
+    <h3>${i.name}</h3>
+    <div class="meta">${dateFmt(i.open)} – ${dateFmt(i.close)} • Listing: ${dateFmt(i.listing)}</div>
+    <div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}"><div class="gmp-label">GMP (Unofficial)</div>
+      <div class="gmp-big">${g!=null?(g>0?'+':'')+g.toFixed(1)+'%':'—'}</div>
+      ${i.gmp!=null?`<div class="gmp-amt">₹${i.gmp} premium</div>`:''}</div>
+    ${p!=null&&i.status!=='listed'?`<div class="pred">🎯 IPO WAALA Predicted Listing<div class="bignum ${p>0?'pos':'neg'}">${p>0?'+':''}${p}%</div></div>`:''}
+    ${i.status!=='listed'?`<div class="decision ${d}">Expert Decision: ${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>`:''}
+    <h4>🧾 Issue Details</h4>
+    <div class="rows">
+      <div><span>Price Band</span><b>${i.price_low?'₹'+i.price_low+' – ₹'+i.price_high:'Awaited'}</b></div>
+      <div><span>Issue Size</span><b>${i.issue_cr?'₹'+i.issue_cr.toLocaleString('en-IN')+' Cr':'—'}</b></div>
+      ${i.fresh_cr?`<div><span>Fresh Issue</span><b>₹${i.fresh_cr.toLocaleString('en-IN')} Cr</b></div>`:''}
+      ${i.ofs_cr?`<div><span>Offer for Sale (OFS)</span><b>₹${i.ofs_cr.toLocaleString('en-IN')} Cr</b></div>`:''}
+      ${i.market_cap_cr?`<div><span>Market Cap</span><b>₹${i.market_cap_cr.toLocaleString('en-IN')} Cr</b></div>`:''}
+      <div><span>Lot Size</span><b>${fmt(i.lot)} shares</b></div>
+      <div><span>Min. Investment</span><b>${lotAmt}</b></div>
+      <div><span>Open – Close</span><b>${dateFmt(i.open)} – ${dateFmt(i.close)}</b></div>
+      <div><span>Listing Date</span><b>${dateFmt(i.listing)}</b></div>
+      ${i.status==='listed'&&i.actual_gain_pct!=null?`<div><span>Listing Gain</span><b class="${i.actual_gain_pct>=0?'pos':'neg'}">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}% (₹${i.listing_price})</b></div>`:''}
+    </div>
+    ${quota}${subs}${fin}${pn}
+    ${i.about?`<h4>🏢 Company ke baare mein</h4><p class="about">${i.name} is ${i.about}</p>`:''}
+  `;
+  document.getElementById('modalBg').classList.add('open');
+  document.getElementById('modalBg').scrollTop=0;
+}
+function closeDetail(){document.getElementById('modalBg').classList.remove('open')}
+document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeDetail()});
+document.addEventListener('click',e=>{const c=e.target.closest('.card[data-ipo]');if(c)openDetail(c.dataset.ipo)});
 function render(){
   const live=IPOS.filter(i=>i.status==='live'),up=IPOS.filter(i=>i.status==='upcoming');
   const best=live.map(i=>({i,p:predict(i)})).filter(x=>x.p!=null).sort((a,b)=>b.p-a.p)[0];
