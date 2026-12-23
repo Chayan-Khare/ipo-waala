@@ -1,5 +1,5 @@
 // IPO WAALA service worker — app shell cache, data hamesha fresh.
-const CACHE = 'ipo-waala-v2';
+const CACHE = 'ipo-waala-v3';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icons/icon.svg'];
 
 self.addEventListener('install', e => {
