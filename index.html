@@ -101,7 +101,6 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 <body>
 <header>
   <div class="brand"><div class="logo">I</div><div><h1>IPO <span>WAALA</span></h1><p>🇮🇳 Aapka IPO Dost — GMP | Subscription | Listing Prediction</p></div></div>
-  <div class="updated" id="updated">Data load ho raha hai…</div>
 </header>
 <main>
   <div class="disclaimer">⚠️ <b>Disclaimer:</b> Ye website sirf <b>educational purpose</b> ke liye hai. Hum SEBI-registered investment adviser nahi hain. GMP unofficial hai, listing gain ki koi guarantee nahi hoti. Invest karne se pehle apni research khud karein.</div>
@@ -222,7 +221,6 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{do
 document.getElementById('search').addEventListener('input',e=>{query=e.target.value.toLowerCase();render()});
 fetch('data/ipos.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
-  document.getElementById('updated').textContent='🕐 Last updated: '+new Date(d.updated_at).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST • '+(d.source_note||'');
   render();
 }).catch(()=>{document.getElementById('cards').innerHTML='<div class="empty">Data load nahi hua. Thodi der mein refresh karo.</div>'});
 </script>
