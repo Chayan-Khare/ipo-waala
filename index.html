@@ -153,6 +153,15 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 .installbtn{display:block;width:100%;margin-top:18px;background:linear-gradient(90deg,var(--green),var(--green2));color:#fff;border:none;padding:15px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(11,61,46,.35)}
 .installbtn:active{transform:scale(.98)}
 .laterbtn{display:block;width:100%;margin-top:10px;background:none;border:none;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;padding:8px}
+
+.downloadsec{background:linear-gradient(135deg,var(--green),#072a20);border:2px solid var(--gold);border-radius:22px;padding:30px 24px;text-align:center;color:#fff;box-shadow:0 14px 36px rgba(11,61,46,.35)}
+.downloadsec img{width:88px;height:88px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.downloadsec h2{font-family:Georgia,serif;font-size:28px;margin:16px 0 6px;border:none;color:#fff}
+.downloadsec h2 span{color:var(--gold)}
+.downloadsec p{font-size:15px;opacity:.9;max-width:460px;margin:auto;line-height:1.6}
+.downloadbtn{display:inline-block;margin-top:20px;background:linear-gradient(90deg,var(--gold),#e3b341);color:var(--green);border:none;padding:16px 34px;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.downloadbtn:active{transform:scale(.98)}
+.downloadsec .small{font-size:12px;opacity:.75;margin-top:12px}
 </style>
 </head>
 <body>
@@ -187,6 +196,15 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
   <section id="calendar">
     <h2>📅 IPO Calendar</h2>
     <div class="tablewrap"><table id="calTable"><thead><tr><th>IPO</th><th>Open</th><th>Close</th><th>Listing</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section>
+    <div class="downloadsec">
+      <img src="/icons/icon.svg" alt="IPO WAALA App">
+      <h2>IPO WAALA <span>App</span> Download Karo</h2>
+      <p>GMP, live subscription, predicted listing aur expert decision — sab kuch ek tap mein, bina browser khole. Bilkul free, 1 MB se bhi kam size.</p>
+      <button class="downloadbtn" id="downloadSectionBtn">📲 App Download Karo</button>
+      <div class="small">Android aur iPhone dono par chalega • Play Store ki zaroorat nahi</div>
+    </div>
   </section>
 </main>
 <nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a></nav>
@@ -391,6 +409,25 @@ document.getElementById('installBtn').addEventListener('click',async()=>{
 });
 document.getElementById('installLater').addEventListener('click',()=>installPop.classList.remove('open'));
 installPop.addEventListener('click',e=>{if(e.target.id==='installPop')installPop.classList.remove('open')});
+
+document.getElementById('downloadSectionBtn').addEventListener('click',async()=>{
+  if(isStandalone){alert('App pehle se install hai bhai ✅');return;}
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt=null;
+  }else{
+    // Prompt available nahi (iPhone ya pehle dismiss kiya) — popup instructions dikhao.
+    if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+      document.querySelector('#installPop p').innerHTML='App download karo — Safari mein neeche <b>Share</b> button dabao, phir <b>"Add to Home Screen"</b> chuno.';
+      document.getElementById('installBtn').textContent='Samajh gaya 👍';
+    }else{
+      document.querySelector('#installPop p').innerHTML='Browser ke menu (⋮) mein <b>"Install app"</b> ya <b>"Add to Home screen"</b> chuno — app turant install ho jayega.';
+      document.getElementById('installBtn').textContent='Samajh gaya 👍';
+    }
+    installPop.classList.add('open');
+  }
+});
 fetch('data/ipos.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
