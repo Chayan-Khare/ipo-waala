@@ -399,35 +399,14 @@ if(!isStandalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)){
     installPop.classList.add('open');
   },800);
 }
-document.getElementById('installBtn').addEventListener('click',async()=>{
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt=null;
-  }
+document.getElementById('installBtn').addEventListener('click',()=>{
   installPop.classList.remove('open');
+  window.location.href='/api/apk';
 });
 document.getElementById('installLater').addEventListener('click',()=>installPop.classList.remove('open'));
 installPop.addEventListener('click',e=>{if(e.target.id==='installPop')installPop.classList.remove('open')});
 
-document.getElementById('downloadSectionBtn').addEventListener('click',async()=>{
-  if(isStandalone){alert('App pehle se install hai bhai ✅');return;}
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt=null;
-  }else{
-    // Prompt available nahi (iPhone ya pehle dismiss kiya) — popup instructions dikhao.
-    if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
-      document.querySelector('#installPop p').innerHTML='App download karo — Safari mein neeche <b>Share</b> button dabao, phir <b>"Add to Home Screen"</b> chuno.';
-      document.getElementById('installBtn').textContent='Samajh gaya 👍';
-    }else{
-      document.querySelector('#installPop p').innerHTML='Browser ke menu (⋮) mein <b>"Install app"</b> ya <b>"Add to Home screen"</b> chuno — app turant install ho jayega.';
-      document.getElementById('installBtn').textContent='Samajh gaya 👍';
-    }
-    installPop.classList.add('open');
-  }
-});
+document.getElementById('downloadSectionBtn').addEventListener('click',()=>{window.location.href='/api/apk'});
 fetch('data/ipos.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();

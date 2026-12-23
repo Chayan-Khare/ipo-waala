@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.ipo_waala.twa",
+        "sha256_cert_fingerprints": ["EE:B5:D9:9B:0C:41:5B:36:82:A7:70:53:8A:87:28:42:EB:69:47:CB:9F:8E:85:CB:5C:3D:39:B2:32:B9:E3:B2"]
+      }
+    }]
