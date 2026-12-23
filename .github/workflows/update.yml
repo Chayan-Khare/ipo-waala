@@ -1,0 +1,32 @@
+name: Update IPO data
+
+on:
+  schedule:
+    - cron: "*/30 4-12 * * 1-5"
+    - cron: "30 2 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run scraper
+        run: python scraper/scrape.py
+      - name: Commit updated data (if changed)
+        run: |
+          git config user.name "ipo-waala-bot"
+          git config user.email "actions@github.com"
+          git add data/ipos.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "Auto-update IPO data $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
