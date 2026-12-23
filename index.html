@@ -39,7 +39,8 @@ nav.tabs button.active{background:var(--green);color:#fff;border-color:var(--gre
 .bar{height:8px;background:#f0ead6;border-radius:99px;overflow:hidden;margin:4px 0 8px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:99px}
 .decision{margin-top:12px;padding:12px;border-radius:12px;text-align:center;font-weight:800;letter-spacing:.5px}
-.decision.APPLY{background:#d9f2e3;color:#0b5a34}.decision.AVOID{background:#fde3e0;color:var(--red)}.decision.NEUTRAL{background:#fdf0d0;color:var(--amber)}
+.decision.APPLY{background:#d9f2e3;color:#0b5a34}.decision.AVOID{background:#fde3e0;color:var(--red)}.decision.NEUTRAL{background:#fdf0d0;color:var(--amber)}.decision.PENDING{background:#eceff3;color:#44546a}
+.decision small{display:block;font-weight:600;font-size:12px;margin-top:3px;letter-spacing:0}
 .pred{font-size:13px;text-align:center;margin-top:6px;color:var(--muted)}
 .pred b{color:var(--green);font-size:16px}
 .note{font-size:13px;background:#fffbe9;border:1px solid #f0e3ae;padding:8px 10px;border-radius:10px;margin-top:10px}
@@ -159,10 +160,23 @@ function predict(i){
   return Math.round(p*10)/10;
 }
 function decision(i){
-  const p=predict(i); if(p==null) return 'NEUTRAL';
-  if(i.sub_qib===0||p<=2) return 'AVOID';
-  if(p>=12&&(i.sub_qib==null||i.sub_qib>=1)) return 'APPLY';
-  return 'NEUTRAL';
+  // Expert decision sirf last day 3:00 PM IST ke baad, QIB + GMP dekhkar.
+  // Usse pehle PENDING. Rule: GMP > 5% -> APPLY; warna QIB achha (>=2x) -> APPLY; warna AVOID.
+  if(i.status==='listed') return 'NEUTRAL';
+  const nowIST=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const close3pm=i.close?new Date(i.close+'T15:00:00'):null;
+  if(!close3pm||nowIST<close3pm) return 'PENDING';
+  const g=gmpPct(i);
+  if(g!=null&&g>5) return 'APPLY';
+  if(i.sub_qib!=null&&i.sub_qib>=2) return 'APPLY';
+  return 'AVOID';
+}
+function decisionNote(i,d){
+  if(d!=='PENDING'||!i.close) return '';
+  const todayIST=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  return i.close===todayIST
+    ? '<small>Final decision: Last day today at 3 PM</small>'
+    : `<small>Final decision: Last day ${dateFmt(i.close)} at 3 PM</small>`;
 }
 function card(i){
   const g=gmpPct(i),p=predict(i),d=decision(i);
@@ -190,7 +204,7 @@ function card(i){
       <div><span>Retail</span><b>${i.sub_retail!=null?i.sub_retail+'x':'—'}</b></div>
     </div>`:''}
     ${i.status==='listed'&&i.actual_gain_pct!=null?`<div class="rows"><div><span>Listing Price</span><b>₹${i.listing_price}</b></div><div><span>Actual Listing Gain</span><b class="${i.actual_gain_pct>=0?'pos':'neg'}">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}%</b></div></div>`:''}
-    ${p!=null&&i.status!=='listed'?`<div class="decision ${d}">Expert Decision: ${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'😐 NEUTRAL'}</div>`:''}
+    ${i.status!=='listed'?`<div class="decision ${d}">Expert Decision: ${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>`:''}
     ${i.note?`<div class="note">💡 ${i.note}</div>`:''}
   </article>`;
 }
