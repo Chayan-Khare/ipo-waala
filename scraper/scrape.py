@@ -31,7 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "ipos.json"
 IST = timezone(timedelta(hours=5, minutes=30))
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; IPOWAALA-bot/1.0; +https://ipowaala.bbroot.com)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; IPOWAALA-bot/1.0; +https://ipo-waala.vercel.app)"}
 
 SOURCES = [
     "https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
@@ -47,7 +47,10 @@ def fetch(url, timeout=20):
 
 
 def strip_html(html):
-    html = re.sub(r"(?is)<(script|style).*?</\1>", " ", html)
+    # Keep <script> contents: ipowatch embeds its IPO table as JSON inside a
+    # script blob ("name":..., "gmp":27, "subscription":0.25), which the
+    # regex matcher below reads. Only styles are dropped.
+    html = re.sub(r"(?is)<style.*?</style>", " ", html)
     text = re.sub(r"(?s)<[^>]+>", " ", html)
     return re.sub(r"\s+", " ", text)
 
