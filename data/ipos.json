@@ -2,7 +2,7 @@
   "ipos": [
     {
       "close": "2026-12-24",
-      "gmp": 27.0,
+      "gmp": 0.4,
       "issue_cr": 3409,
       "listing": "2026-12-30",
       "lot": 153,
@@ -21,7 +21,7 @@
     },
     {
       "close": "2026-12-24",
-      "gmp": 0.0,
+      "gmp": 5.0,
       "issue_cr": 400,
       "listing": "2026-12-30",
       "lot": 105,
@@ -35,12 +35,12 @@
       "sub_nii": 4.65,
       "sub_qib": 2.03,
       "sub_retail": 2.03,
-      "sub_total": 2.45,
+      "sub_total": 2.44,
       "type": "Mainboard"
     },
     {
       "close": "2026-12-24",
-      "gmp": 0.0,
+      "gmp": 3.5,
       "issue_cr": 135,
       "listing": "2026-12-30",
       "lot": 110,
@@ -59,7 +59,7 @@
     },
     {
       "close": "2026-12-24",
-      "gmp": null,
+      "gmp": 0.0,
       "issue_cr": null,
       "listing": "2026-12-30",
       "lot": 1600,
@@ -73,12 +73,12 @@
       "sub_nii": null,
       "sub_qib": null,
       "sub_retail": null,
-      "sub_total": null,
+      "sub_total": 0.99,
       "type": "SME"
     },
     {
       "close": "2026-12-22",
-      "gmp": 303.0,
+      "gmp": 271.0,
       "issue_cr": 1100,
       "listing": "2026-12-28",
       "lot": 27,
@@ -97,7 +97,7 @@
     },
     {
       "close": "2026-12-21",
-      "gmp": 103,
+      "gmp": 119.0,
       "issue_cr": 3673,
       "listing": "2026-12-24",
       "lot": 35,
@@ -116,7 +116,7 @@
     },
     {
       "close": "2026-12-18",
-      "gmp": 4,
+      "gmp": 1.5,
       "issue_cr": 425,
       "listing": "2026-12-23",
       "lot": 208,
@@ -135,7 +135,7 @@
     },
     {
       "close": "2026-12-18",
-      "gmp": 1,
+      "gmp": 1.5,
       "issue_cr": null,
       "listing": "2026-12-23",
       "lot": 136,
@@ -149,20 +149,20 @@
       "sub_nii": null,
       "sub_qib": null,
       "sub_retail": 0.41,
-      "sub_total": 1.0,
+      "sub_total": 2.31,
       "type": "Mainboard"
     },
     {
       "close": "2026-12-30",
-      "gmp": null,
+      "gmp": 18.0,
       "issue_cr": null,
       "listing": "2027-01-04",
       "lot": null,
       "name": "Transline Technologies",
-      "note": "Price band awaited",
+      "note": "",
       "open": "2026-12-28",
-      "price_high": null,
-      "price_low": null,
+      "price_high": 265,
+      "price_low": 252,
       "sector": "Technology",
       "status": "upcoming",
       "sub_nii": null,
@@ -253,5 +253,5 @@
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T01:39:58+05:30"
+  "updated_at": "2026-12-24T01:55:58+05:30"
 }

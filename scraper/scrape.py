@@ -34,9 +34,12 @@ IST = timezone(timedelta(hours=5, minutes=30))
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; IPOWAALA-bot/1.0; +https://ipo-waala.vercel.app)"}
 
 SOURCES = [
-    "https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
-    "https://ipowatch.in/ipo-grey-market-premium-latest-ipo-gmp/",
+    # iposaathi GMP table is the freshest consensus source we found
+    # (ipowatch was removed: its Sagar GMP stayed stuck at the 17 Dec
+    # value of ₹27 while every other tracker showed ~₹0.4-1).
+    "https://iposaathi.com/gmp/",
     "https://www.investorgain.com/report/live-ipo-gmp/331/",
+    "https://www.chittorgarh.com/ipo/ipo_dashboard.asp",
 ]
 
 
@@ -68,6 +71,18 @@ def find_numbers_near(text, key):
     if idx < 0:
         return out
     window = text[idx: idx + 900]
+    # iposaathi table row: "Sagar Defence Engineering IPO ₹93 – ₹98 0.25x ₹0.4 (0.4%)"
+    # SME rows have a single price: "Maharaja Polyfab IPO ₹84 0.99x ₹0 (0.0%)"
+    m = re.search(r"₹[\d,]+(?:\s*–\s*₹[\d,]+)?\s+(?:(\d+(?:\.\d+)?)x|N/A)\s+₹(-?\d+(?:\.\d+)?)\s*\(", window)
+    if m:
+        if m.group(1):
+            out["sub_total"] = float(m.group(1))
+        out["gmp"] = float(m.group(2))
+        return out
+    # investorgain subscription row: "Sagar Defence Engineering IPO O 🔥 0.27x 98 ₹3409.29 Cr"
+    m = re.search(r"(\d+(?:\.\d+)?)x\s+\d+\s+&#8377;", window)
+    if m:
+        out["sub_total"] = float(m.group(1))
     # Embedded JSON style: "gmp":27, "subscription":2.45
     m = re.search(r'"gmp"\s*:\s*(-?\d+(?:\.\d+)?)', window)
     if m:
