@@ -108,6 +108,28 @@ async function fetchGmpInfo(){
   return map;
 }
 
+
+// Sabse fresh source (alphave): GMP + total subscription, minute-level updates.
+async function fetchAlphave(){
+  const map={};
+  try{
+    const r=await fetch("https://www.alphave.in/ipo",{headers:HEADERS});
+    if(!r.ok) return map;
+    let text=await r.text();
+    text=text.replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<script[\s\S]*?<\/script>/gi," ");
+    text=stripHtml(text);
+    const re=/₹(-?\d+(?:\.\d+)?) \+ ?(-?\d+(?:\.\d+)?) % ([\d.]+) ×/g;
+    for(const m of text.matchAll(re)){
+      const before=text.slice(Math.max(0,m.index-260),m.index);
+      const names=[...before.matchAll(/([A-Z][A-Za-z&().\-]+(?: [A-Z][A-Za-z&().\-]+){0,4})(?: Limited)? (?:Mainboard|SME) /g)];
+      if(!names.length) continue;
+      const name=names[names.length-1][1].replace(/^(Subscription|GMP) /,"");
+      map[nameKey(name)]={gmp:+m[1],sub_total:+m[3]};
+    }
+  }catch(e){}
+  return map;
+}
+
 module.exports = async (req, res) => {
   const host = req.headers.host;
   let base;
@@ -157,10 +179,13 @@ module.exports = async (req, res) => {
         }
       }
       await Promise.all(detailJobs);
-      const gmpInfo=await fetchGmpInfo();
+      const [gmpInfo,alphave]=await Promise.all([fetchGmpInfo(),fetchAlphave()]);
       for(const ipo of ipos){
+        if(ipo.status==="listed") continue;
         const g=gmpInfo[nameKey(ipo.name)];
-        if(g!=null && ipo.status!=="listed") ipo.gmp=g;
+        if(g!=null) ipo.gmp=g;
+        const av=alphave[nameKey(ipo.name)];
+        if(av){ ipo.gmp=av.gmp; ipo.sub_total=av.sub_total; }
       }
       const order = {live:0,upcoming:1,closed:2,listed:3};
       ipos.sort((a,b)=>{
@@ -175,7 +200,7 @@ module.exports = async (req, res) => {
     }
   }catch(e){ /* live source fail = static data hi sahi */ }
   res.setHeader("Content-Type","application/json; charset=utf-8");
-  // CDN cache 15 minute: har 15 min mein fresh data, beech mein instant load.
-  res.setHeader("Cache-Control","public, s-maxage=900, stale-while-revalidate=300");
+  // CDN cache 1 minute: subscription minute-level fresh rehta hai.
+  res.setHeader("Cache-Control","public, s-maxage=60, stale-while-revalidate=120");
   res.status(200).json(base);
 };

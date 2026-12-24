@@ -610,10 +610,15 @@ document.getElementById('chatClose').addEventListener('click',()=>chatPanel.clas
 document.getElementById('chatSend').addEventListener('click',()=>sendChat());
 document.getElementById('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 
-fetch('/api/ipos').then(r=>r.json()).then(d=>{
-  IPOS=d.ipos||[];
-  render();
-}).catch(()=>{document.getElementById('cards').innerHTML='<div class="empty">Data load nahi hua. Thodi der mein refresh karo.</div>'});
+function loadData(){
+  return fetch('/api/ipos').then(r=>r.json()).then(d=>{
+    IPOS=d.ipos||IPOS;
+    render();
+  });
+}
+loadData().catch(()=>{document.getElementById('cards').innerHTML='<div class="empty">Data load nahi hua. Thodi der mein refresh karo.</div>'});
+// Har 1 minute mein khud fresh data — page refresh karne ki zaroorat nahi.
+setInterval(()=>loadData().catch(()=>{}),60000);
 </script>
 </body>
 </html>
