@@ -177,6 +177,33 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 .chatinput{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
 .chatinput input{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px}
 .chatinput button{background:var(--green);color:#fff;border:none;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer}
+
+/* Professional clean design (IPOwiz style) */
+body{background:#f6f7f9}
+.grid{grid-template-columns:1fr;gap:0;background:#fff;border:1px solid #e6e8ee;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(16,24,40,.06)}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.card{border:none;border-bottom:1px solid #eceef3;border-radius:0;box-shadow:none;padding:18px 20px;background:#fff}
+.card:hover{transform:none;box-shadow:inset 0 0 0 999px rgba(11,61,46,.02)}
+.cardhead{display:flex;align-items:center;gap:14px}
+.ipologo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--green2));color:var(--gold);display:grid;place-items:center;font-family:Georgia,serif;font-weight:800;font-size:19px;flex:none;border:1px solid #e6e8ee}
+.cardhead h3{font-family:system-ui,sans-serif;font-size:18px;font-weight:700;color:#101828}
+.cardsub{font-size:13px;color:#8a6d4b;margin-top:2px}
+.askbtn{margin-left:auto;background:none;border:none;color:#4f46e5;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.statcols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
+.statcols .lab{font-size:13px;color:#98a2b3;font-weight:600}
+.statcols .val{font-size:18px;font-weight:700;color:#101828;margin-top:3px}
+.statcols .val.pos{color:#079455}.statcols .val.neg{color:var(--red)}
+.cardfoot{display:flex;gap:10px;align-items:stretch;margin-top:16px}
+.cardfoot .pred{flex:1;margin:0;padding:9px}
+.cardfoot .pred .bignum{font-size:22px;display:inline;margin-left:6px}
+.cardfoot .decision{flex:1;margin:0;display:grid;place-items:center;padding:9px;font-size:14px}
+.more{text-align:right;color:#4f46e5}
+nav.tabs{gap:26px;border-bottom:1px solid #e6e8ee;padding-bottom:0}
+nav.tabs button{border:none;background:none;border-radius:0;padding:10px 2px;font-size:16px;color:#667085}
+nav.tabs button.active{background:none;color:#101828;border-bottom:3px solid #4f46e5}
+.controls .chip{border:none;background:#eef0f4;color:#667085}
+.controls .chip.active{background:#fff;color:#101828;box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.bottomnav{background:#fff;border-top:1px solid #e6e8ee;box-shadow:0 -4px 18px rgba(16,24,40,.06)}
 </style>
 </head>
 <body>
@@ -277,40 +304,31 @@ function decisionNote(i,d){
 }
 function card(i){
   const g=gmpPct(i),p=predict(i),d=decision(i);
-  const lotAmt=(i.lot&&i.price_high)?'₹'+(i.lot*i.price_high).toLocaleString('en-IN'):'—';
-  const subBar=i.sub_total!=null?Math.min(100,i.sub_total*10):0;
+  const initials=i.name.split(' ').filter(w=>/^[A-Za-z]/.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const todayIST=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+  const sub=i.status==='live'?(i.close===todayIST?'Closes today':`Closes ${dateFmt(i.close)}`):
+            i.status==='upcoming'?`Opens ${dateFmt(i.open)}`:
+            i.status==='closed'?`Listing ${dateFmt(i.listing)}`:`Listed ${dateFmt(i.listing)}`;
+  const listed=i.status==='listed'&&i.listing_price!=null;
   return `<article class="card" data-ipo="${i.name}" style="cursor:pointer">
-    <span class="tag ${i.status}">${i.status.toUpperCase()}</span><span class="tag">${i.type}</span>
-    <h3>${i.name}</h3><div class="meta">${i.sector||''} • ${dateFmt(i.open)} – ${dateFmt(i.close)} • Listing: ${dateFmt(i.listing)}</div>
-    ${i.status==='listed'&&i.listing_price!=null?`<div class="gmp-hero ${i.actual_gain_pct>0?'pos':'neg'}">
-      <div class="gmp-label">Listed At</div>
-      <div class="gmp-big">₹${i.listing_price}</div>
-      <div class="gmp-amt">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}% listing gain</div>
-    </div>`:`<div class="gmp-hero ${g==null?'na':g>0?'pos':'neg'}">
-      <div class="gmp-label">GMP (Unofficial)</div>
-      <div class="gmp-big">${g!=null?(g>0?'+':'')+g.toFixed(1)+'%':'—'}</div>
-      ${i.gmp!=null?`<div class="gmp-amt">₹${i.gmp} premium</div>`:''}
-    </div>`}
-    ${p!=null&&i.status!=='listed'?`<div class="pred">🎯 IPO WAALA Predicted Listing<div class="bignum ${p>0?'pos':'neg'}">${p>0?'+':''}${p}%</div>~₹${Math.round(i.price_high*(1+p/100))} par list ho sakta hai (estimate)</div>`:''}
-    <div class="rows">
-      <div><span>Price Band</span><b>${i.price_low?'₹'+i.price_low+' – ₹'+i.price_high:'Awaited'}</b></div>
-      <div><span>Lot Size / Amount</span><b>${fmt(i.lot)} shares / ${lotAmt}</b></div>
-      <div><span>Issue Size</span><b>${i.issue_cr?'₹'+i.issue_cr.toLocaleString('en-IN')+' Cr':'—'}</b></div>
-      <div><span>Subscription (Total)</span><b>${i.sub_total!=null?i.sub_total+'x':'—'}</b></div>
+    <div class="cardhead">
+      <div class="ipologo">${initials}</div>
+      <div><h3>${i.name} IPO</h3><div class="cardsub">${sub} &nbsp;·&nbsp; ${i.type}</div></div>
+      <button class="askbtn" data-ask="${i.name}">✨ Ask</button>
     </div>
-    ${i.sub_total!=null?`<div class="bar"><i style="width:${subBar}%"></i></div>
-    <div class="rows">
-      <div><span>QIB</span><b>${i.sub_qib!=null?i.sub_qib+'x':'—'}</b></div>
-      <div><span>NII / HNI</span><b>${i.sub_nii!=null?i.sub_nii+'x':'—'}</b></div>
-      <div><span>Retail</span><b>${i.sub_retail!=null?i.sub_retail+'x':'—'}</b></div>
+    <div class="statcols">
+      <div><div class="lab">💳 Issue Price</div><div class="val">₹${i.price_low} - ₹${i.price_high}</div></div>
+      ${listed?`<div><div class="lab">🏆 Listed At</div><div class="val ${i.actual_gain_pct>0?'pos':'neg'}">₹${i.listing_price} (${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}%)</div></div>`
+              :`<div><div class="lab">📈 GMP</div><div class="val ${g==null?'':g>0?'pos':'neg'}">${i.gmp!=null?'₹ '+i.gmp+' ('+(g>0?'+':'')+g.toFixed(1)+'%)':'—'}</div></div>`}
+      <div><div class="lab">👥 Subs</div><div class="val">${i.sub_total!=null?i.sub_total+'x':'—'}</div></div>
+    </div>
+    ${i.status!=='listed'?`<div class="cardfoot">
+      ${p!=null?`<div class="pred">🎯 Predicted<span class="bignum ${p>0?'pos':'neg'}">${p>0?'+':''}${p}%</span></div>`:''}
+      <div class="decision ${d}">${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>
     </div>`:''}
-    ${i.status==='listed'&&i.actual_gain_pct!=null?`<div class="rows"><div><span>Listing Price</span><b>₹${i.listing_price}</b></div><div><span>Actual Listing Gain</span><b class="${i.actual_gain_pct>=0?'pos':'neg'}">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}%</b></div></div>`:''}
-    ${i.status!=='listed'?`<div class="decision ${d}">Expert Decision: ${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>`:''}
-    ${i.note?`<div class="note">💡 ${i.note}</div>`:''}
     <div class="more">Pura data dekho →</div>
   </article>`;
 }
-
 function barRow(label,pct,val,cls){
   return `<div class="qbar"><div class="lab"><span>${label}</span><span>${val}</span></div><div class="track"><div class="fill ${cls||''}" style="width:${Math.max(2,Math.min(100,pct))}%"></div></div></div>`;
 }
@@ -384,7 +402,16 @@ function openDetail(name){
 }
 function closeDetail(){document.getElementById('modalBg').classList.remove('open')}
 document.getElementById('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')closeDetail()});
-document.addEventListener('click',e=>{const c=e.target.closest('.card[data-ipo]');if(c)openDetail(c.dataset.ipo)});
+document.addEventListener('click',e=>{
+  const ask=e.target.closest('[data-ask]');
+  if(ask){
+    e.stopPropagation();
+    if(!chatPanel.classList.contains('open')) document.getElementById('chatBtn').click();
+    sendChat(ask.dataset.ask+' ke baare mein batao, apply karu ya nahi?');
+    return;
+  }
+  const c=e.target.closest('.card[data-ipo]');if(c)openDetail(c.dataset.ipo)
+});
 function render(){
   const live=IPOS.filter(i=>i.status==='live'),up=IPOS.filter(i=>i.status==='upcoming');
   const best=live.map(i=>({i,p:predict(i)})).filter(x=>x.p!=null).sort((a,b)=>b.p-a.p)[0];
