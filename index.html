@@ -254,24 +254,6 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
     <h2>📅 IPO Calendar</h2>
     <div class="tablewrap"><table id="calTable"><thead><tr><th>IPO</th><th>Open</th><th>Close</th><th>Listing</th><th>Status</th></tr></thead><tbody></tbody></table></div>
   </section>
-<section id="pancheck"><h2>🪪 PAN Allotment Check</h2>
-<div class="panbox">
-<select id="panIpo" class="panselect"></select>
-<div id="panInfo" style="margin:12px 0"></div>
-<div class="panstats">
-  <div><b id="panAccCount">0</b><span>Accounts</span></div>
-  <div><b id="panApplied">0</b><span>Applied</span></div>
-  <div><b id="panAllotted">0</b><span>Allotted</span></div>
-</div>
-<div id="panList"></div>
-<div class="panadd">
-  <input id="panName" placeholder="Naam (jaise CHAYAN)">
-  <input id="panNumber" placeholder="PAN number" maxlength="10" style="text-transform:uppercase">
-  <button id="panAddBtn">+ Account Save Karo</button>
-</div>
-<button id="panBtn" class="panbtn">Registrar Website Par Check Karo →</button>
-<p style="font-size:13px;color:#667085;margin:12px 0 0">🔒 PAN sirf tumhare phone mein save hota hai, hamare server par nahi jata. Registrar ki site par captcha hota hai isliye result wahi milega — yahan har account ke saamne PAN copy karke ek-ek karke check karo, phir Allotted / Not Allotted mark kar do. Agli baar sab ready milega.</p>
-</div></section>
   <section>
     <div class="downloadsec" id="download">
       <img src="/icons/icon.svg" alt="IPO WAALA App">
@@ -282,7 +264,7 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
     </div>
   </section>
 </main>
-<nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a><a href="#pancheck"><span>🪪</span>PAN Check</a><a href="#download"><span>📲</span>Download</a></nav>
+<nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a><a href="#download"><span>📲</span>Download</a></nav>
 <footer><div class="wrap">
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
@@ -628,94 +610,9 @@ document.getElementById('chatClose').addEventListener('click',()=>chatPanel.clas
 document.getElementById('chatSend').addEventListener('click',()=>sendChat());
 document.getElementById('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 
-// ---- PAN allotment check: registrar ki official website ----
-const REGISTRARS=[
-  [/mufg|link intime/i,'MUFG Intime India','https://in.mpms.mufg.com/Initial_Offer/public-issues.html'],
-  [/kfin/i,'KFin Technologies','https://ipostatus.kfintech.com/'],
-  [/bigshare/i,'Bigshare Services','https://ipo.bigshareonline.com/IPO_Status.html'],
-  [/cameo/i,'Cameo Corporate Services','https://ipostatus1.cameoindia.com/'],
-  [/purva/i,'Purva Sharegistry','https://purvashare.com/investor-service/ipo-query'],
-  [/skyline/i,'Skyline Financial Services','https://www.skylinerta.com/ipo.php'],
-  [/maashitla/i,'Maashitla Securities','https://maashitla.com/allotment-status/public-issues'],
-  [/integrated/i,'Integrated Registry','https://www.integratedindia.in/'],
-];
-function registrarOf(i){
-  if(!i||!i.registrar) return null;
-  for(const [re,name,url] of REGISTRARS) if(re.test(i.registrar)) return {name,url};
-  return {name:i.registrar,url:null};
-}
-function renderPan(){
-  const sel=document.getElementById('panIpo');
-  if(!sel) return;
-  const list=IPOS.filter(i=>['closed','listed','live'].includes(i.status));
-  sel.innerHTML=list.map(i=>`<option value="${i.name}">${i.name} (${i.status})</option>`).join('');
-  const update=()=>{
-    const i=IPOS.find(x=>x.name===sel.value);
-    const r=registrarOf(i);
-    document.getElementById('panInfo').innerHTML=r?
-      `Registrar: <b>${r.name}</b> • Listing: <b>${dateFmt(i.listing)}</b>`:
-      'Is IPO ka registrar data abhi nahi aaya hai.';
-    document.getElementById('panBtn').onclick=()=>{
-      if(r&&r.url) window.open(r.url,'_blank');
-      else alert('Registrar website abhi available nahi hai bhai.');
-    };
-  };
-  sel.onchange=()=>{update();renderPanList();}; update(); renderPanList();
-}
-
-// ---- Saved PAN accounts (sirf phone ke browser mein) ----
-function panAccounts(){ try{return JSON.parse(localStorage.getItem('ipowaala_pans')||'[]')}catch(e){return[]} }
-function savePanAccounts(a){ localStorage.setItem('ipowaala_pans',JSON.stringify(a)); }
-function panStatus(){ try{return JSON.parse(localStorage.getItem('ipowaala_pan_status')||'{}')}catch(e){return{}} }
-function renderPanList(){
-  const sel=document.getElementById('panIpo');
-  const ipo=sel?sel.value:'';
-  const accounts=panAccounts(), status=panStatus();
-  const key=a=>ipo+'|'+a.pan;
-  document.getElementById('panAccCount').textContent=accounts.length;
-  document.getElementById('panApplied').textContent=accounts.filter(a=>status[key(a)]).length;
-  document.getElementById('panAllotted').textContent=accounts.filter(a=>status[key(a)]==='yes').length;
-  document.getElementById('panList').innerHTML=accounts.length?accounts.map((a,idx)=>{
-    const st=status[key(a)];
-    return `<div class="panrow">
-      <div class="who"><b>${a.name}</b><span>XXXXXXX${a.pan.slice(-3)}</span></div>
-      <button class="copybtn" data-copy="${a.pan}">PAN Copy</button>
-      <button class="stbtn ${st==='yes'?'yes':st==='no'?'no':''}" data-status="${idx}">${st==='yes'?'✅ Allotted':st==='no'?'❌ Not Allotted':'Status?'}</button>
-      <button class="delbtn" data-del="${idx}">🗑</button>
-    </div>`;
-  }).join(''):'<p style="text-align:center;color:#667085">Abhi koi account save nahi hai. Neeche naam aur PAN daalkar save karo.</p>';
-  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
-    navigator.clipboard.writeText(b.dataset.copy);
-    b.textContent='Copy ho gaya ✓'; setTimeout(()=>b.textContent='PAN Copy',1500);
-  });
-  document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{
-    const a=accounts[+b.dataset.status], s=panStatus(), k=key(a);
-    s[k]=s[k]==='yes'?'no':s[k]==='no'?undefined:'yes';
-    if(!s[k]) delete s[k];
-    localStorage.setItem('ipowaala_pan_status',JSON.stringify(s));
-    renderPanList();
-  });
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
-    const a=panAccounts(); a.splice(+b.dataset.del,1); savePanAccounts(a); renderPanList();
-  });
-}
-document.addEventListener('DOMContentLoaded',()=>{
-  const addBtn=document.getElementById('panAddBtn');
-  if(addBtn) addBtn.onclick=()=>{
-    const name=document.getElementById('panName').value.trim().toUpperCase();
-    const pan=document.getElementById('panNumber').value.trim().toUpperCase();
-    if(!name||!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)){alert('Naam aur sahi 10-digit PAN daalo bhai.');return;}
-    const a=panAccounts();
-    if(a.some(x=>x.pan===pan)){alert('Ye PAN pehle se save hai.');return;}
-    a.push({name,pan}); savePanAccounts(a);
-    document.getElementById('panName').value='';document.getElementById('panNumber').value='';
-    renderPanList();
-  };
-});
 fetch('/api/ipos').then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
-  renderPan();
 }).catch(()=>{document.getElementById('cards').innerHTML='<div class="empty">Data load nahi hua. Thodi der mein refresh karo.</div>'});
 </script>
 </body>
