@@ -140,7 +140,7 @@ async function fetchIpoJi(){
     const text=stripHtml(await r.text());
     const re=/([A-Z][A-Za-z&().\- ]+?) IPO Subscription Status Live (?:Mainboard|BSE SME|NSE SME) QIB ([\d.]+|—)x? NII ([\d.]+)x Retail ([\d.]+)x Total ([\d.]+)x/g;
     for(const m of text.matchAll(re)){
-      map[nameKey(m[1].trim())]={
+      map[nameKey(m[1].trim().replace(/^(PM|AM) /,""))]={
         sub_qib:m[2]==="—"?null:+m[2], sub_nii:+m[3], sub_retail:+m[4], sub_total:+m[5]
       };
     }
