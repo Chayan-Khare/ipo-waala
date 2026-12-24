@@ -149,6 +149,11 @@ async function fetchIpoJi(){
     for(const m of text.matchAll(re2)){
       map[nameKey(m[1].trim())]={sub_qib:null,sub_nii:+m[2],sub_retail:+m[3],sub_total:+m[4]};
     }
+
+    const re3=/([A-Z][A-Za-z&().\- ]+?) IPO Subscription Status Live (?:BSE SME|NSE SME) NII ([\d.]+)x Individual ([\d.]+)x Total ([\d.]+)x/g;
+    for(const m of text.matchAll(re3)){
+      map[nameKey(m[1].trim().replace(/^(PM|AM) /,""))]={sub_qib:null,sub_nii:+m[2],sub_retail:+m[3],sub_total:+m[4]};
+    }
   }catch(e){}
   return map;
 }
