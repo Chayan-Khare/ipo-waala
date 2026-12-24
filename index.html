@@ -407,7 +407,7 @@ document.getElementById('installLater').addEventListener('click',()=>installPop.
 installPop.addEventListener('click',e=>{if(e.target.id==='installPop')installPop.classList.remove('open')});
 
 document.getElementById('downloadSectionBtn').addEventListener('click',()=>{window.location.href='/api/apk'});
-fetch('data/ipos.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+fetch('/api/ipos').then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
 }).catch(()=>{document.getElementById('cards').innerHTML='<div class="empty">Data load nahi hua. Thodi der mein refresh karo.</div>'});

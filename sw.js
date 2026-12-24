@@ -1,5 +1,5 @@
 // IPO WAALA service worker — app shell cache, data hamesha fresh.
-const CACHE = 'ipo-waala-v3';
+const CACHE = 'ipo-waala-v4';
 const SHELL = ['/', '/index.html', '/manifest.json', '/icons/icon.svg'];
 
 self.addEventListener('install', e => {
@@ -17,7 +17,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   // IPO data: network first, cache fallback (offline mein purana data).
-  if (url.pathname.startsWith('/data/')) {
+  if (url.pathname.startsWith('/data/') || url.pathname === '/api/ipos') {
     e.respondWith(
       fetch(e.request)
         .then(res => {
