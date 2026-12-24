@@ -13,10 +13,10 @@
       "price_low": 93,
       "sector": "Defence / Autonomous systems",
       "status": "live",
-      "sub_nii": 1.0,
-      "sub_qib": 1.31,
-      "sub_retail": 2.03,
-      "sub_total": 1.35,
+      "sub_nii": 1.71,
+      "sub_qib": 1.4,
+      "sub_retail": 2.74,
+      "sub_total": 1.72,
       "type": "Mainboard",
       "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
@@ -92,10 +92,10 @@
       "price_low": 134,
       "sector": "Specialty chemicals",
       "status": "live",
-      "sub_nii": 65.01,
-      "sub_qib": 7.87,
-      "sub_retail": 10.47,
-      "sub_total": 19.8,
+      "sub_nii": 118.29,
+      "sub_qib": 27.38,
+      "sub_retail": 18.23,
+      "sub_total": 42.14,
       "type": "Mainboard",
       "about": "a specialty chemical intermediates manufacturer with expertise in handling complex chemistries and multi-step unit operations and processes. Its products cater to end-use industries including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals and others. What the money is for Financing the capital expenditure requirements towards Manufacturing Facility 4 Repayment or prepayment of certain outstanding borrowings General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
@@ -166,10 +166,10 @@
       "price_low": 129,
       "sector": "Real estate / Buildspace",
       "status": "live",
-      "sub_nii": 4.93,
-      "sub_qib": 1.01,
-      "sub_retail": 4.68,
-      "sub_total": 3.64,
+      "sub_nii": 9.98,
+      "sub_qib": 1.9,
+      "sub_retail": 7.37,
+      "sub_total": 6.31,
       "type": "Mainboard",
       "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
@@ -226,82 +226,6 @@
         "Established Track Record in EPC and Infrastructure Projects"
       ],
       "registrar": "MUFG Intime India Pvt.Ltd."
-    },
-    {
-      "close": "2026-12-24",
-      "gmp": 0.0,
-      "issue_cr": 47,
-      "listing": "2026-12-30",
-      "lot": 1600,
-      "name": "Maharaja Polyfab",
-      "note": "SME IPO",
-      "open": "2026-12-22",
-      "price_high": 84,
-      "price_low": 84,
-      "sector": "Textiles",
-      "status": "live",
-      "sub_nii": null,
-      "sub_qib": null,
-      "sub_retail": null,
-      "sub_total": 1.17,
-      "type": "SME",
-      "about": "polypropylene (PP) woven packaging products, including PP woven bags, laminated bags, and BOPP laminated bags, used for packaging, storage, and transportation. Operating under a business-to-business (B2B) model, it primarily caters to industrial customers in sectors such as animal feeds and nutrition, FMCG, mining and minerals, seed and crops, and PP Scraps. What the money is for Funding capital expenditure requirements to purchase Plant and Machinery Full or part repayment and/or prepayment of certain borrowings General corporate purposes",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          18.6,
-          23.56,
-          56.36,
-          33.02
-        ],
-        "pat": [
-          0.82,
-          2.87,
-          10.66,
-          6.64
-        ],
-        "ebitda": [
-          4.71,
-          9.07,
-          20.09,
-          11.85
-        ],
-        "borrowing": [
-          15.27,
-          27.29,
-          33.22,
-          37.28
-        ],
-        "net_worth": [
-          3.53,
-          8.9,
-          21.06,
-          27.7
-        ]
-      },
-      "quota_nii_pct": 49.87,
-      "quota_retail_pct": 50.13,
-      "strengths": [
-        "Diversified Portfolio of PP Woven Packaging Products",
-        "Integrated Manufacturing Infrastructure",
-        "End-to-End Manufacturing Capabilities"
-      ],
-      "market_cap_cr": 158,
-      "positives": [
-        "Revenue tezi se badha hai — pichhle saal se +139%",
-        "Profit margin majboot hai — PAT margin 19%",
-        "Profit (PAT) mein tez growth hai"
-      ],
-      "negatives": [
-        "Karza zyada hai — borrowing net worth ka 1.3x"
-      ],
-      "registrar": "Purva Sharegistry (India) Pvt.Ltd."
     },
     {
       "close": "2026-12-30",
@@ -524,7 +448,7 @@
     },
     {
       "name": "Conceptia Technologies",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "upcoming",
       "sector": "",
       "note": "",
@@ -715,7 +639,7 @@
     },
     {
       "name": "Apar Advertisers",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "closed",
       "sector": "",
       "note": "",
@@ -789,7 +713,7 @@
     },
     {
       "name": "Eco Fuel Systems (India)",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "closed",
       "sector": "",
       "note": "",
@@ -809,7 +733,7 @@
     },
     {
       "name": "Neptune Holidays",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "closed",
       "sector": "",
       "note": "",
@@ -875,6 +799,82 @@
         "Karza zyada hai — borrowing net worth ka 1.1x"
       ],
       "registrar": "Bigshare Services Pvt.Ltd."
+    },
+    {
+      "close": "2026-12-24",
+      "gmp": 0.0,
+      "issue_cr": 47,
+      "listing": "2026-12-30",
+      "lot": 1600,
+      "name": "Maharaja Polyfab",
+      "note": "SME IPO",
+      "open": "2026-12-22",
+      "price_high": 84,
+      "price_low": 84,
+      "sector": "Textiles",
+      "status": "closed",
+      "sub_nii": null,
+      "sub_qib": null,
+      "sub_retail": null,
+      "sub_total": 1.28,
+      "type": "Mainboard",
+      "about": "polypropylene (PP) woven packaging products, including PP woven bags, laminated bags, and BOPP laminated bags, used for packaging, storage, and transportation. Operating under a business-to-business (B2B) model, it primarily caters to industrial customers in sectors such as animal feeds and nutrition, FMCG, mining and minerals, seed and crops, and PP Scraps. What the money is for Funding capital expenditure requirements to purchase Plant and Machinery Full or part repayment and/or prepayment of certain borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          18.6,
+          23.56,
+          56.36,
+          33.02
+        ],
+        "pat": [
+          0.82,
+          2.87,
+          10.66,
+          6.64
+        ],
+        "ebitda": [
+          4.71,
+          9.07,
+          20.09,
+          11.85
+        ],
+        "borrowing": [
+          15.27,
+          27.29,
+          33.22,
+          37.28
+        ],
+        "net_worth": [
+          3.53,
+          8.9,
+          21.06,
+          27.7
+        ]
+      },
+      "quota_nii_pct": 49.87,
+      "quota_retail_pct": 50.13,
+      "strengths": [
+        "Diversified Portfolio of PP Woven Packaging Products",
+        "Integrated Manufacturing Infrastructure",
+        "End-to-End Manufacturing Capabilities"
+      ],
+      "market_cap_cr": 158,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +139%",
+        "Profit margin majboot hai — PAT margin 19%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.3x"
+      ],
+      "registrar": "Purva Sharegistry (India) Pvt.Ltd."
     },
     {
       "name": "Mother Agri Food",
@@ -1103,7 +1103,7 @@
     },
     {
       "name": "Aditya Creative Ornaments",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -1178,7 +1178,7 @@
     },
     {
       "name": "Sobo Films Holding",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -1539,7 +1539,7 @@
     },
     {
       "name": "Govindah Nutrition",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -1617,7 +1617,7 @@
     },
     {
       "name": "Alps Digital Devices",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -1695,7 +1695,7 @@
     },
     {
       "name": "Dasra Healthcare",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -1772,7 +1772,7 @@
     },
     {
       "name": "Meta Tech Ventures",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -1835,7 +1835,7 @@
     },
     {
       "name": "Paptech Corp",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -2361,7 +2361,7 @@
     },
     {
       "name": "Harit Industries",
-      "type": "SME",
+      "type": "Mainboard",
       "status": "listed",
       "sector": "",
       "note": "",
@@ -2440,5 +2440,5 @@
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T14:43:55+05:30"
+  "updated_at": "2026-12-24T16:49:46+05:30"
 }
