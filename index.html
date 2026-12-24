@@ -238,6 +238,13 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
     <h2>📅 IPO Calendar</h2>
     <div class="tablewrap"><table id="calTable"><thead><tr><th>IPO</th><th>Open</th><th>Close</th><th>Listing</th><th>Status</th></tr></thead><tbody></tbody></table></div>
   </section>
+<section id="pancheck"><h2>🪪 PAN Se Allotment Check</h2>
+<div class="panbox">
+<p style="margin:0 0 12px">IPO chuno — uske registrar ki <b>official website</b> khulegi, wahan apna PAN daalkar allotment status check karo. 🔒 Tumhara PAN hum store nahi karte, seedha registrar ke paas jata hai.</p>
+<select id="panIpo" class="panselect"></select>
+<div id="panInfo" style="margin:12px 0"></div>
+<button id="panBtn" class="panbtn">Registrar Website Par Check Karo →</button>
+</div></section>
   <section>
     <div class="downloadsec" id="download">
       <img src="/icons/icon.svg" alt="IPO WAALA App">
@@ -248,7 +255,7 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
     </div>
   </section>
 </main>
-<nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a><a href="#download"><span>📲</span>Download</a></nav>
+<nav class="bottomnav"><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false"><span>🏠</span>Home</a><a href="#subscription"><span>📊</span>GMP</a><a href="#calendar"><span>📅</span>Calendar</a><a href="#pancheck"><span>🪪</span>PAN Check</a><a href="#download"><span>📲</span>Download</a></nav>
 <footer><div class="wrap">
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
@@ -593,9 +600,45 @@ document.getElementById('chatBtn').addEventListener('click',()=>{
 document.getElementById('chatClose').addEventListener('click',()=>chatPanel.classList.remove('open'));
 document.getElementById('chatSend').addEventListener('click',()=>sendChat());
 document.getElementById('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
+
+// ---- PAN allotment check: registrar ki official website ----
+const REGISTRARS=[
+  [/mufg|link intime/i,'MUFG Intime India','https://in.mpms.mufg.com/Initial_Offer/public-issues.html'],
+  [/kfin/i,'KFin Technologies','https://ipostatus.kfintech.com/'],
+  [/bigshare/i,'Bigshare Services','https://ipo.bigshareonline.com/IPO_Status.html'],
+  [/cameo/i,'Cameo Corporate Services','https://ipostatus1.cameoindia.com/'],
+  [/purva/i,'Purva Sharegistry','https://purvashare.com/investor-service/ipo-query'],
+  [/skyline/i,'Skyline Financial Services','https://www.skylinerta.com/ipo.php'],
+  [/maashitla/i,'Maashitla Securities','https://maashitla.com/allotment-status/public-issues'],
+  [/integrated/i,'Integrated Registry','https://www.integratedindia.in/'],
+];
+function registrarOf(i){
+  if(!i||!i.registrar) return null;
+  for(const [re,name,url] of REGISTRARS) if(re.test(i.registrar)) return {name,url};
+  return {name:i.registrar,url:null};
+}
+function renderPan(){
+  const sel=document.getElementById('panIpo');
+  if(!sel) return;
+  const list=IPOS.filter(i=>['closed','listed','live'].includes(i.status));
+  sel.innerHTML=list.map(i=>`<option value="${i.name}">${i.name} (${i.status})</option>`).join('');
+  const update=()=>{
+    const i=IPOS.find(x=>x.name===sel.value);
+    const r=registrarOf(i);
+    document.getElementById('panInfo').innerHTML=r?
+      `Registrar: <b>${r.name}</b> • Listing: <b>${dateFmt(i.listing)}</b>`:
+      'Is IPO ka registrar data abhi nahi aaya hai.';
+    document.getElementById('panBtn').onclick=()=>{
+      if(r&&r.url) window.open(r.url,'_blank');
+      else alert('Registrar website abhi available nahi hai bhai.');
+    };
+  };
+  sel.onchange=update; update();
+}
 fetch('/api/ipos').then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
+  renderPan();
 }).catch(()=>{document.getElementById('cards').innerHTML='<div class="empty">Data load nahi hua. Thodi der mein refresh karo.</div>'});
 </script>
 </body>
