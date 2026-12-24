@@ -306,9 +306,7 @@ function decision(i){
   const nowIST=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
   const close3pm=i.close?new Date(i.close+'T15:00:00'):null;
   if(!close3pm||nowIST<close3pm) return 'PENDING';
-  const g=gmpPct(i);
-  if(g!=null&&g>5) return 'APPLY';
-  if(i.sub_qib!=null&&i.sub_qib>=8) return 'APPLY';
+  if(i.sub_qib!=null&&i.sub_qib>5) return 'APPLY';
   return 'AVOID';
 }
 function decisionNote(i,d){
@@ -559,7 +557,7 @@ function aiAnswer(raw){
     }
     if(q.includes('apply')||q.includes('avoid')||q.includes('lena')||q.includes('karu')||q.includes('karun')||q.includes('decision')){
       const d=decision(ipo);
-      if(d==='PENDING') return `${ipo.name} ka final decision last day (${dateFmt(ipo.close)}) 3 PM par aayega — QIB 8x se zyada ya GMP 5% se zyada hua toh APPLY, warna AVOID.\n\nAbhi ki sthiti:\n`+ipoSummary(ipo);
+      if(d==='PENDING') return `${ipo.name} ka final decision last day (${dateFmt(ipo.close)}) 3 PM par aayega — QIB subscription 5x se zyada hua toh APPLY, warna AVOID.\n\nAbhi ki sthiti:\n`+ipoSummary(ipo);
       return `${ipo.name} par IPO WAALA Expert Decision: ${d==='APPLY'?'✅ APPLY':'🚫 AVOID'}\n\n`+ipoSummary(ipo)+'\n\nYe educational jankari hai, investment advice nahi. Apni research khud karo.';
     }
     if(q.includes('gmp')){

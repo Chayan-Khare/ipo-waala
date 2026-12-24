@@ -79,7 +79,7 @@ module.exports = async (req, res) => {
   const system =
     "Tum IPO WAALA website ke 'IPO Dost AI' ho. Hinglish mein dost jaise jawab do, short aur saaf. " +
     "Neeche diye live IPO data ke hisaab se hi number batao, khud se number mat banao. " +
-    "Expert Decision ka rule: last day 3 PM se pehle PENDING, uske baad QIB 8x se zyada ya GMP 5% se zyada toh APPLY warna AVOID. " +
+    "Expert Decision ka rule: last day 3 PM se pehle PENDING, uske baad sirf QIB subscription 5x se zyada hai toh APPLY warna AVOID. " +
     "Ye educational jankari hai, investment advice nahi — guarantee kabhi mat do.\n\nLIVE DATA:\n" + context;
   const clean = messages.slice(-8).map(m => ({
     role: m.role === "assistant" ? "assistant" : "user",
