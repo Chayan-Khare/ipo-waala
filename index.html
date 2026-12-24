@@ -162,6 +162,21 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 .downloadbtn{display:inline-block;margin-top:20px;background:linear-gradient(90deg,var(--gold),#e3b341);color:var(--green);border:none;padding:16px 34px;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .downloadbtn:active{transform:scale(.98)}
 .downloadsec .small{font-size:12px;opacity:.75;margin-top:12px}
+
+.chatbtn{position:fixed;right:16px;bottom:86px;z-index:55;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border:2px solid var(--gold);border-radius:999px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 26px rgba(11,61,46,.4)}
+.chatpanel{display:none;position:fixed;right:14px;bottom:150px;z-index:56;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100vh - 190px));background:linear-gradient(180deg,#fffdf6,var(--cream));border:2px solid var(--gold);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);flex-direction:column;overflow:hidden}
+.chatpanel.open{display:flex}
+.chathead{background:linear-gradient(90deg,var(--green),#072a20);color:#fff;padding:14px 16px;font-family:Georgia,serif;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.chathead button{background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+.chatmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.55;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chips button{border:1px solid var(--gold);background:#fdf3d7;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;color:var(--green)}
+.chatinput{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.chatinput input{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px}
+.chatinput button{background:var(--green);color:#fff;border:none;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -212,6 +227,13 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
 
+<button class="chatbtn" id="chatBtn">💬 IPO Dost AI</button>
+<div class="chatpanel" id="chatPanel">
+  <div class="chathead"><span>🐂 IPO Dost AI</span><button id="chatClose">✕</button></div>
+  <div class="chatmsgs" id="chatMsgs"></div>
+  <div class="chips" id="chatChips"></div>
+  <div class="chatinput"><input id="chatText" placeholder="Sawaal pucho... jaise: Sagar ka GMP kitna hai?"><button id="chatSend">➤</button></div>
+</div>
 <div class="installpop" id="installPop"><div class="installbox">
   <img src="/icons/icon.svg" alt="IPO WAALA">
   <h3>IPO WAALA App</h3>
@@ -408,6 +430,115 @@ document.getElementById('installLater').addEventListener('click',()=>installPop.
 installPop.addEventListener('click',e=>{if(e.target.id==='installPop')installPop.classList.remove('open')});
 
 document.getElementById('downloadSectionBtn').addEventListener('click',()=>{window.location.href='/api/apk'});
+
+// ---- IPO Dost AI: live data se jawab dene wala inbuilt assistant (bilkul free) ----
+const chatPanel=document.getElementById('chatPanel'),chatMsgs=document.getElementById('chatMsgs');
+let chatStarted=false;
+function addMsg(text,me){
+  const d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=text;
+  chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight;
+}
+function findIPO(q){
+  q=q.toLowerCase();
+  let best=null,bestScore=0;
+  for(const i of IPOS){
+    const words=i.name.toLowerCase().match(/[a-z]+/g)||[];
+    let score=0;
+    for(const w of words){ if(w.length>2&&q.includes(w)) score+=w.length; }
+    if(score>bestScore){bestScore=score;best=i;}
+  }
+  return bestScore>=3?best:null;
+}
+function ipoSummary(i){
+  const g=gmpPct(i),p=predict(i),d=decision(i);
+  let s=`${i.name} (${i.type}, ${i.status.toUpperCase()})\n`;
+  s+=`Price band: ₹${i.price_low} – ₹${i.price_high} • Lot: ${fmt(i.lot)} shares\n`;
+  s+=`Open–Close: ${dateFmt(i.open)} – ${dateFmt(i.close)} • Listing: ${dateFmt(i.listing)}\n`;
+  if(i.status==='listed'&&i.listing_price!=null) s+=`Listed at ₹${i.listing_price} (${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}% gain)\n`;
+  else if(g!=null) s+=`GMP: ₹${i.gmp} (${g>0?'+':''}${g.toFixed(1)}%)\n`;
+  if(i.sub_total!=null) s+=`Subscription: Total ${i.sub_total}x • QIB ${i.sub_qib??'—'}x • NII ${i.sub_nii??'—'}x • Retail ${i.sub_retail??'—'}x\n`;
+  if(p!=null&&i.status!=='listed') s+=`Predicted listing: ${p>0?'+':''}${p}%\n`;
+  if(i.status!=='listed') s+=`Expert Decision: ${d}${d==='PENDING'?' (final decision last day 3 PM)':''}`;
+  return s.trim();
+}
+function aiAnswer(raw){
+  const q=raw.toLowerCase();
+  const ipo=findIPO(q);
+  if(/^(hi|hello|hii|hey|namaste|bhai)\b/.test(q))
+    return 'Namaste bhai! 🐂 Main IPO Dost AI hoon. Kisi bhi IPO ka GMP, subscription, dates, financials ya apply/avoid pucho — live data se jawab dunga.';
+  if(q.includes('gmp')&&(q.includes('kya')||q.includes('matlab'))&&!ipo)
+    return 'GMP matlab Grey Market Premium — IPO list hone se pehle unofficial market mein share kitne premium par trade ho raha hai. Zyada GMP matlab listing gain ki ummeed zyada, lekin ye guarantee nahi hai. GMP unofficial hai, SEBI ise recognise nahi karta.';
+  if(q.includes('qib')&&(q.includes('kya')||q.includes('matlab')))
+    return 'QIB matlab Qualified Institutional Buyers — bade mutual fund, bank, FII jaise sansthan. QIB subscription zyada matlab bade players ko IPO pasand hai, ye achha signal mana jata hai.';
+  if(q.includes('allotment')&&!ipo)
+    return 'Allotment aam taur par IPO close hone ke 1-2 din baad final hota hai. Apne broker app ya registrar ki website par PAN daalkar status check kar sakte ho. Kisi khaas IPO ki listing date puchni hai toh naam batao.';
+  if((q.includes('live')||q.includes('chal raha')||q.includes('open hai'))&&!ipo){
+    const live=IPOS.filter(i=>i.status==='live');
+    return live.length?('Abhi ye IPO live hain:\n'+live.map(i=>`• ${i.name} — GMP ${gmpPct(i)!=null?(gmpPct(i)>0?'+':'')+gmpPct(i).toFixed(1)+'%':'—'}, subscription ${i.sub_total??'—'}x, close ${dateFmt(i.close)}`).join('\n')):'Abhi koi IPO live nahi hai bhai.';
+  }
+  if((q.includes('upcoming')||q.includes('aane wala')||q.includes('next ipo'))&&!ipo){
+    const up=IPOS.filter(i=>i.status==='upcoming');
+    return up.length?('Aane wale IPO:\n'+up.map(i=>`• ${i.name} — ${dateFmt(i.open)} se ${dateFmt(i.close)}, price ₹${i.price_low}–₹${i.price_high}`).join('\n')):'Abhi koi upcoming IPO list mein nahi hai.';
+  }
+  if((q.includes('best')||q.includes('sabse achha')||q.includes('top'))&&!ipo){
+    const live=IPOS.filter(i=>i.status==='live'&&gmpPct(i)!=null).sort((a,b)=>gmpPct(b)-gmpPct(a));
+    if(live.length) return `GMP ke hisaab se abhi sabse aage ${live[0].name} hai — GMP ${gmpPct(live[0])>0?'+':''}${gmpPct(live[0]).toFixed(1)}%, subscription ${live[0].sub_total??'—'}x.\n\n`+ipoSummary(live[0]);
+  }
+  if(ipo){
+    if(q.includes('financial')||q.includes('revenue')||q.includes('profit')||q.includes('paisa')||q.includes('kamai')){
+      const f=ipo.financials;
+      if(f&&f.revenue) return `${ipo.name} ke financials (₹ Crore):\n`+f.periods.map((per,idx)=>`• ${per}: Revenue ₹${Math.round(f.revenue[idx])} Cr, Profit ₹${Math.round((f.pat||[])[idx]??0)} Cr`).join('\n')+`\n\nCard par click karke pura graph bhi dekh sakte ho.`;
+      return `${ipo.name} ke financials abhi data mein nahi aaye hain bhai.`;
+    }
+    if(q.includes('positive')||q.includes('negative')||q.includes('achha')||q.includes('bura')||q.includes('risk')){
+      let s=ipo.name+'\n';
+      if(ipo.positives&&ipo.positives.length) s+='\n✅ Positives:\n'+ipo.positives.map(x=>'• '+x).join('\n');
+      if(ipo.negatives&&ipo.negatives.length) s+='\n\n⚠️ Negatives:\n'+ipo.negatives.map(x=>'• '+x).join('\n');
+      return s;
+    }
+    if(q.includes('apply')||q.includes('avoid')||q.includes('lena')||q.includes('karu')||q.includes('karun')||q.includes('decision')){
+      const d=decision(ipo);
+      if(d==='PENDING') return `${ipo.name} ka final decision last day (${dateFmt(ipo.close)}) 3 PM par aayega — QIB 8x se zyada ya GMP 5% se zyada hua toh APPLY, warna AVOID.\n\nAbhi ki sthiti:\n`+ipoSummary(ipo);
+      return `${ipo.name} par IPO WAALA Expert Decision: ${d==='APPLY'?'✅ APPLY':'🚫 AVOID'}\n\n`+ipoSummary(ipo)+'\n\nYe educational jankari hai, investment advice nahi. Apni research khud karo.';
+    }
+    if(q.includes('gmp')){
+      const g=gmpPct(ipo);
+      return g!=null?`${ipo.name} ka GMP abhi ₹${ipo.gmp} hai, matlab ${g>0?'+':''}${g.toFixed(1)}% premium. Predicted listing ${predict(ipo)>0?'+':''}${predict(ipo)}% ke aas-paas hai.`:`${ipo.name} ka GMP abhi available nahi hai.`;
+    }
+    if(q.includes('subscription')||q.includes('subscribe')||q.includes('qib')||q.includes('retail')){
+      return ipo.sub_total!=null?`${ipo.name} subscription:\n• Total: ${ipo.sub_total}x\n• QIB: ${ipo.sub_qib??'—'}x\n• NII: ${ipo.sub_nii??'—'}x\n• Retail: ${ipo.sub_retail??'—'}x`:`${ipo.name} ka subscription abhi shuru nahi hua hai.`;
+    }
+    if(q.includes('date')||q.includes('kab')||q.includes('listing')||q.includes('close')||q.includes('open')){
+      return `${ipo.name}:\n• Open: ${dateFmt(ipo.open)}\n• Close: ${dateFmt(ipo.close)}\n• Listing: ${dateFmt(ipo.listing)}`;
+    }
+    if(q.includes('lot')||q.includes('price')||q.includes('paisa lagega')||q.includes('investment')){
+      const amt=(ipo.lot&&ipo.price_high)?'₹'+(ipo.lot*ipo.price_high).toLocaleString('en-IN'):'—';
+      return `${ipo.name}:\n• Price band: ₹${ipo.price_low} – ₹${ipo.price_high}\n• Lot size: ${fmt(ipo.lot)} shares\n• Ek lot ka paisa: ${amt}\n• Issue size: ${ipo.issue_cr?'₹'+ipo.issue_cr.toLocaleString('en-IN')+' Cr':'—'}`;
+    }
+    return ipoSummary(ipo);
+  }
+  return 'Bhai, ye samajh nahi aaya 🙏 Kisi IPO ka naam lekar pucho, jaise:\n• "Sagar ka GMP kitna hai?"\n• "Supreet mein apply karu?"\n• "Abhi live IPO kaun se hain?"\n• "Carlsberg ke financials batao"';
+}
+function sendChat(text){
+  const t=(text||document.getElementById('chatText').value).trim();
+  if(!t) return;
+  addMsg(t,true);
+  document.getElementById('chatText').value='';
+  setTimeout(()=>addMsg(aiAnswer(t)),350);
+}
+document.getElementById('chatBtn').addEventListener('click',()=>{
+  chatPanel.classList.toggle('open');
+  if(chatPanel.classList.contains('open')&&!chatStarted){
+    chatStarted=true;
+    addMsg('Namaste bhai! 🐂 Main IPO Dost AI hoon — live data se jawab deta hoon. Kya puchna hai?');
+    const chips=['Abhi live IPO kaun se hain?','Sabse achha IPO kaun sa hai?','GMP kya hota hai?','Upcoming IPO batao'];
+    document.getElementById('chatChips').innerHTML=chips.map(c=>`<button>${c}</button>`).join('');
+    document.querySelectorAll('#chatChips button').forEach(b=>b.addEventListener('click',()=>sendChat(b.textContent)));
+  }
+});
+document.getElementById('chatClose').addEventListener('click',()=>chatPanel.classList.remove('open'));
+document.getElementById('chatSend').addEventListener('click',()=>sendChat());
+document.getElementById('chatText').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 fetch('/api/ipos').then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
