@@ -371,7 +371,8 @@ function render(){
     <div class="hstat"><div class="n">${up.length}</div><div class="l">📅 Upcoming</div></div>
     <div class="hstat"><div class="n">${best?(best.p>0?'+':'')+best.p+'%':'—'}</div><div class="l">🎯 Best Prediction${best?' • '+best.i.name.split(' ')[0]:''}</div></div>
     <div class="hstat"><div class="n">${IPOS.filter(i=>decision(i)==='APPLY'&&i.status==='live').length}</div><div class="l">✅ APPLY Signals</div></div>`;
-  const list=IPOS.filter(i=>(statusFilter==='all'||i.status===statusFilter)&&(typeFilter==='all'||i.type===typeFilter)&&i.name.toLowerCase().includes(query));
+  let list=IPOS.filter(i=>(statusFilter==='all'||i.status===statusFilter)&&(typeFilter==='all'||i.type===typeFilter)&&i.name.toLowerCase().includes(query));
+  if(statusFilter==='listed') list=[...list].sort((a,b)=>String(b.listing||'').localeCompare(String(a.listing||'')));
   document.getElementById('cards').innerHTML=list.length?list.map((i,idx)=>card(i).replace('class="card"',`class="card" style="animation-delay:${idx*70}ms"`)).join(''):'<div class="empty">Is filter mein koi IPO nahi hai.</div>';
   const tb=document.querySelector('#subTable tbody');
   tb.innerHTML=IPOS.filter(i=>i.status==='live'||i.status==='closed').map(i=>{const g=gmpPct(i);return `<tr><td><b>${i.name}</b></td><td>${i.type}</td><td>${i.price_low?'₹'+i.price_low+'–'+i.price_high:'—'}</td><td>${i.gmp!=null?'₹'+i.gmp:'—'}</td><td class="${g==null?'':g>0?'pos':'neg'}">${g!=null?(g>0?'+':'')+g.toFixed(1)+'%':'—'}</td><td>${i.sub_total!=null?i.sub_total+'x':'—'}</td><td>${i.sub_qib!=null?i.sub_qib+'x':'—'}</td><td>${i.sub_nii!=null?i.sub_nii+'x':'—'}</td><td>${i.sub_retail!=null?i.sub_retail+'x':'—'}</td><td><b>${decision(i)}</b></td></tr>`}).join('');

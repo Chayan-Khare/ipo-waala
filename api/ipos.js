@@ -142,8 +142,14 @@ module.exports = async (req, res) => {
       }
       await Promise.all(detailJobs);
       const order = {live:0,upcoming:1,closed:2,listed:3};
-      ipos.sort((a,b)=>((order[a.status]??9)-(order[b.status]??9)) ||
-                       String(a.close||"").localeCompare(String(b.close||"")));
+      ipos.sort((a,b)=>{
+        const byStatus = (order[a.status]??9)-(order[b.status]??9);
+        if(byStatus) return byStatus;
+        // Listed mein sabse recent listing sabse upar.
+        if(a.status === "listed")
+          return String(b.listing||"").localeCompare(String(a.listing||""));
+        return String(a.close||"").localeCompare(String(b.close||""));
+      });
       base.updated_at = new Date().toISOString();
     }
   }catch(e){ /* live source fail = static data hi sahi */ }
