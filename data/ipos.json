@@ -13,10 +13,10 @@
       "price_low": 93,
       "sector": "Defence / Autonomous systems",
       "status": "live",
-      "sub_nii": 0.29,
+      "sub_nii": 0.36,
       "sub_qib": 0,
-      "sub_retail": 0.94,
-      "sub_total": 0.25,
+      "sub_retail": 1.09,
+      "sub_total": 0.3,
       "type": "Mainboard",
       "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
@@ -92,10 +92,10 @@
       "price_low": 134,
       "sector": "Specialty chemicals",
       "status": "live",
-      "sub_nii": 4.39,
+      "sub_nii": 6.84,
       "sub_qib": 1.92,
-      "sub_retail": 1.91,
-      "sub_total": 2.44,
+      "sub_retail": 2.5,
+      "sub_total": 3.26,
       "type": "Mainboard",
       "about": "a specialty chemical intermediates manufacturer with expertise in handling complex chemistries and multi-step unit operations and processes. Its products cater to end-use industries including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals and others. What the money is for Financing the capital expenditure requirements towards Manufacturing Facility 4 Repayment or prepayment of certain outstanding borrowings General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
@@ -165,10 +165,10 @@
       "price_low": 129,
       "sector": "Real estate / Buildspace",
       "status": "live",
-      "sub_nii": 0.61,
+      "sub_nii": 0.77,
       "sub_qib": 1.0,
-      "sub_retail": 1.18,
-      "sub_total": 1.01,
+      "sub_retail": 1.47,
+      "sub_total": 1.19,
       "type": "Mainboard",
       "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
@@ -241,7 +241,7 @@
       "sub_nii": null,
       "sub_qib": null,
       "sub_retail": null,
-      "sub_total": 0.99,
+      "sub_total": 1.02,
       "type": "SME",
       "about": "polypropylene (PP) woven packaging products, including PP woven bags, laminated bags, and BOPP laminated bags, used for packaging, storage, and transportation. Operating under a business-to-business (B2B) model, it primarily caters to industrial customers in sectors such as animal feeds and nutrition, FMCG, mining and minerals, seed and crops, and PP Scraps. What the money is for Funding capital expenditure requirements to purchase Plant and Machinery Full or part repayment and/or prepayment of certain borrowings General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
@@ -587,368 +587,6 @@
         "Revenue tezi se badha hai — pichhle saal se +46%",
         "Profit (PAT) mein tez growth hai",
         "Established Expertise in Marine and Naval Engineering"
-      ]
-    },
-    {
-      "close": "2026-12-21",
-      "gmp": 119.0,
-      "issue_cr": 3673,
-      "listing": "2026-12-24",
-      "lot": 35,
-      "name": "Carlsberg India",
-      "note": "Aaj listing hai (24 Dec)",
-      "open": "2026-12-17",
-      "price_high": 425,
-      "price_low": 404,
-      "sector": "Beer / Alcobev",
-      "status": "closed",
-      "sub_nii": 46.58,
-      "sub_qib": 178,
-      "sub_retail": 7.84,
-      "sub_total": 64.76,
-      "type": "Mainboard",
-      "about": "an alcoholic beverage company that offers a portfolio of internationally recognized beer brands in India. The company operates through a network of seven owned breweries and eight co-manufacturers, serving consumers across key states and union territories in India. What the money is for Achieve the benefits of listing Equity Shares on Stock Exchanges Carry out the Offer for Sale",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          8022.54,
-          9018.15,
-          8814.96,
-          5543.38
-        ],
-        "pat": [
-          321.03,
-          437.94,
-          534.51,
-          306.39
-        ],
-        "ebitda": [
-          501.89,
-          682.55,
-          813.25,
-          457.66
-        ],
-        "borrowing": [
-          24.51,
-          33.37,
-          0.96
-        ],
-        "net_worth": [
-          1823.45,
-          2261.4,
-          2149.31,
-          2458.7
-        ]
-      },
-      "quota_qib_pct": 50.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 35.0,
-      "strengths": [
-        "Strategic cluster-based market targeting across India",
-        "Strategically located breweries supported by an efficient supply chain",
-        "Strong execution capabilities, driving revenue growth and profitability"
-      ],
-      "market_cap_cr": 24485,
-      "positives": [
-        "Strategic cluster-based market targeting across India",
-        "Strategically located breweries supported by an efficient supply chain",
-        "Strong execution capabilities, driving revenue growth and profitability"
-      ],
-      "negatives": [
-        "Revenue gira hai — pichhle saal se -2%"
-      ]
-    },
-    {
-      "name": "APPL Containers",
-      "type": "Mainboard",
-      "status": "closed",
-      "sector": "",
-      "note": "",
-      "lot": 18,
-      "issue_cr": 307,
-      "listing": "2026-12-24",
-      "sub_qib": 12.43,
-      "sub_nii": 11.86,
-      "sub_retail": 4.91,
-      "sub_total": 8.55,
-      "gmp": 22.0,
-      "price_low": 774,
-      "price_high": 819,
-      "open": "2026-12-17",
-      "close": "2026-12-21",
-      "about": "a container manufacturing company operating through a facility located at Bhavnagar, Gujarat. It also offers flexible container leasing services and, through its Wholly Owned Subsidiary, Aawadkrupa Plastomech Private Limited, designs and manufactures plastic extrusion plants and rope making machinery, serving clients with diverse requirements. What the money is for Funding of incremental working capital requirements of the Company Pre-payment or re-payment of certain outstanding borrowings General corporate purposes",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          244.77,
-          328.94,
-          121.23,
-          28.94
-        ],
-        "pat": [
-          26.19,
-          51.92,
-          15.74,
-          3.33
-        ],
-        "ebitda": [
-          39.88,
-          71.54,
-          22.77,
-          4.26
-        ],
-        "borrowing": [
-          23.16,
-          23.11,
-          28.54,
-          22.07
-        ],
-        "net_worth": [
-          -27.38,
-          24.53,
-          93.48,
-          96.7
-        ]
-      },
-      "quota_qib_pct": 50.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 35.0,
-      "strengths": [
-        "Experienced promoters and professional management with domain knowledge Positioned to capitalize on high global and domestic demand Strategically located manufacturing facility and manufacturing efficiency Focus on product advancement and technology integration"
-      ],
-      "market_cap_cr": 1225,
-      "positives": [
-        "Experienced promoters and professional management with domain knowledge Positioned to capitalize on high global and domestic demand Strategically located manufacturing facility and manufacturing efficiency Focus on product advancement and technology integration",
-        "QIB demand majboot hai — 12.43x subscribed"
-      ],
-      "negatives": [
-        "Revenue gira hai — pichhle saal se -63%"
-      ]
-    },
-    {
-      "name": "Hotel Polo Towers",
-      "type": "Mainboard",
-      "status": "closed",
-      "sector": "",
-      "note": "",
-      "lot": 55,
-      "issue_cr": 418,
-      "listing": "2026-12-24",
-      "sub_qib": 2.14,
-      "sub_nii": 1.48,
-      "sub_retail": 0.35,
-      "sub_total": 1.09,
-      "gmp": 0.0,
-      "price_low": 255,
-      "price_high": 268,
-      "open": "2026-12-17",
-      "close": "2026-12-21",
-      "about": "develops, owns, operates and manages a chain of upscale and midscale hotels and resorts in Northeast, East and North India under the 'Polo' and 'Max' brands. What the money is for Part-financing for the cost of establishment, expansion and upgradation of existing properties Financing the capital expenditure requirements of the Company",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          96.77,
-          123.62,
-          137.14,
-          40.39
-        ],
-        "pat": [
-          12.0,
-          22.09,
-          21.67,
-          9.58
-        ],
-        "ebitda": [
-          35.8,
-          55.14,
-          57.75,
-          21.22
-        ],
-        "borrowing": [
-          56.77,
-          48.33,
-          71.15,
-          72.57
-        ],
-        "net_worth": [
-          101.77,
-          112.14,
-          130.51
-        ]
-      },
-      "quota_qib_pct": 50.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 35.0,
-      "market_cap_cr": 1801,
-      "positives": [
-        "Profit margin majboot hai — PAT margin 16%"
-      ]
-    },
-    {
-      "name": "Ujin Pharma",
-      "type": "Mainboard",
-      "status": "closed",
-      "sector": "",
-      "note": "",
-      "lot": 90,
-      "issue_cr": 293,
-      "listing": "2026-12-24",
-      "sub_qib": 14.38,
-      "sub_nii": 16.35,
-      "sub_retail": 4.16,
-      "sub_total": 9.69,
-      "gmp": 6.5,
-      "price_low": 145,
-      "price_high": 153,
-      "open": "2026-12-17",
-      "close": "2026-12-21",
-      "about": "engaged in the distribution and supply of a diversified portfolio of solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals. It supplies products to customers operating in pharmaceutical, agrochemical, specialty chemical, petrochemical, industrial, automotive, paints and coatings, printing inks and packaging sectors.",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          1497.33,
-          1636.06,
-          2211.26,
-          1188.11
-        ],
-        "pat": [
-          16.01,
-          14.29,
-          45.16,
-          27.11
-        ],
-        "ebitda": [
-          29.62,
-          35.45,
-          72.92,
-          39.18
-        ],
-        "borrowing": [
-          147.22,
-          207.68,
-          288.78,
-          299.36
-        ],
-        "net_worth": [
-          108.58,
-          132.29,
-          177.46,
-          204.55
-        ]
-      },
-      "quota_qib_pct": 50.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 35.0,
-      "fresh_cr": 182,
-      "market_cap_cr": 1172,
-      "positives": [
-        "Revenue tezi se badha hai — pichhle saal se +35%",
-        "Profit (PAT) mein tez growth hai",
-        "QIB demand majboot hai — 14.38x subscribed"
-      ],
-      "negatives": [
-        "Profit margin patla hai — PAT margin sirf 2.0%",
-        "Karza zyada hai — borrowing net worth ka 1.5x"
-      ]
-    },
-    {
-      "name": "Harit Industries",
-      "type": "SME",
-      "status": "closed",
-      "sector": "",
-      "note": "",
-      "lot": 1200,
-      "issue_cr": 70,
-      "listing": "2026-12-24",
-      "sub_qib": 58.83,
-      "sub_nii": 10.42,
-      "sub_retail": 0.67,
-      "sub_total": 4.01,
-      "gmp": 0.0,
-      "price_low": 114,
-      "price_high": 120,
-      "open": "2026-12-17",
-      "close": "2026-12-21",
-      "about": "a fully integrated textile manufacturing entity operating in the Home Textile Sector. Its customer base includes wholesalers, retailers, and corporate customers for its readymade curtain and fabric for curtains and upholstery divisions, and textile manufacturers for its fabric processing division. What the money is for Repayment / pre-payment, in full or in part, of certain borrowings General corporate purposes",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          119.09,
-          130.08,
-          140.8,
-          65.79
-        ],
-        "pat": [
-          7.35,
-          12.17,
-          14.1,
-          6.71
-        ],
-        "ebitda": [
-          15.48,
-          22.05,
-          24.57,
-          11.41
-        ],
-        "borrowing": [
-          65.66,
-          57.48,
-          79.71,
-          82.78
-        ],
-        "net_worth": [
-          27.0,
-          39.18,
-          63.68,
-          70.38
-        ]
-      },
-      "quota_qib_pct": 0.95,
-      "quota_nii_pct": 25.02,
-      "quota_retail_pct": 74.03,
-      "strengths": [
-        "Integrated Textile Manufacturing Capabilities",
-        "Diversified Home Textile Product Portfolio",
-        "Single-Stop Solution for Customers"
-      ],
-      "market_cap_cr": 248,
-      "positives": [
-        "Integrated Textile Manufacturing Capabilities",
-        "Diversified Home Textile Product Portfolio",
-        "Single-Stop Solution for Customers"
-      ],
-      "negatives": [
-        "Karza zyada hai — borrowing net worth ka 1.2x"
       ]
     },
     {
@@ -2397,8 +2035,378 @@
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 6.3x"
       ]
+    },
+    {
+      "close": "2026-12-21",
+      "gmp": 119.0,
+      "issue_cr": 3673,
+      "listing": "2026-12-24",
+      "lot": 35,
+      "name": "Carlsberg India",
+      "note": "Aaj listing hai (24 Dec)",
+      "open": "2026-12-17",
+      "price_high": 425,
+      "price_low": 404,
+      "sector": "Beer / Alcobev",
+      "status": "listed",
+      "sub_nii": 46.58,
+      "sub_qib": 178,
+      "sub_retail": 7.84,
+      "sub_total": 64.76,
+      "type": "Mainboard",
+      "about": "an alcoholic beverage company that offers a portfolio of internationally recognized beer brands in India. The company operates through a network of seven owned breweries and eight co-manufacturers, serving consumers across key states and union territories in India. What the money is for Achieve the benefits of listing Equity Shares on Stock Exchanges Carry out the Offer for Sale",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/carlsberg-india-ipo/3190/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          8022.54,
+          9018.15,
+          8814.96,
+          5543.38
+        ],
+        "pat": [
+          321.03,
+          437.94,
+          534.51,
+          306.39
+        ],
+        "ebitda": [
+          501.89,
+          682.55,
+          813.25,
+          457.66
+        ],
+        "borrowing": [
+          24.51,
+          33.37,
+          0.96
+        ],
+        "net_worth": [
+          1823.45,
+          2261.4,
+          2149.31,
+          2458.7
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Strategic cluster-based market targeting across India",
+        "Strategically located breweries supported by an efficient supply chain",
+        "Strong execution capabilities, driving revenue growth and profitability"
+      ],
+      "market_cap_cr": 24485,
+      "positives": [
+        "Strategic cluster-based market targeting across India",
+        "Strategically located breweries supported by an efficient supply chain",
+        "Strong execution capabilities, driving revenue growth and profitability"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -2%"
+      ],
+      "listing_price": 509.0,
+      "actual_gain_pct": 19.8
+    },
+    {
+      "name": "APPL Containers",
+      "type": "Mainboard",
+      "status": "listed",
+      "sector": "",
+      "note": "",
+      "lot": 18,
+      "issue_cr": 307,
+      "listing": "2026-12-24",
+      "sub_qib": 12.43,
+      "sub_nii": 11.86,
+      "sub_retail": 4.91,
+      "sub_total": 8.55,
+      "gmp": 22.0,
+      "price_low": 774,
+      "price_high": 819,
+      "open": "2026-12-17",
+      "close": "2026-12-21",
+      "about": "a container manufacturing company operating through a facility located at Bhavnagar, Gujarat. It also offers flexible container leasing services and, through its Wholly Owned Subsidiary, Aawadkrupa Plastomech Private Limited, designs and manufactures plastic extrusion plants and rope making machinery, serving clients with diverse requirements. What the money is for Funding of incremental working capital requirements of the Company Pre-payment or re-payment of certain outstanding borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/appl-containers-ipo/2643/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          244.77,
+          328.94,
+          121.23,
+          28.94
+        ],
+        "pat": [
+          26.19,
+          51.92,
+          15.74,
+          3.33
+        ],
+        "ebitda": [
+          39.88,
+          71.54,
+          22.77,
+          4.26
+        ],
+        "borrowing": [
+          23.16,
+          23.11,
+          28.54,
+          22.07
+        ],
+        "net_worth": [
+          -27.38,
+          24.53,
+          93.48,
+          96.7
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Experienced promoters and professional management with domain knowledge Positioned to capitalize on high global and domestic demand Strategically located manufacturing facility and manufacturing efficiency Focus on product advancement and technology integration"
+      ],
+      "market_cap_cr": 1225,
+      "positives": [
+        "Experienced promoters and professional management with domain knowledge Positioned to capitalize on high global and domestic demand Strategically located manufacturing facility and manufacturing efficiency Focus on product advancement and technology integration"
+      ],
+      "negatives": [
+        "Revenue gira hai — pichhle saal se -63%"
+      ],
+      "listing_price": 850.0,
+      "actual_gain_pct": 3.8
+    },
+    {
+      "name": "Hotel Polo Towers",
+      "type": "Mainboard",
+      "status": "listed",
+      "sector": "",
+      "note": "",
+      "lot": 55,
+      "issue_cr": 418,
+      "listing": "2026-12-24",
+      "sub_qib": 2.14,
+      "sub_nii": 1.48,
+      "sub_retail": 0.35,
+      "sub_total": 1.09,
+      "gmp": 0.0,
+      "price_low": 255,
+      "price_high": 268,
+      "open": "2026-12-17",
+      "close": "2026-12-21",
+      "about": "develops, owns, operates and manages a chain of upscale and midscale hotels and resorts in Northeast, East and North India under the 'Polo' and 'Max' brands. What the money is for Part-financing for the cost of establishment, expansion and upgradation of existing properties Financing the capital expenditure requirements of the Company",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/hotel-polo-towers-ipo/2649/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          96.77,
+          123.62,
+          137.14,
+          40.39
+        ],
+        "pat": [
+          12.0,
+          22.09,
+          21.67,
+          9.58
+        ],
+        "ebitda": [
+          35.8,
+          55.14,
+          57.75,
+          21.22
+        ],
+        "borrowing": [
+          56.77,
+          48.33,
+          71.15,
+          72.57
+        ],
+        "net_worth": [
+          101.77,
+          112.14,
+          130.51
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "market_cap_cr": 1801,
+      "positives": [
+        "Profit margin majboot hai — PAT margin 16%"
+      ],
+      "listing_price": 240.0,
+      "actual_gain_pct": -10.4
+    },
+    {
+      "name": "Ujin Pharma",
+      "type": "Mainboard",
+      "status": "listed",
+      "sector": "",
+      "note": "",
+      "lot": 90,
+      "issue_cr": 293,
+      "listing": "2026-12-24",
+      "sub_qib": 14.38,
+      "sub_nii": 16.35,
+      "sub_retail": 4.16,
+      "sub_total": 9.69,
+      "gmp": 6.5,
+      "price_low": 145,
+      "price_high": 153,
+      "open": "2026-12-17",
+      "close": "2026-12-21",
+      "about": "engaged in the distribution and supply of a diversified portfolio of solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals. It supplies products to customers operating in pharmaceutical, agrochemical, specialty chemical, petrochemical, industrial, automotive, paints and coatings, printing inks and packaging sectors.",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/ujin-pharma-ipo/3154/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          1497.33,
+          1636.06,
+          2211.26,
+          1188.11
+        ],
+        "pat": [
+          16.01,
+          14.29,
+          45.16,
+          27.11
+        ],
+        "ebitda": [
+          29.62,
+          35.45,
+          72.92,
+          39.18
+        ],
+        "borrowing": [
+          147.22,
+          207.68,
+          288.78,
+          299.36
+        ],
+        "net_worth": [
+          108.58,
+          132.29,
+          177.46,
+          204.55
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "fresh_cr": 182,
+      "market_cap_cr": 1172,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +35%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Profit margin patla hai — PAT margin sirf 2.0%",
+        "Karza zyada hai — borrowing net worth ka 1.5x"
+      ],
+      "listing_price": 166.0,
+      "actual_gain_pct": 8.5
+    },
+    {
+      "name": "Harit Industries",
+      "type": "SME",
+      "status": "listed",
+      "sector": "",
+      "note": "",
+      "lot": 1200,
+      "issue_cr": 70,
+      "listing": "2026-12-24",
+      "sub_qib": 58.83,
+      "sub_nii": 10.42,
+      "sub_retail": 0.67,
+      "sub_total": 4.01,
+      "gmp": 0.0,
+      "price_low": 114,
+      "price_high": 120,
+      "open": "2026-12-17",
+      "close": "2026-12-21",
+      "about": "a fully integrated textile manufacturing entity operating in the Home Textile Sector. Its customer base includes wholesalers, retailers, and corporate customers for its readymade curtain and fabric for curtains and upholstery divisions, and textile manufacturers for its fabric processing division. What the money is for Repayment / pre-payment, in full or in part, of certain borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/harit-industries-ipo/2960/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          119.09,
+          130.08,
+          140.8,
+          65.79
+        ],
+        "pat": [
+          7.35,
+          12.17,
+          14.1,
+          6.71
+        ],
+        "ebitda": [
+          15.48,
+          22.05,
+          24.57,
+          11.41
+        ],
+        "borrowing": [
+          65.66,
+          57.48,
+          79.71,
+          82.78
+        ],
+        "net_worth": [
+          27.0,
+          39.18,
+          63.68,
+          70.38
+        ]
+      },
+      "quota_qib_pct": 0.95,
+      "quota_nii_pct": 25.02,
+      "quota_retail_pct": 74.03,
+      "strengths": [
+        "Integrated Textile Manufacturing Capabilities",
+        "Diversified Home Textile Product Portfolio",
+        "Single-Stop Solution for Customers"
+      ],
+      "market_cap_cr": 248,
+      "positives": [
+        "Integrated Textile Manufacturing Capabilities",
+        "Diversified Home Textile Product Portfolio",
+        "Single-Stop Solution for Customers"
+      ],
+      "negatives": [
+        "Karza zyada hai — borrowing net worth ka 1.2x"
+      ],
+      "listing_price": 114.0,
+      "actual_gain_pct": -5.0
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T02:54:14+05:30"
+  "updated_at": "2026-12-24T10:22:43+05:30"
 }
