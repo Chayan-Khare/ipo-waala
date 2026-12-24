@@ -251,6 +251,14 @@ nav.tabs button.active{background:#fff;color:var(--green)}
 .controls .chip{border:none;background:#eaecf0;color:#475467;padding:9px 16px}
 .controls .chip.active{background:var(--green);color:#fff}
 .more{color:#4f46e5;text-align:right}
+
+.gmphigh{margin-top:16px;border-radius:18px;padding:14px;text-align:center;border:2px solid}
+.gmphigh.pos{background:linear-gradient(135deg,#ecfdf3,#d3f8df);border-color:#12b76a}
+.gmphigh.neg{background:linear-gradient(135deg,#fff1f3,#ffe4e6);border-color:#f04438}
+.gmphigh .lab{font-size:12px;font-weight:800;letter-spacing:1.5px;color:#475467}
+.gmphigh .big{font-size:44px;font-weight:900;line-height:1.1}
+.gmphigh.pos .big{color:#067647}.gmphigh.neg .big{color:#d92d20}
+.gmphigh .amt{font-weight:700;color:#475467}
 </style>
 </head>
 <body>
@@ -372,6 +380,8 @@ function card(i){
       <div><div class="lab">🏦 Issue Size</div><div class="val">${i.issue_cr?i.issue_cr.toLocaleString('en-IN')+' Cr':'—'}</div></div>
       <div><div class="lab">💳 Min. Amount</div><div class="val">${minAmt}</div></div>
     </div>
+    ${listed?`<div class="gmphigh ${i.actual_gain_pct>0?'pos':'neg'}"><div class="lab">LISTED AT</div><div class="big">₹${i.listing_price}</div><div class="amt">${i.actual_gain_pct>0?'+':''}${i.actual_gain_pct}% listing gain</div></div>`
+            :g!=null?`<div class="gmphigh ${g>0?'pos':'neg'}"><div class="lab">GMP (UNOFFICIAL)</div><div class="big">${g>0?'+':''}${g.toFixed(1)}%</div><div class="amt">₹${i.gmp} premium</div></div>`:''}
     ${i.status!=='listed'?`<div class="cardfoot">
       ${p!=null?`<div class="pred">🎯 Predicted<span class="bignum ${p>0?'pos':'neg'}">${p>0?'+':''}${p}%</span></div>`:''}
       <div class="decision ${d}">${d==='APPLY'?'✅ APPLY':d==='AVOID'?'🚫 AVOID':'⏳ PENDING'}${decisionNote(i,d)}</div>
