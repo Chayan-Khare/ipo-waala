@@ -130,6 +130,29 @@ async function fetchAlphave(){
   return map;
 }
 
+
+// IPO Ji: BSE+NSE live category subscription (sabse accurate).
+async function fetchIpoJi(){
+  const map={};
+  try{
+    const r=await fetch("https://www.ipoji.com/ipo-subscription-status-live-bidding-data-bse-nse",{headers:HEADERS});
+    if(!r.ok) return map;
+    const text=stripHtml(await r.text());
+    const re=/([A-Z][A-Za-z&().\- ]+?) IPO Subscription Status Live (?:Mainboard|BSE SME|NSE SME) QIB ([\d.]+|—)x? NII ([\d.]+)x Retail ([\d.]+)x Total ([\d.]+)x/g;
+    for(const m of text.matchAll(re)){
+      map[nameKey(m[1].trim())]={
+        sub_qib:m[2]==="—"?null:+m[2], sub_nii:+m[3], sub_retail:+m[4], sub_total:+m[5]
+      };
+    }
+    // SME rows overview table se (QIB dash wala format)
+    const re2=/([A-Z][A-Za-z&().\- ]+?) Live IPO subscription status (?:BSE SME|NSE SME) [A-Z][a-z]{2} \d{1,2}, \d{4} — ([\d.]+)x ([\d.]+)x ([\d.]+)x/g;
+    for(const m of text.matchAll(re2)){
+      map[nameKey(m[1].trim())]={sub_qib:null,sub_nii:+m[2],sub_retail:+m[3],sub_total:+m[4]};
+    }
+  }catch(e){}
+  return map;
+}
+
 module.exports = async (req, res) => {
   const host = req.headers.host;
   let base;
@@ -179,13 +202,19 @@ module.exports = async (req, res) => {
         }
       }
       await Promise.all(detailJobs);
-      const [gmpInfo,alphave]=await Promise.all([fetchGmpInfo(),fetchAlphave()]);
+      const [gmpInfo,alphave,ipoji]=await Promise.all([fetchGmpInfo(),fetchAlphave(),fetchIpoJi()]);
       for(const ipo of ipos){
         if(ipo.status==="listed") continue;
         const g=gmpInfo[nameKey(ipo.name)];
         if(g!=null) ipo.gmp=g;
         const av=alphave[nameKey(ipo.name)];
         if(av){ ipo.gmp=av.gmp; ipo.sub_total=av.sub_total; }
+        const ij=ipoji[nameKey(ipo.name)];
+        if(ij && ipo.status==="live"){
+          ipo.sub_total=ij.sub_total;
+          if(ij.sub_qib!=null) ipo.sub_qib=ij.sub_qib;
+          ipo.sub_nii=ij.sub_nii; ipo.sub_retail=ij.sub_retail;
+        }
       }
       const order = {live:0,upcoming:1,closed:2,listed:3};
       ipos.sort((a,b)=>{
