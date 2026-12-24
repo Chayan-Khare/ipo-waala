@@ -178,6 +178,27 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 .chatinput input{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px}
 .chatinput button{background:var(--green);color:#fff;border:none;border-radius:12px;padding:0 16px;font-weight:800;cursor:pointer}
 
+
+/* Modern AI chatbot */
+.chatbtn{background:linear-gradient(135deg,#0b3d2e,#12805c 55%,#c9a227);border:none;color:#fff;padding:14px 20px;font-size:15px;letter-spacing:.3px;box-shadow:0 12px 32px rgba(11,61,46,.45),0 0 0 0 rgba(201,162,39,.5);animation:chatPulse 2.6s infinite}
+@keyframes chatPulse{0%{box-shadow:0 12px 32px rgba(11,61,46,.45),0 0 0 0 rgba(201,162,39,.45)}70%{box-shadow:0 12px 32px rgba(11,61,46,.45),0 0 0 16px rgba(201,162,39,0)}100%{box-shadow:0 12px 32px rgba(11,61,46,.45),0 0 0 0 rgba(201,162,39,0)}}
+.chatpanel{border:none;border-radius:26px;background:#fbfaf6;box-shadow:0 30px 80px rgba(7,42,32,.4);animation:chatUp .28s ease}
+@keyframes chatUp{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.chathead{background:linear-gradient(120deg,#072a20,#0b3d2e 55%,#8a6d1c);padding:16px 18px;font-family:system-ui,sans-serif}
+.chathead .aiava{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none;border:2px solid var(--gold)}
+.chathead .aiava img{width:100%;height:100%;object-fit:cover}
+.chathead .aititle{font-weight:800;font-size:17px;line-height:1.2}
+.chathead .aisub{font-size:12px;opacity:.85;font-weight:600}
+.chathead .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2ee59d;margin-right:5px}
+.chatmsgs{background:radial-gradient(600px 300px at 100% 0,rgba(201,162,39,.14),transparent),#fbfaf6}
+.msg{border-radius:20px;padding:12px 15px;box-shadow:0 3px 12px rgba(16,24,40,.07);animation:chatUp .22s ease}
+.msg.bot{background:#fff;border:1px solid #efe6cf;border-bottom-left-radius:6px}
+.msg.me{background:linear-gradient(135deg,#0b3d2e,#12805c);border-bottom-right-radius:6px}
+.chips button{background:#fff;border:1.5px solid var(--gold);padding:8px 13px;box-shadow:0 2px 8px rgba(201,162,39,.18)}
+.chatinput{padding:14px;gap:10px}
+.chatinput input{border-radius:999px;padding:13px 16px;border:1.5px solid #e7ddc2;background:#fffdf6}
+.chatinput input:focus{outline:2px solid var(--gold)}
+.chatinput button{border-radius:50%;width:48px;height:48px;padding:0;font-size:18px;background:linear-gradient(135deg,#0b3d2e,#c9a227);box-shadow:0 8px 20px rgba(11,61,46,.35)}
 </style>
 </head>
 <body>
@@ -228,9 +249,9 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
   <p>© IPO WAALA • Instagram: @ipowaala</p>
 </div></footer>
 
-<button class="chatbtn" id="chatBtn">💬 IPO Dost AI</button>
+<button class="chatbtn" id="chatBtn">✨ IPO WAALA AI</button>
 <div class="chatpanel" id="chatPanel">
-  <div class="chathead"><span>🐂 IPO Dost AI</span><button id="chatClose">✕</button></div>
+  <div class="chathead"><div style="display:flex;align-items:center;gap:12px"><div class="aiava"><img src="icons/icon.svg" alt=""></div><div><div class="aititle">IPO WAALA AI ✨</div><div class="aisub"><span class="dot"></span>Online • Live data se jawab</div></div></div><button id="chatClose">✕</button></div>
   <div class="chatmsgs" id="chatMsgs"></div>
   <div class="chips" id="chatChips"></div>
   <div class="chatinput"><input id="chatText" placeholder="Sawaal pucho... jaise: Sagar ka GMP kitna hai?"><button id="chatSend">➤</button></div>
@@ -440,7 +461,7 @@ installPop.addEventListener('click',e=>{if(e.target.id==='installPop')installPop
 
 document.getElementById('downloadSectionBtn').addEventListener('click',()=>{window.location.href='/api/apk'});
 
-// ---- IPO Dost AI: live data se jawab dene wala inbuilt assistant (bilkul free) ----
+// ---- IPO WAALA AI: live data se jawab dene wala inbuilt assistant (bilkul free) ----
 const chatPanel=document.getElementById('chatPanel'),chatMsgs=document.getElementById('chatMsgs');
 let chatStarted=false;
 function addMsg(text,me){
@@ -474,7 +495,7 @@ function aiAnswer(raw){
   const q=raw.toLowerCase();
   const ipo=findIPO(q);
   if(/^(hi|hello|hii|hey|namaste|bhai)\b/.test(q))
-    return 'Namaste bhai! 🐂 Main IPO Dost AI hoon. Kisi bhi IPO ka GMP, subscription, dates, financials ya apply/avoid pucho — live data se jawab dunga.';
+    return 'Namaste bhai! 🐂 Main IPO WAALA AI hoon ✨. Kisi bhi IPO ka GMP, subscription, dates, financials ya apply/avoid pucho — live data se jawab dunga.';
   if(q.includes('gmp')&&(q.includes('kya')||q.includes('matlab'))&&!ipo)
     return 'GMP matlab Grey Market Premium — IPO list hone se pehle unofficial market mein share kitne premium par trade ho raha hai. Zyada GMP matlab listing gain ki ummeed zyada, lekin ye guarantee nahi hai. GMP unofficial hai, SEBI ise recognise nahi karta.';
   if(q.includes('qib')&&(q.includes('kya')||q.includes('matlab')))
@@ -559,7 +580,7 @@ document.getElementById('chatBtn').addEventListener('click',()=>{
   chatPanel.classList.toggle('open');
   if(chatPanel.classList.contains('open')&&!chatStarted){
     chatStarted=true;
-    addMsg('Namaste bhai! 🐂 Main IPO Dost AI hoon — live data se jawab deta hoon. Kya puchna hai?');
+    addMsg('Namaste bhai! 🐂 Main IPO WAALA AI hoon ✨ — live data se jawab deta hoon. Kya puchna hai?');
     const chips=['Abhi live IPO kaun se hain?','Sabse achha IPO kaun sa hai?','GMP kya hota hai?','Upcoming IPO batao'];
     document.getElementById('chatChips').innerHTML=chips.map(c=>`<button>${c}</button>`).join('');
     document.querySelectorAll('#chatChips button').forEach(b=>b.addEventListener('click',()=>sendChat(b.textContent)));
