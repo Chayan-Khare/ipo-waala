@@ -203,6 +203,22 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
 .panbox{background:linear-gradient(180deg,#fffdf6,#fdf6e0);border:2px solid var(--gold);border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(11,61,46,.1)}
 .panselect{width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--gold);font-size:16px;font-weight:700;color:var(--green);background:#fff}
 .panbtn{width:100%;background:linear-gradient(135deg,var(--green),#12805c);color:#fff;border:none;border-radius:14px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(11,61,46,.3)}
+
+.panstats{display:flex;justify-content:space-around;background:#fff;border:1px solid #efe6cf;border-radius:16px;padding:14px;margin:14px 0;text-align:center}
+.panstats b{display:block;font-size:26px;color:var(--green)}
+.panstats span{font-size:13px;color:#667085;font-weight:600}
+.panrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #eceef3;border-radius:14px;padding:13px 15px;margin-bottom:9px}
+.panrow .who{flex:1}.panrow .who b{display:block;font-size:16px}
+.panrow .who span{color:#667085;font-size:13px;letter-spacing:1px}
+.panrow button{border:none;border-radius:10px;padding:9px 11px;font-weight:800;cursor:pointer;font-size:13px}
+.copybtn{background:#fdf3d7;color:var(--green)}
+.stbtn{background:#eef0f4;color:#667085}
+.stbtn.yes{background:#dcfae6;color:#067647}
+.stbtn.no{background:#fee4e2;color:#b42318}
+.delbtn{background:none;color:#98a2b3;font-size:16px!important}
+.panadd{display:grid;gap:9px;margin:14px 0}
+.panadd input{padding:13px;border-radius:12px;border:1.5px solid #e7ddc2;font-size:15px}
+.panadd button{background:var(--gold);color:#3a2c00;border:none;border-radius:12px;padding:13px;font-weight:800;font-size:15px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -238,12 +254,23 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#fffbe9}
     <h2>📅 IPO Calendar</h2>
     <div class="tablewrap"><table id="calTable"><thead><tr><th>IPO</th><th>Open</th><th>Close</th><th>Listing</th><th>Status</th></tr></thead><tbody></tbody></table></div>
   </section>
-<section id="pancheck"><h2>🪪 PAN Se Allotment Check</h2>
+<section id="pancheck"><h2>🪪 PAN Allotment Check</h2>
 <div class="panbox">
-<p style="margin:0 0 12px">IPO chuno — uske registrar ki <b>official website</b> khulegi, wahan apna PAN daalkar allotment status check karo. 🔒 Tumhara PAN hum store nahi karte, seedha registrar ke paas jata hai.</p>
 <select id="panIpo" class="panselect"></select>
 <div id="panInfo" style="margin:12px 0"></div>
+<div class="panstats">
+  <div><b id="panAccCount">0</b><span>Accounts</span></div>
+  <div><b id="panApplied">0</b><span>Applied</span></div>
+  <div><b id="panAllotted">0</b><span>Allotted</span></div>
+</div>
+<div id="panList"></div>
+<div class="panadd">
+  <input id="panName" placeholder="Naam (jaise CHAYAN)">
+  <input id="panNumber" placeholder="PAN number" maxlength="10" style="text-transform:uppercase">
+  <button id="panAddBtn">+ Account Save Karo</button>
+</div>
 <button id="panBtn" class="panbtn">Registrar Website Par Check Karo →</button>
+<p style="font-size:13px;color:#667085;margin:12px 0 0">🔒 PAN sirf tumhare phone mein save hota hai, hamare server par nahi jata. Registrar ki site par captcha hota hai isliye result wahi milega — yahan har account ke saamne PAN copy karke ek-ek karke check karo, phir Allotted / Not Allotted mark kar do. Agli baar sab ready milega.</p>
 </div></section>
   <section>
     <div class="downloadsec" id="download">
@@ -633,8 +660,58 @@ function renderPan(){
       else alert('Registrar website abhi available nahi hai bhai.');
     };
   };
-  sel.onchange=update; update();
+  sel.onchange=()=>{update();renderPanList();}; update(); renderPanList();
 }
+
+// ---- Saved PAN accounts (sirf phone ke browser mein) ----
+function panAccounts(){ try{return JSON.parse(localStorage.getItem('ipowaala_pans')||'[]')}catch(e){return[]} }
+function savePanAccounts(a){ localStorage.setItem('ipowaala_pans',JSON.stringify(a)); }
+function panStatus(){ try{return JSON.parse(localStorage.getItem('ipowaala_pan_status')||'{}')}catch(e){return{}} }
+function renderPanList(){
+  const sel=document.getElementById('panIpo');
+  const ipo=sel?sel.value:'';
+  const accounts=panAccounts(), status=panStatus();
+  const key=a=>ipo+'|'+a.pan;
+  document.getElementById('panAccCount').textContent=accounts.length;
+  document.getElementById('panApplied').textContent=accounts.filter(a=>status[key(a)]).length;
+  document.getElementById('panAllotted').textContent=accounts.filter(a=>status[key(a)]==='yes').length;
+  document.getElementById('panList').innerHTML=accounts.length?accounts.map((a,idx)=>{
+    const st=status[key(a)];
+    return `<div class="panrow">
+      <div class="who"><b>${a.name}</b><span>XXXXXXX${a.pan.slice(-3)}</span></div>
+      <button class="copybtn" data-copy="${a.pan}">PAN Copy</button>
+      <button class="stbtn ${st==='yes'?'yes':st==='no'?'no':''}" data-status="${idx}">${st==='yes'?'✅ Allotted':st==='no'?'❌ Not Allotted':'Status?'}</button>
+      <button class="delbtn" data-del="${idx}">🗑</button>
+    </div>`;
+  }).join(''):'<p style="text-align:center;color:#667085">Abhi koi account save nahi hai. Neeche naam aur PAN daalkar save karo.</p>';
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+    navigator.clipboard.writeText(b.dataset.copy);
+    b.textContent='Copy ho gaya ✓'; setTimeout(()=>b.textContent='PAN Copy',1500);
+  });
+  document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{
+    const a=accounts[+b.dataset.status], s=panStatus(), k=key(a);
+    s[k]=s[k]==='yes'?'no':s[k]==='no'?undefined:'yes';
+    if(!s[k]) delete s[k];
+    localStorage.setItem('ipowaala_pan_status',JSON.stringify(s));
+    renderPanList();
+  });
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const a=panAccounts(); a.splice(+b.dataset.del,1); savePanAccounts(a); renderPanList();
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const addBtn=document.getElementById('panAddBtn');
+  if(addBtn) addBtn.onclick=()=>{
+    const name=document.getElementById('panName').value.trim().toUpperCase();
+    const pan=document.getElementById('panNumber').value.trim().toUpperCase();
+    if(!name||!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)){alert('Naam aur sahi 10-digit PAN daalo bhai.');return;}
+    const a=panAccounts();
+    if(a.some(x=>x.pan===pan)){alert('Ye PAN pehle se save hai.');return;}
+    a.push({name,pan}); savePanAccounts(a);
+    document.getElementById('panName').value='';document.getElementById('panNumber').value='';
+    renderPanList();
+  };
+});
 fetch('/api/ipos').then(r=>r.json()).then(d=>{
   IPOS=d.ipos||[];
   render();
