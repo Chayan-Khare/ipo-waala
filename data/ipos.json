@@ -13,10 +13,10 @@
       "price_low": 93,
       "sector": "Defence / Autonomous systems",
       "status": "live",
-      "sub_nii": 0.36,
-      "sub_qib": 0,
-      "sub_retail": 1.09,
-      "sub_total": 0.3,
+      "sub_nii": 0.48,
+      "sub_qib": 0.01,
+      "sub_retail": 1.38,
+      "sub_total": 0.38,
       "type": "Mainboard",
       "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
@@ -75,9 +75,9 @@
         "Profit (PAT) mein tez growth hai"
       ],
       "negatives": [
-        "Issue ka bada hissa OFS hai (₹2210 Cr) — paisa company ko nahi jayega",
-        "QIB response abhi tak zero hai"
-      ]
+        "Issue ka bada hissa OFS hai (₹2210 Cr) — paisa company ko nahi jayega"
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "close": "2026-12-24",
@@ -92,10 +92,10 @@
       "price_low": 134,
       "sector": "Specialty chemicals",
       "status": "live",
-      "sub_nii": 6.84,
+      "sub_nii": 13.47,
       "sub_qib": 1.92,
-      "sub_retail": 2.5,
-      "sub_total": 3.26,
+      "sub_retail": 4.35,
+      "sub_total": 5.51,
       "type": "Mainboard",
       "about": "a specialty chemical intermediates manufacturer with expertise in handling complex chemistries and multi-step unit operations and processes. Its products cater to end-use industries including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals and others. What the money is for Financing the capital expenditure requirements towards Manufacturing Facility 4 Repayment or prepayment of certain outstanding borrowings General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
@@ -150,7 +150,8 @@
         "Expertise in Complex Chemistries and Multi-Step Processes",
         "Diversified Portfolio of Specialised Products",
         "Presence Across Multiple End-Use Industries"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "close": "2026-12-24",
@@ -165,10 +166,10 @@
       "price_low": 129,
       "sector": "Real estate / Buildspace",
       "status": "live",
-      "sub_nii": 0.77,
+      "sub_nii": 1.45,
       "sub_qib": 1.0,
-      "sub_retail": 1.47,
-      "sub_total": 1.19,
+      "sub_retail": 2.35,
+      "sub_total": 1.76,
       "type": "Mainboard",
       "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
@@ -223,7 +224,8 @@
         "Revenue tezi se badha hai — pichhle saal se +39%",
         "Profit (PAT) mein tez growth hai",
         "Established Track Record in EPC and Infrastructure Projects"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "close": "2026-12-24",
@@ -241,7 +243,7 @@
       "sub_nii": null,
       "sub_qib": null,
       "sub_retail": null,
-      "sub_total": 1.02,
+      "sub_total": 1.07,
       "type": "SME",
       "about": "polypropylene (PP) woven packaging products, including PP woven bags, laminated bags, and BOPP laminated bags, used for packaging, storage, and transportation. Operating under a business-to-business (B2B) model, it primarily caters to industrial customers in sectors such as animal feeds and nutrition, FMCG, mining and minerals, seed and crops, and PP Scraps. What the money is for Funding capital expenditure requirements to purchase Plant and Machinery Full or part repayment and/or prepayment of certain borrowings General corporate purposes",
       "chittorgarh_url": "https://www.chittorgarh.com/ipo/maharaja-polyfab-ipo/3263/",
@@ -298,7 +300,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 1.3x"
-      ]
+      ],
+      "registrar": "Purva Sharegistry (India) Pvt.Ltd."
     },
     {
       "close": "2026-12-30",
@@ -362,7 +365,8 @@
         "Revenue tezi se badha hai — pichhle saal se +32%",
         "Profit (PAT) mein tez growth hai",
         "Established Presence in Video Surveillance and Biometric Solutions"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "name": "Oswal Cables",
@@ -439,7 +443,8 @@
         "Revenue gira hai — pichhle saal se -2%",
         "Profit margin patla hai — PAT margin sirf 4.6%",
         "Karza zyada hai — borrowing net worth ka 1.7x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "Shriram Food Industry",
@@ -514,7 +519,8 @@
       "negatives": [
         "Profit margin patla hai — PAT margin sirf 2.4%",
         "Karza zyada hai — borrowing net worth ka 1.3x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "Conceptia Technologies",
@@ -587,7 +593,8 @@
         "Revenue tezi se badha hai — pichhle saal se +46%",
         "Profit (PAT) mein tez growth hai",
         "Established Expertise in Marine and Naval Engineering"
-      ]
+      ],
+      "registrar": "Integrated Registry Management Services Pvt.Ltd."
     },
     {
       "close": "2026-12-22",
@@ -656,7 +663,8 @@
         "Revenue tezi se badha hai — pichhle saal se +30%",
         "Profit margin majboot hai — PAT margin 32%",
         "Profit (PAT) mein tez growth hai"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "NDR InvIT Trust",
@@ -702,7 +710,8 @@
       "positives": [
         "Revenue tezi se badha hai — pichhle saal se +29%",
         "Profit margin majboot hai — PAT margin 26%"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "Apar Advertisers",
@@ -775,7 +784,8 @@
         "Profit (PAT) mein tez growth hai",
         "Established Presence in the OOH Advertising Industry",
         "Extensive Advertising Media Inventory"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "name": "Eco Fuel Systems (India)",
@@ -863,7 +873,8 @@
         "Revenue gira hai — pichhle saal se -7%",
         "Profit margin patla hai — PAT margin sirf 0.8%",
         "Karza zyada hai — borrowing net worth ka 1.1x"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "name": "Mother Agri Food",
@@ -940,7 +951,8 @@
       ],
       "negatives": [
         "Profit margin patla hai — PAT margin sirf 4.6%"
-      ]
+      ],
+      "registrar": "Purva Sharegistry (India) Pvt.Ltd."
     },
     {
       "name": "InCred Holdings",
@@ -1013,7 +1025,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 3.0x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "Veritas Finance",
@@ -1085,7 +1098,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 2.7x"
-      ]
+      ],
+      "registrar": "KFin Technologies Ltd."
     },
     {
       "name": "Aditya Creative Ornaments",
@@ -1159,7 +1173,8 @@
         "Revenue tezi se badha hai — pichhle saal se +122%",
         "Profit (PAT) mein tez growth hai",
         "Integrated Design and Manufacturing Capabilities"
-      ]
+      ],
+      "registrar": "Integrated Registry Management Services Pvt.Ltd."
     },
     {
       "name": "Sobo Films Holding",
@@ -1225,7 +1240,8 @@
       ],
       "negatives": [
         "Revenue gira hai — pichhle saal se -68%"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "actual_gain_pct": 25.6,
@@ -1297,7 +1313,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 1.4x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "actual_gain_pct": -0.59,
@@ -1371,7 +1388,8 @@
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 1.7x",
         "Issue ka bada hissa OFS hai (₹668 Cr) — paisa company ko nahi jayega"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "actual_gain_pct": 30.7,
@@ -1445,7 +1463,8 @@
         "Company abhi loss mein hai (PAT negative)",
         "Karza zyada hai — borrowing net worth ka 1.2x",
         "Issue ka bada hissa OFS hai (₹904 Cr) — paisa company ko nahi jayega"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "actual_gain_pct": 3.85,
@@ -1515,7 +1534,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 1.1x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "Govindah Nutrition",
@@ -1592,7 +1612,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 1.2x"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "name": "Alps Digital Devices",
@@ -1669,7 +1690,8 @@
       ],
       "negatives": [
         "Profit margin patla hai — PAT margin sirf 1.4%"
-      ]
+      ],
+      "registrar": "Cameo Corporate Services Ltd."
     },
     {
       "name": "Dasra Healthcare",
@@ -1745,7 +1767,8 @@
       "negatives": [
         "Revenue gira hai — pichhle saal se -42%",
         "Karza zyada hai — borrowing net worth ka 1.1x"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "name": "Meta Tech Ventures",
@@ -1807,7 +1830,8 @@
         "Revenue tezi se badha hai — pichhle saal se +46%",
         "Profit margin majboot hai — PAT margin 28%",
         "Profit (PAT) mein tez growth hai"
-      ]
+      ],
+      "registrar": "KFin Technologies Ltd."
     },
     {
       "name": "Paptech Corp",
@@ -1885,7 +1909,8 @@
       "negatives": [
         "Profit margin patla hai — PAT margin sirf 3.4%",
         "Karza zyada hai — borrowing net worth ka 2.9x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "close": "2026-12-18",
@@ -1961,7 +1986,8 @@
         "Diversified Specialty Paper Portfolio",
         "Continuous Product Development and Customisation",
         "Integrated Manufacturing Infrastructure"
-      ]
+      ],
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "close": "2026-12-18",
@@ -2034,7 +2060,8 @@
       ],
       "negatives": [
         "Karza zyada hai — borrowing net worth ka 6.3x"
-      ]
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "close": "2026-12-21",
@@ -2111,7 +2138,8 @@
         "Revenue gira hai — pichhle saal se -2%"
       ],
       "listing_price": 509.0,
-      "actual_gain_pct": 19.8
+      "actual_gain_pct": 19.8,
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "APPL Containers",
@@ -2185,7 +2213,8 @@
         "Revenue gira hai — pichhle saal se -63%"
       ],
       "listing_price": 850.0,
-      "actual_gain_pct": 3.8
+      "actual_gain_pct": 3.8,
+      "registrar": "Bigshare Services Pvt.Ltd."
     },
     {
       "name": "Hotel Polo Towers",
@@ -2252,7 +2281,8 @@
         "Profit margin majboot hai — PAT margin 16%"
       ],
       "listing_price": 240.0,
-      "actual_gain_pct": -10.4
+      "actual_gain_pct": -10.4,
+      "registrar": "MUFG Intime India Pvt.Ltd."
     },
     {
       "name": "Ujin Pharma",
@@ -2326,7 +2356,8 @@
         "Karza zyada hai — borrowing net worth ka 1.5x"
       ],
       "listing_price": 166.0,
-      "actual_gain_pct": 8.5
+      "actual_gain_pct": 8.5,
+      "registrar": "KFin Technologies Ltd."
     },
     {
       "name": "Harit Industries",
@@ -2404,9 +2435,10 @@
         "Karza zyada hai — borrowing net worth ka 1.2x"
       ],
       "listing_price": 114.0,
-      "actual_gain_pct": -5.0
+      "actual_gain_pct": -5.0,
+      "registrar": "Bigshare Services Pvt.Ltd."
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T10:22:43+05:30"
+  "updated_at": "2026-12-24T11:40:40+05:30"
 }

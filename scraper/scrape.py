@@ -231,6 +231,10 @@ def parse_chittorgarh(url):
     m = re.search(r"offer for sale of [\d.]+ crore shares aggregating to ₹ ?([\d,]+(?:\.\d+)?) crores", text, re.I)
     if m:
         out["ofs_cr"] = round(float(m.group(1).replace(",", "")))
+    m = (re.search(r"IPO Registrar ([A-Z][A-Za-z& ().]+?(?:Pvt\.Ltd\.|Ltd\.|Limited))", text)
+         or re.search(r"([A-Z][A-Za-z& ().]+?(?:Pvt\.Ltd\.|Ltd\.|Limited)) is the registrar", text))
+    if m:
+        out["registrar"] = m.group(1).strip().split(" and ")[-1]
     m = re.search(r"Market Cap ₹ ?([\d,]+(?:\.\d+)?) Cr", text)
     if m:
         out["market_cap_cr"] = round(float(m.group(1).replace(",", "")))
@@ -362,7 +366,7 @@ def main():
         # fetched once per IPO and then kept.
         links = None
         for ipo in ipos:
-            if not ipo.get("financials"):
+            if not ipo.get("financials") or not ipo.get("registrar"):
                 if links is None:
                     links = chittorgarh_links()
                 url = ipo.get("chittorgarh_url") or links.get(name_key(ipo["name"]))
