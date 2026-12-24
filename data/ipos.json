@@ -2,7 +2,7 @@
   "ipos": [
     {
       "close": "2026-12-24",
-      "gmp": 0.4,
+      "gmp": 1.0,
       "issue_cr": 3410,
       "listing": "2026-12-30",
       "lot": 153,
@@ -13,9 +13,9 @@
       "price_low": 93,
       "sector": "Defence / Autonomous systems",
       "status": "live",
-      "sub_nii": 0.66,
+      "sub_nii": 0.68,
       "sub_qib": 1.09,
-      "sub_retail": 1.68,
+      "sub_retail": 1.7,
       "sub_total": 1.08,
       "type": "Mainboard",
       "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
@@ -81,7 +81,7 @@
     },
     {
       "close": "2026-12-24",
-      "gmp": 5.0,
+      "gmp": 15.0,
       "issue_cr": 400,
       "listing": "2026-12-30",
       "lot": 105,
@@ -155,7 +155,7 @@
     },
     {
       "close": "2026-12-24",
-      "gmp": 3.5,
+      "gmp": 7.0,
       "issue_cr": 135,
       "listing": "2026-12-30",
       "lot": 110,
@@ -166,9 +166,9 @@
       "price_low": 129,
       "sector": "Real estate / Buildspace",
       "status": "live",
-      "sub_nii": 2.74,
+      "sub_nii": 2.84,
       "sub_qib": 1.01,
-      "sub_retail": 3.48,
+      "sub_retail": 3.56,
       "sub_total": 2.61,
       "type": "Mainboard",
       "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
@@ -2440,5 +2440,5 @@
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T13:29:59+05:30"
+  "updated_at": "2026-12-24T13:31:10+05:30"
 }

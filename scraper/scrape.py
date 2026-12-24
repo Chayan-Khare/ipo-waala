@@ -247,7 +247,7 @@ def fetch_gmp_info():
     out = {}
     try:
         text = strip_html(fetch("https://www.ipoinfo.ai/ipo-gmp"))
-        for m in re.finditer(r"([A-Z][A-Za-z0-9&().\- ]+?) IPO (?:Open|Upcoming|Closed|Listed) \+?₹(-?\d+(?:\.\d+)?) \(", text):
+        for m in re.finditer(r"([A-Z][A-Za-z&]+(?: [A-Z][A-Za-z&]+){0,4}) IPO (?:Open|Upcoming|Closed|Listed) \+?₹(-?\d+(?:\.\d+)?) \(", text):
             out[name_key(m.group(1).strip())] = float(m.group(2))
     except Exception as e:
         print(f"SKIP ipoinfo GMP: {e}")

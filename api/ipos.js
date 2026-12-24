@@ -100,7 +100,7 @@ async function fetchGmpInfo(){
     const r=await fetch("https://www.ipoinfo.ai/ipo-gmp",{headers:HEADERS});
     if(!r.ok) return map;
     const text=stripHtml(await r.text());
-    const re=/([A-Z][A-Za-z0-9&().\- ]+?) IPO (?:Open|Upcoming|Closed|Listed) \+?₹(-?\d+(?:\.\d+)?) \(/g;
+    const re=/([A-Z][A-Za-z&]+(?: [A-Z][A-Za-z&]+){0,4}) IPO (?:Open|Upcoming|Closed|Listed) \+?₹(-?\d+(?:\.\d+)?) \(/g;
     for(const m of text.matchAll(re)){
       map[nameKey(m[1].trim())]=+m[2];
     }
