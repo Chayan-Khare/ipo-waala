@@ -519,12 +519,32 @@ function aiAnswer(raw){
   }
   return 'Bhai, ye samajh nahi aaya 🙏 Kisi IPO ka naam lekar pucho, jaise:\n• "Sagar ka GMP kitna hai?"\n• "Supreet mein apply karu?"\n• "Abhi live IPO kaun se hain?"\n• "Carlsberg ke financials batao"';
 }
-function sendChat(text){
+let chatHistory=[];
+function chatContext(){
+  return IPOS.filter(i=>i.status!=='listed').map(i=>{
+    const g=gmpPct(i);
+    return `${i.name} (${i.type}, ${i.status}) price ₹${i.price_low}-${i.price_high}, GMP ${i.gmp!=null?'₹'+i.gmp+' ('+(g>0?'+':'')+g.toFixed(1)+'%)':'—'}, subscription total ${i.sub_total??'—'}x QIB ${i.sub_qib??'—'}x NII ${i.sub_nii??'—'}x Retail ${i.sub_retail??'—'}x, open ${i.open} close ${i.close} listing ${i.listing}, predicted ${predict(i)??'—'}%, decision ${decision(i)}`;
+  }).join('\n');
+}
+async function sendChat(text){
   const t=(text||document.getElementById('chatText').value).trim();
   if(!t) return;
   addMsg(t,true);
   document.getElementById('chatText').value='';
-  setTimeout(()=>addMsg(aiAnswer(t)),350);
+  chatHistory.push({role:'user',content:t});
+  const typing=document.createElement('div');typing.className='msg bot';typing.textContent='Soch raha hoon... 🤔';
+  chatMsgs.appendChild(typing);chatMsgs.scrollTop=chatMsgs.scrollHeight;
+  let reply=null;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:chatHistory,context:chatContext()})});
+    const d=await r.json();
+    reply=d.reply;
+  }catch(e){}
+  if(!reply) reply=aiAnswer(t);
+  typing.remove();
+  addMsg(reply);
+  chatHistory.push({role:'assistant',content:reply});
 }
 document.getElementById('chatBtn').addEventListener('click',()=>{
   chatPanel.classList.toggle('open');
