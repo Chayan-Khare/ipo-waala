@@ -92,6 +92,22 @@ async function parseDetail(slug){
   return out;
 }
 
+
+// Dusra GMP source (ipoinfo) — iposaathi ka GMP aksar purana reh jata hai.
+async function fetchGmpInfo(){
+  const map={};
+  try{
+    const r=await fetch("https://www.ipoinfo.ai/ipo-gmp",{headers:HEADERS});
+    if(!r.ok) return map;
+    const text=stripHtml(await r.text());
+    const re=/([A-Z][A-Za-z0-9&().\- ]+?) IPO (?:Open|Upcoming|Closed|Listed) \+?₹(-?\d+(?:\.\d+)?) \(/g;
+    for(const m of text.matchAll(re)){
+      map[nameKey(m[1].trim())]=+m[2];
+    }
+  }catch(e){}
+  return map;
+}
+
 module.exports = async (req, res) => {
   const host = req.headers.host;
   let base;
@@ -141,6 +157,11 @@ module.exports = async (req, res) => {
         }
       }
       await Promise.all(detailJobs);
+      const gmpInfo=await fetchGmpInfo();
+      for(const ipo of ipos){
+        const g=gmpInfo[nameKey(ipo.name)];
+        if(g!=null && ipo.status!=="listed") ipo.gmp=g;
+      }
       const order = {live:0,upcoming:1,closed:2,listed:3};
       ipos.sort((a,b)=>{
         const byStatus = (order[a.status]??9)-(order[b.status]??9);

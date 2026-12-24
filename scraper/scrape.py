@@ -241,6 +241,18 @@ def parse_chittorgarh(url):
     return out
 
 
+
+def fetch_gmp_info():
+    """Dusra GMP source (ipoinfo) — iposaathi ka GMP aksar purana reh jata hai."""
+    out = {}
+    try:
+        text = strip_html(fetch("https://www.ipoinfo.ai/ipo-gmp"))
+        for m in re.finditer(r"([A-Z][A-Za-z0-9&().\- ]+?) IPO (?:Open|Upcoming|Closed|Listed) \+?₹(-?\d+(?:\.\d+)?) \(", text):
+            out[name_key(m.group(1).strip())] = float(m.group(2))
+    except Exception as e:
+        print(f"SKIP ipoinfo GMP: {e}")
+    return out
+
 def positives_negatives(ipo):
     """2-3 positives / negatives derived transparently from the numbers."""
     pos, neg = [], []
@@ -374,6 +386,10 @@ def main():
                     set_field(ipo, "chittorgarh_url", url)
                     for field, value in parse_chittorgarh(url).items():
                         set_field(ipo, field, value)
+            gmp_info = fetch_gmp_info() if 'gmp_info' not in dir() else gmp_info
+            g = gmp_info.get(name_key(ipo["name"]))
+            if g is not None and ipo.get("status") != "listed":
+                set_field(ipo, "gmp", g)
             pos, neg = positives_negatives(ipo)
             if pos:
                 set_field(ipo, "positives", pos)
