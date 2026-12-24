@@ -1,233 +1,6 @@
 {
   "ipos": [
     {
-      "close": "2026-12-24",
-      "gmp": 1.0,
-      "issue_cr": 3410,
-      "listing": "2026-12-30",
-      "lot": 153,
-      "name": "Sagar Defence Engineering",
-      "note": "SEBI jaanch ki khabar ke baad GMP 28% se ~0% par gira",
-      "open": "2026-12-22",
-      "price_high": 98,
-      "price_low": 93,
-      "sector": "Defence / Autonomous systems",
-      "status": "live",
-      "sub_nii": 1.71,
-      "sub_qib": 1.4,
-      "sub_retail": 2.74,
-      "sub_total": 1.72,
-      "type": "Mainboard",
-      "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          40.09,
-          119.01,
-          264.95,
-          231.26
-        ],
-        "pat": [
-          -6.26,
-          30.86,
-          87.9,
-          101.61
-        ],
-        "ebitda": [
-          5.29,
-          49.55,
-          120.93,
-          133.99
-        ],
-        "borrowing": [
-          72.21,
-          28.43,
-          54.62,
-          170.46
-        ],
-        "net_worth": [
-          -1.44,
-          267.98,
-          451.44,
-          651.8
-        ]
-      },
-      "quota_qib_pct": 75.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 10.0,
-      "strengths": [
-        "Pioneer in India's Autonomous Marine Systems Segment",
-        "Strategic Collaborations with International Technology Companies",
-        "Successful Qualification, Deployment and Validation of Mission-Critical Platforms"
-      ],
-      "fresh_cr": 1200,
-      "ofs_cr": 2210,
-      "market_cap_cr": 21630,
-      "positives": [
-        "Revenue tezi se badha hai — pichhle saal se +123%",
-        "Profit margin majboot hai — PAT margin 33%",
-        "Profit (PAT) mein tez growth hai"
-      ],
-      "negatives": [
-        "Issue ka bada hissa OFS hai (₹2210 Cr) — paisa company ko nahi jayega"
-      ],
-      "registrar": "MUFG Intime India Pvt.Ltd."
-    },
-    {
-      "close": "2026-12-24",
-      "gmp": 15.0,
-      "issue_cr": 400,
-      "listing": "2026-12-30",
-      "lot": 105,
-      "name": "Supreet Chemicals",
-      "note": "Poora fresh issue, OFS nahi, PE ~24",
-      "open": "2026-12-22",
-      "price_high": 142,
-      "price_low": 134,
-      "sector": "Specialty chemicals",
-      "status": "live",
-      "sub_nii": 118.29,
-      "sub_qib": 27.38,
-      "sub_retail": 18.23,
-      "sub_total": 42.14,
-      "type": "Mainboard",
-      "about": "a specialty chemical intermediates manufacturer with expertise in handling complex chemistries and multi-step unit operations and processes. Its products cater to end-use industries including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals and others. What the money is for Financing the capital expenditure requirements towards Manufacturing Facility 4 Repayment or prepayment of certain outstanding borrowings General corporate purposes",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          243.27,
-          369.15,
-          416.3,
-          106.76
-        ],
-        "pat": [
-          25.59,
-          51.92,
-          58.22,
-          25.25
-        ],
-        "ebitda": [
-          40.33,
-          78.42,
-          92.08,
-          25.97
-        ],
-        "borrowing": [
-          80.89,
-          200.7,
-          193.35,
-          144.84
-        ],
-        "net_worth": [
-          186.48,
-          237.21,
-          294.19,
-          319.35
-        ]
-      },
-      "quota_qib_pct": 50.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 35.0,
-      "strengths": [
-        "Expertise in Complex Chemistries and Multi-Step Processes",
-        "Diversified Portfolio of Specialised Products",
-        "Presence Across Multiple End-Use Industries"
-      ],
-      "market_cap_cr": 1401,
-      "positives": [
-        "Expertise in Complex Chemistries and Multi-Step Processes",
-        "Diversified Portfolio of Specialised Products",
-        "Presence Across Multiple End-Use Industries"
-      ],
-      "registrar": "MUFG Intime India Pvt.Ltd."
-    },
-    {
-      "close": "2026-12-24",
-      "gmp": 7.0,
-      "issue_cr": 135,
-      "listing": "2026-12-30",
-      "lot": 110,
-      "name": "Krishna Buildspace",
-      "note": "",
-      "open": "2026-12-22",
-      "price_high": 136,
-      "price_low": 129,
-      "sector": "Real estate / Buildspace",
-      "status": "live",
-      "sub_nii": 9.98,
-      "sub_qib": 1.9,
-      "sub_retail": 7.37,
-      "sub_total": 6.31,
-      "type": "Mainboard",
-      "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
-      "chittorgarh_url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
-      "financials": {
-        "periods": [
-          "FY24",
-          "FY25",
-          "FY26",
-          "H1 FY27"
-        ],
-        "revenue": [
-          172.76,
-          184.53,
-          256.9,
-          159.07
-        ],
-        "pat": [
-          11.3,
-          15.1,
-          25.08,
-          14.0
-        ],
-        "ebitda": [
-          22.52,
-          28.41,
-          42.51,
-          25.27
-        ],
-        "borrowing": [
-          52.17,
-          59.46,
-          77.4,
-          89.33
-        ],
-        "net_worth": [
-          29.8,
-          46.07,
-          81.62,
-          95.4
-        ]
-      },
-      "quota_qib_pct": 50.0,
-      "quota_nii_pct": 15.0,
-      "quota_retail_pct": 35.0,
-      "strengths": [
-        "Established Track Record in EPC and Infrastructure Projects",
-        "Strong In-House Execution Capabilities",
-        "End-to-End Project Delivery Model"
-      ],
-      "market_cap_cr": 537,
-      "positives": [
-        "Revenue tezi se badha hai — pichhle saal se +39%",
-        "Profit (PAT) mein tez growth hai",
-        "Established Track Record in EPC and Infrastructure Projects"
-      ],
-      "registrar": "MUFG Intime India Pvt.Ltd."
-    },
-    {
       "close": "2026-12-30",
       "gmp": 18.0,
       "issue_cr": 429,
@@ -802,6 +575,233 @@
     },
     {
       "close": "2026-12-24",
+      "gmp": 1.0,
+      "issue_cr": 3410,
+      "listing": "2026-12-30",
+      "lot": 153,
+      "name": "Sagar Defence Engineering",
+      "note": "SEBI jaanch ki khabar ke baad GMP 28% se ~0% par gira",
+      "open": "2026-12-22",
+      "price_high": 98,
+      "price_low": 93,
+      "sector": "Defence / Autonomous systems",
+      "status": "closed",
+      "sub_nii": 1.73,
+      "sub_qib": 1.4,
+      "sub_retail": 2.81,
+      "sub_total": 1.74,
+      "type": "Mainboard",
+      "about": "a vertically integrated Indian deep-tech company that designs, develops, manufactures and supports multi-domain unmanned platforms across maritime surface, maritime sub-surface, aerial and land domains. Driven by proprietary AI-enabled autonomy software, these systems serve sovereign and commercial applications across defence, scientific and industrial sectors.",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/sagar-defence-engineering-ipo/3233/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          40.09,
+          119.01,
+          264.95,
+          231.26
+        ],
+        "pat": [
+          -6.26,
+          30.86,
+          87.9,
+          101.61
+        ],
+        "ebitda": [
+          5.29,
+          49.55,
+          120.93,
+          133.99
+        ],
+        "borrowing": [
+          72.21,
+          28.43,
+          54.62,
+          170.46
+        ],
+        "net_worth": [
+          -1.44,
+          267.98,
+          451.44,
+          651.8
+        ]
+      },
+      "quota_qib_pct": 75.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 10.0,
+      "strengths": [
+        "Pioneer in India's Autonomous Marine Systems Segment",
+        "Strategic Collaborations with International Technology Companies",
+        "Successful Qualification, Deployment and Validation of Mission-Critical Platforms"
+      ],
+      "fresh_cr": 1200,
+      "ofs_cr": 2210,
+      "market_cap_cr": 21630,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +123%",
+        "Profit margin majboot hai — PAT margin 33%",
+        "Profit (PAT) mein tez growth hai"
+      ],
+      "negatives": [
+        "Issue ka bada hissa OFS hai (₹2210 Cr) — paisa company ko nahi jayega"
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
+    },
+    {
+      "close": "2026-12-24",
+      "gmp": 15.0,
+      "issue_cr": 400,
+      "listing": "2026-12-30",
+      "lot": 105,
+      "name": "Supreet Chemicals",
+      "note": "Poora fresh issue, OFS nahi, PE ~24",
+      "open": "2026-12-22",
+      "price_high": 142,
+      "price_low": 134,
+      "sector": "Specialty chemicals",
+      "status": "closed",
+      "sub_nii": 118.52,
+      "sub_qib": 27.38,
+      "sub_retail": 18.94,
+      "sub_total": 42.69,
+      "type": "Mainboard",
+      "about": "a specialty chemical intermediates manufacturer with expertise in handling complex chemistries and multi-step unit operations and processes. Its products cater to end-use industries including textiles, pharmaceuticals, performance chemicals, personal care, agro-chemicals and others. What the money is for Financing the capital expenditure requirements towards Manufacturing Facility 4 Repayment or prepayment of certain outstanding borrowings General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/supreet-chemicals-ipo/2598/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          243.27,
+          369.15,
+          416.3,
+          106.76
+        ],
+        "pat": [
+          25.59,
+          51.92,
+          58.22,
+          25.25
+        ],
+        "ebitda": [
+          40.33,
+          78.42,
+          92.08,
+          25.97
+        ],
+        "borrowing": [
+          80.89,
+          200.7,
+          193.35,
+          144.84
+        ],
+        "net_worth": [
+          186.48,
+          237.21,
+          294.19,
+          319.35
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Expertise in Complex Chemistries and Multi-Step Processes",
+        "Diversified Portfolio of Specialised Products",
+        "Presence Across Multiple End-Use Industries"
+      ],
+      "market_cap_cr": 1401,
+      "positives": [
+        "Expertise in Complex Chemistries and Multi-Step Processes",
+        "Diversified Portfolio of Specialised Products",
+        "Presence Across Multiple End-Use Industries"
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
+    },
+    {
+      "close": "2026-12-24",
+      "gmp": 7.0,
+      "issue_cr": 135,
+      "listing": "2026-12-30",
+      "lot": 110,
+      "name": "Krishna Buildspace",
+      "note": "",
+      "open": "2026-12-22",
+      "price_high": 136,
+      "price_low": 129,
+      "sector": "Real estate / Buildspace",
+      "status": "closed",
+      "sub_nii": 10.03,
+      "sub_qib": 1.9,
+      "sub_retail": 7.65,
+      "sub_total": 6.52,
+      "type": "Mainboard",
+      "about": "executes end-to-end projects across design, architecture, engineering, project management, and allied services through an integrated in-house model supported by its Subsidiaries. The company provides a comprehensive suite of services to clients across the project lifecycle without reliance on external contractors. What the money is for Funding working capital requirements of our Company Funding capital expenditure requirements towards purchase of equipment/machineries General corporate purposes",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/krishna-buildspace-ipo/2839/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          172.76,
+          184.53,
+          256.9,
+          159.07
+        ],
+        "pat": [
+          11.3,
+          15.1,
+          25.08,
+          14.0
+        ],
+        "ebitda": [
+          22.52,
+          28.41,
+          42.51,
+          25.27
+        ],
+        "borrowing": [
+          52.17,
+          59.46,
+          77.4,
+          89.33
+        ],
+        "net_worth": [
+          29.8,
+          46.07,
+          81.62,
+          95.4
+        ]
+      },
+      "quota_qib_pct": 50.0,
+      "quota_nii_pct": 15.0,
+      "quota_retail_pct": 35.0,
+      "strengths": [
+        "Established Track Record in EPC and Infrastructure Projects",
+        "Strong In-House Execution Capabilities",
+        "End-to-End Project Delivery Model"
+      ],
+      "market_cap_cr": 537,
+      "positives": [
+        "Revenue tezi se badha hai — pichhle saal se +39%",
+        "Profit (PAT) mein tez growth hai",
+        "Established Track Record in EPC and Infrastructure Projects"
+      ],
+      "registrar": "MUFG Intime India Pvt.Ltd."
+    },
+    {
+      "close": "2026-12-24",
       "gmp": 0.0,
       "issue_cr": 47,
       "listing": "2026-12-30",
@@ -875,6 +875,78 @@
         "Karza zyada hai — borrowing net worth ka 1.3x"
       ],
       "registrar": "Purva Sharegistry (India) Pvt.Ltd."
+    },
+    {
+      "name": "Utazzo Services",
+      "type": "Mainboard",
+      "status": "closed",
+      "sector": "",
+      "note": "",
+      "lot": 2000,
+      "issue_cr": null,
+      "listing": "2026-12-30",
+      "sub_qib": null,
+      "sub_nii": null,
+      "sub_retail": null,
+      "sub_total": null,
+      "gmp": null,
+      "price_low": 63,
+      "price_high": 63,
+      "open": "2026-12-24",
+      "close": "2026-12-24",
+      "chittorgarh_url": "https://www.chittorgarh.com/ipo/utazzo-services-ipo/3147/",
+      "financials": {
+        "periods": [
+          "FY24",
+          "FY25",
+          "FY26",
+          "H1 FY27"
+        ],
+        "revenue": [
+          19.59,
+          20.22,
+          22.27,
+          5.55
+        ],
+        "pat": [
+          2.35,
+          0.97,
+          4.22,
+          1.12
+        ],
+        "ebitda": [
+          3.6,
+          1.57,
+          5.95,
+          1.64
+        ],
+        "borrowing": [
+          1.9,
+          0.22,
+          1.72,
+          4.08
+        ],
+        "net_worth": [
+          3.54,
+          6.93,
+          10.32,
+          11.44
+        ]
+      },
+      "quota_nii_pct": 50.0,
+      "quota_retail_pct": 50.0,
+      "strengths": [
+        "Strong repeat and referral-based customer network",
+        "Established corporate clientele across multiple industries",
+        "Diversified portfolio of domestic, international, luxury and group travel services"
+      ],
+      "registrar": "MAS Services Ltd.",
+      "market_cap_cr": 66,
+      "positives": [
+        "Profit margin majboot hai — PAT margin 19%",
+        "Profit (PAT) mein tez growth hai",
+        "Strong repeat and referral-based customer network"
+      ]
     },
     {
       "name": "Mother Agri Food",
@@ -2440,5 +2512,5 @@
     }
   ],
   "source_note": "Auto-updated by scraper from public IPO trackers. GMP is unofficial.",
-  "updated_at": "2026-12-24T16:49:46+05:30"
+  "updated_at": "2026-12-24T23:24:33+05:30"
 }
