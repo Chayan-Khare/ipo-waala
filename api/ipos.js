@@ -215,7 +215,7 @@ module.exports = async (req, res) => {
         const av=alphave[nameKey(ipo.name)];
         if(av){ ipo.gmp=av.gmp; ipo.sub_total=av.sub_total; }
         const ij=ipoji[nameKey(ipo.name)];
-        if(ij && ipo.status==="live"){
+        if(ij && (ipo.status==="live" || ipo.status==="upcoming")){
           ipo.sub_total=ij.sub_total;
           if(ij.sub_qib!=null) ipo.sub_qib=ij.sub_qib;
           ipo.sub_nii=ij.sub_nii; ipo.sub_retail=ij.sub_retail;
