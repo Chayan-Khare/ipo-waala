@@ -390,6 +390,17 @@ def main():
             g = gmp_info.get(name_key(ipo["name"]))
             if g is not None and ipo.get("status") != "listed":
                 set_field(ipo, "gmp", g)
+            # Date-based status correction (IST)
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+            if ipo.get("status") != "listed" and ipo.get("open") and ipo.get("close"):
+                if ipo["open"] <= today_ist <= ipo["close"]:
+                    set_field(ipo, "status", "live")
+                elif ipo["close"] < today_ist:
+                    set_field(ipo, "status", "closed")
+                elif ipo["open"] > today_ist:
+                    set_field(ipo, "status", "upcoming")
             pos, neg = positives_negatives(ipo)
             if pos:
                 set_field(ipo, "positives", pos)

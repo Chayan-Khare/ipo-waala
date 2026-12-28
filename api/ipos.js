@@ -221,6 +221,16 @@ module.exports = async (req, res) => {
           ipo.sub_nii=ij.sub_nii; ipo.sub_retail=ij.sub_retail;
         }
       }
+
+      // Date-based status correction (IST): source heading late ho toh bhi
+      // open date aate hi IPO khud LIVE ho jayega.
+      const todayIST=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
+      for(const ipo of ipos){
+        if(ipo.status==="listed") continue;
+        if(ipo.open && ipo.close && ipo.open<=todayIST && todayIST<=ipo.close) ipo.status="live";
+        else if(ipo.close && ipo.close<todayIST) ipo.status="closed";
+        else if(ipo.open && ipo.open>todayIST) ipo.status="upcoming";
+      }
       const order = {live:0,upcoming:1,closed:2,listed:3};
       ipos.sort((a,b)=>{
         const byStatus = (order[a.status]??9)-(order[b.status]??9);
